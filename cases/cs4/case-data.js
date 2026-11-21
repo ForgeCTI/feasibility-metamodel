@@ -4,18 +4,72 @@ const caseData = {
     "title": "CS4 — Case study 4 implementation",
     "shortTitle": "Case study 4 implementation",
     "description": "Interactive case-study implementation generated from the updated Draw.io model.",
-    "source": "metamodel_v2-case4.drawio (1).xml",
+    "source": "metamodel_v2-case4.drawio.xml",
     "layout": {
       "minX": -660.0,
       "minY": 30.0,
       "maxX": 1480.0,
-      "maxY": 1260.0,
+      "maxY": 1270.0,
       "width": 2380.0,
-      "height": 1470.0,
+      "height": 1480.0,
       "padding": 120
     }
   },
   "nodes": [
+    {
+      "data": {
+        "id": "Wo6s_1948o2_fHKdvt1y-1",
+        "name": "USA",
+        "label": "USA",
+        "metamodelEntity": "HomeCountry",
+        "originalMetamodelEntity": "HomeCountry",
+        "description": "USA is a case-study instance of the HomeCountry entity in the feasibility-oriented metamodel. It specializes the metamodel concept: HomeCountry is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "possibleSourcesOfInformation": [
+          "Cyber Threat Intelligence reports and knowledge bases",
+          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
+          "Public standards, taxonomies, catalogues, and domain ontologies",
+          "Sector-level or technology-level documentation independent of a specific organization"
+        ],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "5_aewu5AFsPlSYAPBgC2-1",
+            "name": "basedIn",
+            "label": "basedIn",
+            "source": "HZHTnUwxUhuAmBVm-COV-1",
+            "sourceLabel": "FourOrg",
+            "sourceCardinality": "1",
+            "target": "Wo6s_1948o2_fHKdvt1y-1",
+            "targetLabel": "USA",
+            "targetCardinality": "",
+            "cardinality": "Organization 1 —  HomeCountry",
+            "description": "FourOrg basedIn USA."
+          }
+        ],
+        "drawioId": "Wo6s_1948o2_fHKdvt1y-1",
+        "drawioPosition": {
+          "x": -190.0,
+          "y": 210.0
+        },
+        "drawioGeometry": {
+          "x": -250.0,
+          "y": 190.0,
+          "width": 120.0,
+          "height": 40.0
+        },
+        "layoutWidth": 120.0,
+        "layoutHeight": 40,
+        "textMaxWidth": 108.0
+      },
+      "position": {
+        "x": 590.0,
+        "y": 300.0
+      }
+    },
     {
       "data": {
         "id": "HZHTnUwxUhuAmBVm-COV-1",
@@ -35,6 +89,32 @@ const caseData = {
           "Security interviews with business and IT owners"
         ],
         "outgoingRelations": [
+          {
+            "id": "5_aewu5AFsPlSYAPBgC2-1",
+            "name": "basedIn",
+            "label": "basedIn",
+            "source": "HZHTnUwxUhuAmBVm-COV-1",
+            "sourceLabel": "FourOrg",
+            "sourceCardinality": "1",
+            "target": "Wo6s_1948o2_fHKdvt1y-1",
+            "targetLabel": "USA",
+            "targetCardinality": "",
+            "cardinality": "Organization 1 —  HomeCountry",
+            "description": "FourOrg basedIn USA."
+          },
+          {
+            "id": "5_aewu5AFsPlSYAPBgC2-4",
+            "name": "operatesIn",
+            "label": "operatesIn",
+            "source": "HZHTnUwxUhuAmBVm-COV-1",
+            "sourceLabel": "FourOrg",
+            "sourceCardinality": "",
+            "target": "5_aewu5AFsPlSYAPBgC2-3",
+            "targetLabel": "USA",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "FourOrg operatesIn USA."
+          },
           {
             "id": "qzW-ANQ4cShhyDxj2iRk-39",
             "name": "manages",
@@ -74,7 +154,7 @@ const caseData = {
           "width": 120.0,
           "height": 40.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 40,
         "textMaxWidth": 108.0
       },
@@ -85,12 +165,66 @@ const caseData = {
     },
     {
       "data": {
+        "id": "5_aewu5AFsPlSYAPBgC2-3",
+        "name": "USA",
+        "label": "USA",
+        "metamodelEntity": "HomeCountry",
+        "originalMetamodelEntity": "HomeCountry",
+        "description": "USA is a case-study instance of the HomeCountry entity in the feasibility-oriented metamodel. It specializes the metamodel concept: HomeCountry is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "possibleSourcesOfInformation": [
+          "Cyber Threat Intelligence reports and knowledge bases",
+          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
+          "Public standards, taxonomies, catalogues, and domain ontologies",
+          "Sector-level or technology-level documentation independent of a specific organization"
+        ],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "5_aewu5AFsPlSYAPBgC2-4",
+            "name": "operatesIn",
+            "label": "operatesIn",
+            "source": "HZHTnUwxUhuAmBVm-COV-1",
+            "sourceLabel": "FourOrg",
+            "sourceCardinality": "",
+            "target": "5_aewu5AFsPlSYAPBgC2-3",
+            "targetLabel": "USA",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "FourOrg operatesIn USA."
+          }
+        ],
+        "drawioId": "5_aewu5AFsPlSYAPBgC2-3",
+        "drawioPosition": {
+          "x": 90.0,
+          "y": 160.0
+        },
+        "drawioGeometry": {
+          "x": 30.0,
+          "y": 140.0,
+          "width": 120.0,
+          "height": 40.0
+        },
+        "layoutWidth": 120.0,
+        "layoutHeight": 40,
+        "textMaxWidth": 108.0
+      },
+      "position": {
+        "x": 870.0,
+        "y": 250.0
+      }
+    },
+    {
+      "data": {
         "id": "LVuWc9dPByfjlFdt02Zd-1",
         "name": "APT29",
         "label": "APT29",
         "metamodelEntity": "ThreatActor",
-        "originalMetamodelEntity": "ThreatActor",
-        "description": "APT29 is a case-study instance of the ThreatActor entity in the feasibility-oriented metamodel. It specializes the metamodel concept: ThreatSource is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
+        "originalMetamodelEntity": "Threat Source",
+        "description": "APT29 is a case-study instance of the Threat Source entity in the feasibility-oriented metamodel. It specializes the metamodel concept: ThreatSource is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori",
         "submetamodel": "cyber-threat",
@@ -167,7 +301,7 @@ const caseData = {
           "width": 120.0,
           "height": 40.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 40,
         "textMaxWidth": 108.0
       },
@@ -182,8 +316,8 @@ const caseData = {
         "name": "CozyBear",
         "label": "CozyBear",
         "metamodelEntity": "ThreatActor",
-        "originalMetamodelEntity": "ThreatActor",
-        "description": "CozyBear is a case-study instance of the ThreatActor entity in the feasibility-oriented metamodel. It specializes the metamodel concept: ThreatSource is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
+        "originalMetamodelEntity": "Threat Source",
+        "description": "CozyBear is a case-study instance of the Threat Source entity in the feasibility-oriented metamodel. It specializes the metamodel concept: ThreatSource is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori",
         "submetamodel": "cyber-threat",
@@ -234,7 +368,7 @@ const caseData = {
           "width": 120.0,
           "height": 40.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 40,
         "textMaxWidth": 108.0
       },
@@ -249,8 +383,8 @@ const caseData = {
         "name": "YTTRIUM",
         "label": "YTTRIUM",
         "metamodelEntity": "ThreatActor",
-        "originalMetamodelEntity": "ThreatActor",
-        "description": "YTTRIUM is a case-study instance of the ThreatActor entity in the feasibility-oriented metamodel. It specializes the metamodel concept: ThreatSource is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
+        "originalMetamodelEntity": "Threat Source",
+        "description": "YTTRIUM is a case-study instance of the Threat Source entity in the feasibility-oriented metamodel. It specializes the metamodel concept: ThreatSource is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori",
         "submetamodel": "cyber-threat",
@@ -302,7 +436,7 @@ const caseData = {
           "width": 120.0,
           "height": 40.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 40,
         "textMaxWidth": 108.0
       },
@@ -370,7 +504,7 @@ const caseData = {
           "width": 120.0,
           "height": 40.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 40,
         "textMaxWidth": 108.0
       },
@@ -424,7 +558,7 @@ const caseData = {
           "width": 120.0,
           "height": 40.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 40,
         "textMaxWidth": 108.0
       },
@@ -439,8 +573,8 @@ const caseData = {
         "name": "Spearphishing Attack",
         "label": "Spearphishing Attack",
         "metamodelEntity": "Threat",
-        "originalMetamodelEntity": "Threat",
-        "description": "Spearphishing Attack is a case-study instance of the Threat entity in the feasibility-oriented metamodel. It specializes the metamodel concept: ThreatEvent is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
+        "originalMetamodelEntity": "Threat Event",
+        "description": "Spearphishing Attack is a case-study instance of the Threat Event entity in the feasibility-oriented metamodel. It specializes the metamodel concept: ThreatEvent is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori",
         "submetamodel": "cyber-threat",
@@ -492,7 +626,7 @@ const caseData = {
           "width": 120.0,
           "height": 50.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 50.0,
         "textMaxWidth": 108.0
       },
@@ -507,8 +641,8 @@ const caseData = {
         "name": "AS1: Spearphishing mimicking Onedrive",
         "label": "AS1: Spearphishing mimicking Onedrive",
         "metamodelEntity": "ThreatStep",
-        "originalMetamodelEntity": "ThreatStep",
-        "description": "AS1: Spearphishing mimicking Onedrive is a case-study instance of the ThreatStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
+        "originalMetamodelEntity": "AttackStepItem",
+        "description": "AS1: Spearphishing mimicking Onedrive is a case-study instance of the AttackStepItem entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori",
         "submetamodel": "cyber-threat",
@@ -520,6 +654,19 @@ const caseData = {
           "SIEM, EDR, network, and forensic telemetry"
         ],
         "outgoingRelations": [
+          {
+            "id": "MH3u3nxTp3A76fCaIXuf-2",
+            "name": "refersTo",
+            "label": "refersTo",
+            "source": "5p-efhzWygpeI9_lYFaW-2",
+            "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
+            "sourceCardinality": "",
+            "target": "MH3u3nxTp3A76fCaIXuf-1",
+            "targetLabel": "Spearphishing",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "AS1: Spearphishing mimicking Onedrive refersTo Spearphishing."
+          },
           {
             "id": "QWGctnTdT4-Q2VtuhLHI-3",
             "name": "implements",
@@ -586,12 +733,65 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
       "position": {
         "x": 1730.0,
+        "y": 400.0
+      }
+    },
+    {
+      "data": {
+        "id": "MH3u3nxTp3A76fCaIXuf-1",
+        "name": "Spearphishing",
+        "label": "Spearphishing",
+        "metamodelEntity": "AttackStep",
+        "originalMetamodelEntity": "AttackStep",
+        "description": "Spearphishing is a case-study instance of the AttackStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStep is represented in the case-study implementation.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "Cyber Threat Intelligence reports",
+          "Internal inventories and authoritative repositories",
+          "Interviews with system, asset, or process owners"
+        ],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "MH3u3nxTp3A76fCaIXuf-2",
+            "name": "refersTo",
+            "label": "refersTo",
+            "source": "5p-efhzWygpeI9_lYFaW-2",
+            "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
+            "sourceCardinality": "",
+            "target": "MH3u3nxTp3A76fCaIXuf-1",
+            "targetLabel": "Spearphishing",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "AS1: Spearphishing mimicking Onedrive refersTo Spearphishing."
+          }
+        ],
+        "drawioId": "MH3u3nxTp3A76fCaIXuf-1",
+        "drawioPosition": {
+          "x": 720.0,
+          "y": 310.0
+        },
+        "drawioGeometry": {
+          "x": 660.0,
+          "y": 285.0,
+          "width": 120.0,
+          "height": 50.0
+        },
+        "layoutWidth": 120.0,
+        "layoutHeight": 50.0,
+        "textMaxWidth": 108.0
+      },
+      "position": {
+        "x": 1500.0,
         "y": 400.0
       }
     },
@@ -620,11 +820,11 @@ const caseData = {
             "label": "exploitsVulnerability",
             "source": "QWGctnTdT4-Q2VtuhLHI-2",
             "sourceLabel": "T1566.003",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "",
             "target": "lRILMvQgxyY53MFmug6h-7",
             "targetLabel": "Prone to Phishing",
-            "targetCardinality": "1",
-            "cardinality": "TTP 1..* — 1 Vulnerability",
+            "targetCardinality": "",
+            "cardinality": "",
             "description": "T1566.003 exploitsVulnerability Prone to Phishing."
           }
         ],
@@ -654,9 +854,9 @@ const caseData = {
           "width": 70.0,
           "height": 50.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 110,
         "layoutHeight": 50.0,
-        "textMaxWidth": 90
+        "textMaxWidth": 98
       },
       "position": {
         "x": 1905.0,
@@ -669,8 +869,8 @@ const caseData = {
         "name": "AS2: Redirect to compromised website",
         "label": "AS2: Redirect to compromised website",
         "metamodelEntity": "ThreatStep",
-        "originalMetamodelEntity": "ThreatStep",
-        "description": "AS2: Redirect to compromised website is a case-study instance of the ThreatStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
+        "originalMetamodelEntity": "AttackStepItem",
+        "description": "AS2: Redirect to compromised website is a case-study instance of the AttackStepItem entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori",
         "submetamodel": "cyber-threat",
@@ -682,6 +882,19 @@ const caseData = {
           "SIEM, EDR, network, and forensic telemetry"
         ],
         "outgoingRelations": [
+          {
+            "id": "P7PCyI3RzNPrK-RiMjAq-10",
+            "name": "refersTo",
+            "label": "refersTo",
+            "source": "P7PCyI3RzNPrK-RiMjAq-2",
+            "sourceLabel": "AS2: Redirect to compromised website",
+            "sourceCardinality": "",
+            "target": "P7PCyI3RzNPrK-RiMjAq-9",
+            "targetLabel": "Use of compromised website",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "AS2: Redirect to compromised website refersTo Use of compromised website."
+          },
           {
             "id": "gcXcCobT5xsXrkAcETY5-1",
             "name": "exploits",
@@ -748,7 +961,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -782,11 +995,11 @@ const caseData = {
             "label": "exploitsVulnerability",
             "source": "P7PCyI3RzNPrK-RiMjAq-8",
             "sourceLabel": "T1584.001",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "",
             "target": "lRILMvQgxyY53MFmug6h-7",
             "targetLabel": "Prone to Phishing",
-            "targetCardinality": "1",
-            "cardinality": "TTP 1..* — 1 Vulnerability",
+            "targetCardinality": "",
+            "cardinality": "",
             "description": "T1584.001 exploitsVulnerability Prone to Phishing."
           }
         ],
@@ -816,13 +1029,66 @@ const caseData = {
           "width": 70.0,
           "height": 50.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 110,
         "layoutHeight": 50.0,
-        "textMaxWidth": 90
+        "textMaxWidth": 98
       },
       "position": {
         "x": 1915.0,
         "y": 540.0
+      }
+    },
+    {
+      "data": {
+        "id": "P7PCyI3RzNPrK-RiMjAq-9",
+        "name": "Use of compromised website",
+        "label": "Use of compromised website",
+        "metamodelEntity": "AttackStep",
+        "originalMetamodelEntity": "AttackStep",
+        "description": "Use of compromised website is a case-study instance of the AttackStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStep is represented in the case-study implementation.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "Cyber Threat Intelligence reports",
+          "Internal inventories and authoritative repositories",
+          "Interviews with system, asset, or process owners"
+        ],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "P7PCyI3RzNPrK-RiMjAq-10",
+            "name": "refersTo",
+            "label": "refersTo",
+            "source": "P7PCyI3RzNPrK-RiMjAq-2",
+            "sourceLabel": "AS2: Redirect to compromised website",
+            "sourceCardinality": "",
+            "target": "P7PCyI3RzNPrK-RiMjAq-9",
+            "targetLabel": "Use of compromised website",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "AS2: Redirect to compromised website refersTo Use of compromised website."
+          }
+        ],
+        "drawioId": "P7PCyI3RzNPrK-RiMjAq-9",
+        "drawioPosition": {
+          "x": 715.0,
+          "y": 445.0
+        },
+        "drawioGeometry": {
+          "x": 650.0,
+          "y": 420.0,
+          "width": 130.0,
+          "height": 50.0
+        },
+        "layoutWidth": 130.0,
+        "layoutHeight": 50.0,
+        "textMaxWidth": 118.0
+      },
+      "position": {
+        "x": 1495.0,
+        "y": 535.0
       }
     },
     {
@@ -944,11 +1210,11 @@ const caseData = {
             "label": "hostsResource",
             "source": "1cakm77nuum5QVv6bJuu-6",
             "sourceLabel": "N1: Workstation",
-            "sourceCardinality": "1",
+            "sourceCardinality": "",
             "target": "QCLqYGuow9h_xnNMhb7T-2",
             "targetLabel": "Project Data",
-            "targetCardinality": "1..*",
-            "cardinality": "Node 1 — 1..* Resource",
+            "targetCardinality": "",
+            "cardinality": "",
             "description": "N1: Workstation hostsResource Project Data."
           }
         ],
@@ -1107,11 +1373,11 @@ const caseData = {
             "label": "exploitsVulnerability",
             "source": "P7PCyI3RzNPrK-RiMjAq-8",
             "sourceLabel": "T1584.001",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "",
             "target": "lRILMvQgxyY53MFmug6h-7",
             "targetLabel": "Prone to Phishing",
-            "targetCardinality": "1",
-            "cardinality": "TTP 1..* — 1 Vulnerability",
+            "targetCardinality": "",
+            "cardinality": "",
             "description": "T1584.001 exploitsVulnerability Prone to Phishing."
           },
           {
@@ -1120,11 +1386,11 @@ const caseData = {
             "label": "exploitsVulnerability",
             "source": "QWGctnTdT4-Q2VtuhLHI-2",
             "sourceLabel": "T1566.003",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "",
             "target": "lRILMvQgxyY53MFmug6h-7",
             "targetLabel": "Prone to Phishing",
-            "targetCardinality": "1",
-            "cardinality": "TTP 1..* — 1 Vulnerability",
+            "targetCardinality": "",
+            "cardinality": "",
             "description": "T1566.003 exploitsVulnerability Prone to Phishing."
           },
           {
@@ -1144,14 +1410,14 @@ const caseData = {
             "id": "Hs5jixxFsbNwWR-Au2Cb-9",
             "name": "exploits",
             "label": "exploits",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-3",
-            "sourceLabel": "AS3: Download and Execute Malicious ZIP",
+            "source": "Hs5jixxFsbNwWR-Au2Cb-6",
+            "sourceLabel": "User Execution of Malicious Files",
             "sourceCardinality": "",
             "target": "lRILMvQgxyY53MFmug6h-7",
             "targetLabel": "Prone to Phishing",
             "targetCardinality": "",
             "cardinality": "",
-            "description": "AS3: Download and Execute Malicious ZIP exploits Prone to Phishing."
+            "description": "User Execution of Malicious Files exploits Prone to Phishing."
           },
           {
             "id": "Hs5jixxFsbNwWR-Au2Cb-14",
@@ -1159,11 +1425,11 @@ const caseData = {
             "label": "exploitsVulnerability",
             "source": "Hs5jixxFsbNwWR-Au2Cb-11",
             "sourceLabel": "T1204.002",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "",
             "target": "lRILMvQgxyY53MFmug6h-7",
             "targetLabel": "Prone to Phishing",
-            "targetCardinality": "1",
-            "cardinality": "TTP 1..* — 1 Vulnerability",
+            "targetCardinality": "",
+            "cardinality": "",
             "description": "T1204.002 exploitsVulnerability Prone to Phishing."
           }
         ],
@@ -1193,8 +1459,8 @@ const caseData = {
         "name": "AS3: Download and Execute Malicious ZIP",
         "label": "AS3: Download and Execute Malicious ZIP",
         "metamodelEntity": "ThreatStep",
-        "originalMetamodelEntity": "ThreatStep",
-        "description": "AS3: Download and Execute Malicious ZIP is a case-study instance of the ThreatStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
+        "originalMetamodelEntity": "AttackStepItem",
+        "description": "AS3: Download and Execute Malicious ZIP is a case-study instance of the AttackStepItem entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori",
         "submetamodel": "cyber-threat",
@@ -1206,6 +1472,19 @@ const caseData = {
           "SIEM, EDR, network, and forensic telemetry"
         ],
         "outgoingRelations": [
+          {
+            "id": "Hs5jixxFsbNwWR-Au2Cb-7",
+            "name": "refersTo",
+            "label": "refersTo",
+            "source": "Hs5jixxFsbNwWR-Au2Cb-3",
+            "sourceLabel": "AS3: Download and Execute Malicious ZIP",
+            "sourceCardinality": "",
+            "target": "Hs5jixxFsbNwWR-Au2Cb-6",
+            "targetLabel": "User Execution of Malicious Files",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "AS3: Download and Execute Malicious ZIP refersTo User Execution of Malicious Files."
+          },
           {
             "id": "Hs5jixxFsbNwWR-Au2Cb-12",
             "name": "implements",
@@ -1244,19 +1523,6 @@ const caseData = {
             "targetCardinality": "0..*",
             "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
             "description": "AS3: Download and Execute Malicious ZIP employs ds7002.zip."
-          },
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-9",
-            "name": "exploits",
-            "label": "exploits",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-3",
-            "sourceLabel": "AS3: Download and Execute Malicious ZIP",
-            "sourceCardinality": "",
-            "target": "lRILMvQgxyY53MFmug6h-7",
-            "targetLabel": "Prone to Phishing",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS3: Download and Execute Malicious ZIP exploits Prone to Phishing."
           }
         ],
         "incomingRelations": [
@@ -1285,12 +1551,79 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
       "position": {
         "x": 1730.0,
+        "y": 680.0
+      }
+    },
+    {
+      "data": {
+        "id": "Hs5jixxFsbNwWR-Au2Cb-6",
+        "name": "User Execution of Malicious Files",
+        "label": "User Execution of Malicious Files",
+        "metamodelEntity": "AttackStep",
+        "originalMetamodelEntity": "AttackStep",
+        "description": "User Execution of Malicious Files is a case-study instance of the AttackStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStep is represented in the case-study implementation.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "Cyber Threat Intelligence reports",
+          "Internal inventories and authoritative repositories",
+          "Interviews with system, asset, or process owners"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "Hs5jixxFsbNwWR-Au2Cb-9",
+            "name": "exploits",
+            "label": "exploits",
+            "source": "Hs5jixxFsbNwWR-Au2Cb-6",
+            "sourceLabel": "User Execution of Malicious Files",
+            "sourceCardinality": "",
+            "target": "lRILMvQgxyY53MFmug6h-7",
+            "targetLabel": "Prone to Phishing",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "User Execution of Malicious Files exploits Prone to Phishing."
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "Hs5jixxFsbNwWR-Au2Cb-7",
+            "name": "refersTo",
+            "label": "refersTo",
+            "source": "Hs5jixxFsbNwWR-Au2Cb-3",
+            "sourceLabel": "AS3: Download and Execute Malicious ZIP",
+            "sourceCardinality": "",
+            "target": "Hs5jixxFsbNwWR-Au2Cb-6",
+            "targetLabel": "User Execution of Malicious Files",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "AS3: Download and Execute Malicious ZIP refersTo User Execution of Malicious Files."
+          }
+        ],
+        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-6",
+        "drawioPosition": {
+          "x": 715.0,
+          "y": 590.0
+        },
+        "drawioGeometry": {
+          "x": 650.0,
+          "y": 565.0,
+          "width": 130.0,
+          "height": 50.0
+        },
+        "layoutWidth": 130.0,
+        "layoutHeight": 50.0,
+        "textMaxWidth": 118.0
+      },
+      "position": {
+        "x": 1495.0,
         "y": 680.0
       }
     },
@@ -1319,11 +1652,11 @@ const caseData = {
             "label": "exploitsVulnerability",
             "source": "Hs5jixxFsbNwWR-Au2Cb-11",
             "sourceLabel": "T1204.002",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "",
             "target": "lRILMvQgxyY53MFmug6h-7",
             "targetLabel": "Prone to Phishing",
-            "targetCardinality": "1",
-            "cardinality": "TTP 1..* — 1 Vulnerability",
+            "targetCardinality": "",
+            "cardinality": "",
             "description": "T1204.002 exploitsVulnerability Prone to Phishing."
           }
         ],
@@ -1353,9 +1686,9 @@ const caseData = {
           "width": 70.0,
           "height": 50.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 110,
         "layoutHeight": 50.0,
-        "textMaxWidth": 90
+        "textMaxWidth": 98
       },
       "position": {
         "x": 1915.0,
@@ -1368,8 +1701,8 @@ const caseData = {
         "name": "AS4: DLL Implant with Powershell",
         "label": "AS4: DLL Implant with Powershell",
         "metamodelEntity": "ThreatStep",
-        "originalMetamodelEntity": "ThreatStep",
-        "description": "AS4: DLL Implant with Powershell is a case-study instance of the ThreatStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
+        "originalMetamodelEntity": "AttackStepItem",
+        "description": "AS4: DLL Implant with Powershell is a case-study instance of the AttackStepItem entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori",
         "submetamodel": "cyber-threat",
@@ -1381,6 +1714,19 @@ const caseData = {
           "SIEM, EDR, network, and forensic telemetry"
         ],
         "outgoingRelations": [
+          {
+            "id": "Hs5jixxFsbNwWR-Au2Cb-23",
+            "name": "refersTo",
+            "label": "refersTo",
+            "source": "Hs5jixxFsbNwWR-Au2Cb-16",
+            "sourceLabel": "AS4: DLL Implant with Powershell",
+            "sourceCardinality": "",
+            "target": "Hs5jixxFsbNwWR-Au2Cb-22",
+            "targetLabel": "Inject of Malicious Files",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "AS4: DLL Implant with Powershell refersTo Inject of Malicious Files."
+          },
           {
             "id": "i68WAE7NELcuDDsLpOV2-3",
             "name": "followedBy",
@@ -1447,7 +1793,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -1501,12 +1847,78 @@ const caseData = {
           "width": 70.0,
           "height": 50.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 110,
         "layoutHeight": 50.0,
-        "textMaxWidth": 90
+        "textMaxWidth": 98
       },
       "position": {
         "x": 1915.0,
+        "y": 800.0
+      }
+    },
+    {
+      "data": {
+        "id": "Hs5jixxFsbNwWR-Au2Cb-22",
+        "name": "Inject of Malicious Files",
+        "label": "Inject of Malicious Files",
+        "metamodelEntity": "AttackStep",
+        "originalMetamodelEntity": "AttackStep",
+        "description": "Inject of Malicious Files is a case-study instance of the AttackStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStep is represented in the case-study implementation.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "Cyber Threat Intelligence reports",
+          "Internal inventories and authoritative repositories",
+          "Interviews with system, asset, or process owners"
+        ],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "Hs5jixxFsbNwWR-Au2Cb-23",
+            "name": "refersTo",
+            "label": "refersTo",
+            "source": "Hs5jixxFsbNwWR-Au2Cb-16",
+            "sourceLabel": "AS4: DLL Implant with Powershell",
+            "sourceCardinality": "",
+            "target": "Hs5jixxFsbNwWR-Au2Cb-22",
+            "targetLabel": "Inject of Malicious Files",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "AS4: DLL Implant with Powershell refersTo Inject of Malicious Files."
+          },
+          {
+            "id": "JgCm936JxhOEmBgDc_UP-4",
+            "name": "refersTo",
+            "label": "refersTo",
+            "source": "qzW-ANQ4cShhyDxj2iRk-26",
+            "sourceLabel": "AS6: Deploy Cobalt Strike",
+            "sourceCardinality": "",
+            "target": "Hs5jixxFsbNwWR-Au2Cb-22",
+            "targetLabel": "Inject of Malicious Files",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "AS6: Deploy Cobalt Strike refersTo Inject of Malicious Files."
+          }
+        ],
+        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-22",
+        "drawioPosition": {
+          "x": 720.0,
+          "y": 710.0
+        },
+        "drawioGeometry": {
+          "x": 655.0,
+          "y": 685.0,
+          "width": 130.0,
+          "height": 50.0
+        },
+        "layoutWidth": 130.0,
+        "layoutHeight": 50.0,
+        "textMaxWidth": 118.0
+      },
+      "position": {
+        "x": 1500.0,
         "y": 800.0
       }
     },
@@ -1595,7 +2007,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -1703,7 +2115,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -1718,8 +2130,8 @@ const caseData = {
         "name": "AS5: Malicious File Execution",
         "label": "AS5: Malicious File Execution",
         "metamodelEntity": "ThreatStep",
-        "originalMetamodelEntity": "ThreatStep",
-        "description": "AS5: Malicious File Execution is a case-study instance of the ThreatStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
+        "originalMetamodelEntity": "AttackStepItem",
+        "description": "AS5: Malicious File Execution is a case-study instance of the AttackStepItem entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori",
         "submetamodel": "cyber-threat",
@@ -1823,7 +2235,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -1930,7 +2342,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -1984,7 +2396,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -2052,7 +2464,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -2120,7 +2532,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -2201,7 +2613,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -2255,7 +2667,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -2309,7 +2721,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -2363,7 +2775,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -2377,18 +2789,17 @@ const caseData = {
         "id": "qzW-ANQ4cShhyDxj2iRk-18",
         "name": "Execute DLL",
         "label": "Execute DLL",
-        "metamodelEntity": "ThreatStep",
+        "metamodelEntity": "AttackStep",
         "originalMetamodelEntity": "AttackStep",
-        "description": "Execute DLL is a case-study instance of the ThreatStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
+        "description": "Execute DLL is a case-study instance of the AttackStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStep is represented in the case-study implementation.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
         "submetamodel": "cyber-threat",
         "submetamodelLabel": "Cyber threat",
         "possibleSourcesOfInformation": [
           "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
+          "Internal inventories and authoritative repositories",
+          "Interviews with system, asset, or process owners"
         ],
         "outgoingRelations": [],
         "incomingRelations": [
@@ -2471,9 +2882,9 @@ const caseData = {
           "width": 70.0,
           "height": 50.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 110,
         "layoutHeight": 50.0,
-        "textMaxWidth": 90
+        "textMaxWidth": 98
       },
       "position": {
         "x": 2165.0,
@@ -2486,8 +2897,8 @@ const caseData = {
         "name": "AS6: Deploy Cobalt Strike",
         "label": "AS6: Deploy Cobalt Strike",
         "metamodelEntity": "ThreatStep",
-        "originalMetamodelEntity": "ThreatStep",
-        "description": "AS6: Deploy Cobalt Strike is a case-study instance of the ThreatStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
+        "originalMetamodelEntity": "AttackStepItem",
+        "description": "AS6: Deploy Cobalt Strike is a case-study instance of the AttackStepItem entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori",
         "submetamodel": "cyber-threat",
@@ -2537,6 +2948,19 @@ const caseData = {
             "targetCardinality": "0..*",
             "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
             "description": "AS6: Deploy Cobalt Strike employs Cobalt Strike Instance."
+          },
+          {
+            "id": "JgCm936JxhOEmBgDc_UP-4",
+            "name": "refersTo",
+            "label": "refersTo",
+            "source": "qzW-ANQ4cShhyDxj2iRk-26",
+            "sourceLabel": "AS6: Deploy Cobalt Strike",
+            "sourceCardinality": "",
+            "target": "Hs5jixxFsbNwWR-Au2Cb-22",
+            "targetLabel": "Inject of Malicious Files",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "AS6: Deploy Cobalt Strike refersTo Inject of Malicious Files."
           }
         ],
         "incomingRelations": [
@@ -2565,7 +2989,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -2580,8 +3004,8 @@ const caseData = {
         "name": "AS7: Backdoor Implementation",
         "label": "AS7: Backdoor Implementation",
         "metamodelEntity": "ThreatStep",
-        "originalMetamodelEntity": "ThreatStep",
-        "description": "AS7: Backdoor Implementation is a case-study instance of the ThreatStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
+        "originalMetamodelEntity": "AttackStepItem",
+        "description": "AS7: Backdoor Implementation is a case-study instance of the AttackStepItem entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori",
         "submetamodel": "cyber-threat",
@@ -2607,6 +3031,19 @@ const caseData = {
             "description": "AS7: Backdoor Implementation implements T1005."
           },
           {
+            "id": "JgCm936JxhOEmBgDc_UP-14",
+            "name": "refersTo",
+            "label": "refersTo",
+            "source": "qzW-ANQ4cShhyDxj2iRk-29",
+            "sourceLabel": "AS7: Backdoor Implementation",
+            "sourceCardinality": "",
+            "target": "JgCm936JxhOEmBgDc_UP-13",
+            "targetLabel": "Backdoor",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "AS7: Backdoor Implementation refersTo Backdoor."
+          },
+          {
             "id": "xL1UhOB1JyQPO_Ga4dQB-1",
             "name": "compromises",
             "label": "compromises",
@@ -2625,11 +3062,11 @@ const caseData = {
             "label": "targetsResource",
             "source": "qzW-ANQ4cShhyDxj2iRk-29",
             "sourceLabel": "AS7: Backdoor Implementation",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "",
             "target": "QCLqYGuow9h_xnNMhb7T-2",
             "targetLabel": "Project Data",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 Resource",
+            "targetCardinality": "",
+            "cardinality": "",
             "description": "AS7: Backdoor Implementation targetsResource Project Data."
           }
         ],
@@ -2659,7 +3096,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -2727,7 +3164,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -2781,7 +3218,7 @@ const caseData = {
           "width": 120.0,
           "height": 60.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 60.0,
         "textMaxWidth": 108.0
       },
@@ -2862,7 +3299,7 @@ const caseData = {
           "width": 120.0,
           "height": 40.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 120.0,
         "layoutHeight": 40,
         "textMaxWidth": 108.0
       },
@@ -2946,7 +3383,7 @@ const caseData = {
         "label": "ASR1: Confidentiality of organization's data",
         "metamodelEntity": "Asset\nSecurityRequirement",
         "originalMetamodelEntity": "AssetSecurityRequirement",
-        "description": "ASR1: Confidentiality of organization's data is a case-study instance of the Asset\nSecurityRequirement entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AssetSecurityRequirement is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
+        "description": "ASR1: Confidentiality of organization's data is a case-study instance of the AssetSecurityRequirement entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AssetSecurityRequirement is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "organization",
@@ -3011,6 +3448,19 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "Asset 1 — 1..* Asset\nSecurityRequirement",
             "description": "Project Data hasSecurityRequirement ASR1: Confidentiality of organization's data."
+          },
+          {
+            "id": "PxmGDmhAHKnVwSBL0HCw-1",
+            "name": "impacts",
+            "label": "impacts",
+            "source": "JgCm936JxhOEmBgDc_UP-10",
+            "sourceLabel": "T1005",
+            "sourceCardinality": "",
+            "target": "qSmbUWHLwFiRWG7dhJGA-1",
+            "targetLabel": "ASR1: Confidentiality of organization's data",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "T1005 impacts ASR1: Confidentiality of organization's data."
           }
         ],
         "drawioId": "qSmbUWHLwFiRWG7dhJGA-1",
@@ -3070,14 +3520,14 @@ const caseData = {
             "id": "zjPglk1kbyInOb65LJGi-1",
             "name": "violates",
             "label": "violates",
-            "source": "JgCm936JxhOEmBgDc_UP-10",
-            "sourceLabel": "T1005",
-            "sourceCardinality": "1..*",
+            "source": "JgCm936JxhOEmBgDc_UP-13",
+            "sourceLabel": "Backdoor",
+            "sourceCardinality": "",
             "target": "9SliPCzggZYN6JWVdhkB-2",
             "targetLabel": "Confidentiality",
-            "targetCardinality": "1",
-            "cardinality": "TTP 1..* — 1 SecurityRequirement",
-            "description": "T1005 violates Confidentiality."
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "Backdoor violates Confidentiality."
           }
         ],
         "drawioId": "9SliPCzggZYN6JWVdhkB-2",
@@ -3140,11 +3590,11 @@ const caseData = {
             "label": "hostsResource",
             "source": "1cakm77nuum5QVv6bJuu-6",
             "sourceLabel": "N1: Workstation",
-            "sourceCardinality": "1",
+            "sourceCardinality": "",
             "target": "QCLqYGuow9h_xnNMhb7T-2",
             "targetLabel": "Project Data",
-            "targetCardinality": "1..*",
-            "cardinality": "Node 1 — 1..* Resource",
+            "targetCardinality": "",
+            "cardinality": "",
             "description": "N1: Workstation hostsResource Project Data."
           },
           {
@@ -3153,11 +3603,11 @@ const caseData = {
             "label": "targetsResource",
             "source": "qzW-ANQ4cShhyDxj2iRk-29",
             "sourceLabel": "AS7: Backdoor Implementation",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "",
             "target": "QCLqYGuow9h_xnNMhb7T-2",
             "targetLabel": "Project Data",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 Resource",
+            "targetCardinality": "",
+            "cardinality": "",
             "description": "AS7: Backdoor Implementation targetsResource Project Data."
           }
         ],
@@ -3226,9 +3676,9 @@ const caseData = {
           "width": 70.0,
           "height": 50.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 110,
         "layoutHeight": 50.0,
-        "textMaxWidth": 90
+        "textMaxWidth": 98
       },
       "position": {
         "x": 2225.0,
@@ -3255,17 +3705,17 @@ const caseData = {
         ],
         "outgoingRelations": [
           {
-            "id": "zjPglk1kbyInOb65LJGi-1",
-            "name": "violates",
-            "label": "violates",
+            "id": "PxmGDmhAHKnVwSBL0HCw-1",
+            "name": "impacts",
+            "label": "impacts",
             "source": "JgCm936JxhOEmBgDc_UP-10",
             "sourceLabel": "T1005",
-            "sourceCardinality": "1..*",
-            "target": "9SliPCzggZYN6JWVdhkB-2",
-            "targetLabel": "Confidentiality",
-            "targetCardinality": "1",
-            "cardinality": "TTP 1..* — 1 SecurityRequirement",
-            "description": "T1005 violates Confidentiality."
+            "sourceCardinality": "",
+            "target": "qSmbUWHLwFiRWG7dhJGA-1",
+            "targetLabel": "ASR1: Confidentiality of organization's data",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "T1005 impacts ASR1: Confidentiality of organization's data."
           }
         ],
         "incomingRelations": [
@@ -3294,1079 +3744,1317 @@ const caseData = {
           "width": 70.0,
           "height": 50.0
         },
-        "layoutWidth": 120,
+        "layoutWidth": 110,
         "layoutHeight": 50.0,
-        "textMaxWidth": 90
+        "textMaxWidth": 98
       },
       "position": {
         "x": 2225.0,
         "y": 1280.0
+      }
+    },
+    {
+      "data": {
+        "id": "JgCm936JxhOEmBgDc_UP-13",
+        "name": "Backdoor",
+        "label": "Backdoor",
+        "metamodelEntity": "AttackStep",
+        "originalMetamodelEntity": "AttackStep",
+        "description": "Backdoor is a case-study instance of the AttackStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStep is represented in the case-study implementation.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "Cyber Threat Intelligence reports",
+          "Internal inventories and authoritative repositories",
+          "Interviews with system, asset, or process owners"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "zjPglk1kbyInOb65LJGi-1",
+            "name": "violates",
+            "label": "violates",
+            "source": "JgCm936JxhOEmBgDc_UP-13",
+            "sourceLabel": "Backdoor",
+            "sourceCardinality": "",
+            "target": "9SliPCzggZYN6JWVdhkB-2",
+            "targetLabel": "Confidentiality",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "Backdoor violates Confidentiality."
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "JgCm936JxhOEmBgDc_UP-14",
+            "name": "refersTo",
+            "label": "refersTo",
+            "source": "qzW-ANQ4cShhyDxj2iRk-29",
+            "sourceLabel": "AS7: Backdoor Implementation",
+            "sourceCardinality": "",
+            "target": "JgCm936JxhOEmBgDc_UP-13",
+            "targetLabel": "Backdoor",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "AS7: Backdoor Implementation refersTo Backdoor."
+          }
+        ],
+        "drawioId": "JgCm936JxhOEmBgDc_UP-13",
+        "drawioPosition": {
+          "x": 955.0,
+          "y": 1245.0
+        },
+        "drawioGeometry": {
+          "x": 890.0,
+          "y": 1220.0,
+          "width": 130.0,
+          "height": 50.0
+        },
+        "layoutWidth": 130.0,
+        "layoutHeight": 50.0,
+        "textMaxWidth": 118.0
+      },
+      "position": {
+        "x": 1735.0,
+        "y": 1335.0
       }
     }
   ],
   "edges": [
     {
       "data": {
+        "id": "5_aewu5AFsPlSYAPBgC2-1",
+        "name": "basedIn",
+        "label": "basedIn",
+        "kind": "relationship",
+        "source": "HZHTnUwxUhuAmBVm-COV-1",
+        "target": "Wo6s_1948o2_fHKdvt1y-1",
+        "sourceLabel": "FourOrg",
+        "targetLabel": "USA",
+        "sourceCardinality": "1",
+        "targetCardinality": "",
+        "cardinality": "Organization 1 —  HomeCountry",
+        "metamodelSource": "Organization",
+        "metamodelTarget": "HomeCountry",
+        "description": "FourOrg basedIn USA.",
+        "drawioId": "5_aewu5AFsPlSYAPBgC2-1"
+      }
+    },
+    {
+      "data": {
+        "id": "5_aewu5AFsPlSYAPBgC2-4",
+        "name": "operatesIn",
+        "label": "operatesIn",
+        "kind": "relationship",
+        "source": "HZHTnUwxUhuAmBVm-COV-1",
+        "target": "5_aewu5AFsPlSYAPBgC2-3",
+        "sourceLabel": "FourOrg",
+        "targetLabel": "USA",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "metamodelSource": "Organization",
+        "metamodelTarget": "HomeCountry",
+        "description": "FourOrg operatesIn USA.",
+        "drawioId": "5_aewu5AFsPlSYAPBgC2-4"
+      }
+    },
+    {
+      "data": {
         "id": "qzW-ANQ4cShhyDxj2iRk-39",
-        "label": "manages",
         "name": "manages",
+        "label": "manages",
         "kind": "relationship",
         "source": "HZHTnUwxUhuAmBVm-COV-1",
         "target": "qzW-ANQ4cShhyDxj2iRk-38",
         "sourceLabel": "FourOrg",
         "targetLabel": "Prod-Infra",
-        "sourceMetamodelEntity": "Organization",
-        "targetMetamodelEntity": "Infrastructure",
-        "description": "FourOrg manages Prod-Infra.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-39",
         "sourceCardinality": "1",
         "targetCardinality": "1..*",
-        "cardinality": "Organization 1 — 1..* Infrastructure"
+        "cardinality": "Organization 1 — 1..* Infrastructure",
+        "metamodelSource": "Organization",
+        "metamodelTarget": "Infrastructure",
+        "description": "FourOrg manages Prod-Infra.",
+        "drawioId": "qzW-ANQ4cShhyDxj2iRk-39"
       }
     },
     {
       "data": {
         "id": "qVrTcyufrUnFQZm5Z7Rl-6",
-        "label": "hasBusinessRequirement",
         "name": "hasBusinessRequirement",
+        "label": "hasBusinessRequirement",
         "kind": "relationship",
         "source": "HZHTnUwxUhuAmBVm-COV-1",
         "target": "qVrTcyufrUnFQZm5Z7Rl-5",
         "sourceLabel": "FourOrg",
         "targetLabel": "BR1: Organization's data must remain confidential",
-        "sourceMetamodelEntity": "Organization",
-        "targetMetamodelEntity": "BusinessRequirement",
-        "description": "FourOrg hasBusinessRequirement BR1: Organization's data must remain confidential.",
-        "drawioId": "qVrTcyufrUnFQZm5Z7Rl-6",
         "sourceCardinality": "1",
         "targetCardinality": "1..*",
-        "cardinality": "Organization 1 — 1..* BusinessRequirement"
+        "cardinality": "Organization 1 — 1..* BusinessRequirement",
+        "metamodelSource": "Organization",
+        "metamodelTarget": "BusinessRequirement",
+        "description": "FourOrg hasBusinessRequirement BR1: Organization's data must remain confidential.",
+        "drawioId": "qVrTcyufrUnFQZm5Z7Rl-6"
       }
     },
     {
       "data": {
         "id": "-MfVsttqaDO7kn--14NE-2",
-        "label": "alias",
         "name": "alias",
+        "label": "alias",
         "kind": "relationship",
         "source": "LVuWc9dPByfjlFdt02Zd-1",
         "target": "-MfVsttqaDO7kn--14NE-1",
         "sourceLabel": "APT29",
         "targetLabel": "CozyBear",
-        "sourceMetamodelEntity": "ThreatActor",
-        "targetMetamodelEntity": "ThreatActor",
-        "description": "APT29 alias CozyBear.",
-        "drawioId": "-MfVsttqaDO7kn--14NE-2",
         "sourceCardinality": "0..*",
         "targetCardinality": "",
-        "cardinality": "ThreatActor 0..* —  ThreatActor"
+        "cardinality": "ThreatActor 0..* —  ThreatActor",
+        "metamodelSource": "ThreatActor",
+        "metamodelTarget": "ThreatActor",
+        "description": "APT29 alias CozyBear.",
+        "drawioId": "-MfVsttqaDO7kn--14NE-2"
       }
     },
     {
       "data": {
         "id": "-MfVsttqaDO7kn--14NE-5",
-        "label": "alias",
         "name": "alias",
+        "label": "alias",
         "kind": "relationship",
         "source": "LVuWc9dPByfjlFdt02Zd-1",
         "target": "-MfVsttqaDO7kn--14NE-4",
         "sourceLabel": "APT29",
         "targetLabel": "YTTRIUM",
-        "sourceMetamodelEntity": "ThreatActor",
-        "targetMetamodelEntity": "ThreatActor",
-        "description": "APT29 alias YTTRIUM.",
-        "drawioId": "-MfVsttqaDO7kn--14NE-5",
         "sourceCardinality": "0..*",
         "targetCardinality": "",
-        "cardinality": "ThreatActor 0..* —  ThreatActor"
+        "cardinality": "ThreatActor 0..* —  ThreatActor",
+        "metamodelSource": "ThreatActor",
+        "metamodelTarget": "ThreatActor",
+        "description": "APT29 alias YTTRIUM.",
+        "drawioId": "-MfVsttqaDO7kn--14NE-5"
       }
     },
     {
       "data": {
         "id": "dCjMzqmgwiT5h25rW3wv-1",
-        "label": "relatedTo",
         "name": "relatedTo",
+        "label": "relatedTo",
         "kind": "relationship",
         "source": "LVuWc9dPByfjlFdt02Zd-1",
         "target": "-MfVsttqaDO7kn--14NE-9",
         "sourceLabel": "APT29",
         "targetLabel": "Russia's SVR",
-        "sourceMetamodelEntity": "ThreatActor",
-        "targetMetamodelEntity": "Adversary",
-        "description": "APT29 relatedTo Russia's SVR.",
-        "drawioId": "dCjMzqmgwiT5h25rW3wv-1",
         "sourceCardinality": "1..*",
         "targetCardinality": "0..*",
-        "cardinality": "ThreatActor 1..* — 0..* Adversary"
+        "cardinality": "ThreatActor 1..* — 0..* Adversary",
+        "metamodelSource": "ThreatActor",
+        "metamodelTarget": "Adversary",
+        "description": "APT29 relatedTo Russia's SVR.",
+        "drawioId": "dCjMzqmgwiT5h25rW3wv-1"
       }
     },
     {
       "data": {
         "id": "xuD4CoUZLWJXzUS_sh0j-3",
-        "label": "initiates",
         "name": "initiates",
+        "label": "initiates",
         "kind": "relationship",
         "source": "LVuWc9dPByfjlFdt02Zd-1",
         "target": "xuD4CoUZLWJXzUS_sh0j-2",
         "sourceLabel": "APT29",
         "targetLabel": "Spearphishing Attack",
-        "sourceMetamodelEntity": "ThreatActor",
-        "targetMetamodelEntity": "Threat",
-        "description": "APT29 initiates Spearphishing Attack.",
-        "drawioId": "xuD4CoUZLWJXzUS_sh0j-3",
         "sourceCardinality": "1",
         "targetCardinality": "1",
-        "cardinality": "ThreatActor 1 — 1 Threat"
+        "cardinality": "ThreatActor 1 — 1 Threat",
+        "metamodelSource": "ThreatActor",
+        "metamodelTarget": "Threat",
+        "description": "APT29 initiates Spearphishing Attack.",
+        "drawioId": "xuD4CoUZLWJXzUS_sh0j-3"
       }
     },
     {
       "data": {
         "id": "-MfVsttqaDO7kn--14NE-7",
-        "label": "alias",
         "name": "alias",
+        "label": "alias",
         "kind": "relationship",
         "source": "-MfVsttqaDO7kn--14NE-4",
         "target": "-MfVsttqaDO7kn--14NE-1",
         "sourceLabel": "YTTRIUM",
         "targetLabel": "CozyBear",
-        "sourceMetamodelEntity": "ThreatActor",
-        "targetMetamodelEntity": "ThreatActor",
-        "description": "YTTRIUM alias CozyBear.",
-        "drawioId": "-MfVsttqaDO7kn--14NE-7",
         "sourceCardinality": "0..*",
         "targetCardinality": "",
-        "cardinality": "ThreatActor 0..* —  ThreatActor"
+        "cardinality": "ThreatActor 0..* —  ThreatActor",
+        "metamodelSource": "ThreatActor",
+        "metamodelTarget": "ThreatActor",
+        "description": "YTTRIUM alias CozyBear.",
+        "drawioId": "-MfVsttqaDO7kn--14NE-7"
       }
     },
     {
       "data": {
         "id": "dCjMzqmgwiT5h25rW3wv-4",
-        "label": "hasAdversaryType",
         "name": "hasAdversaryType",
+        "label": "hasAdversaryType",
         "kind": "relationship",
         "source": "-MfVsttqaDO7kn--14NE-9",
         "target": "dCjMzqmgwiT5h25rW3wv-3",
         "sourceLabel": "Russia's SVR",
         "targetLabel": "Nation State",
-        "sourceMetamodelEntity": "Adversary",
-        "targetMetamodelEntity": "AdversaryType",
-        "description": "Russia's SVR hasAdversaryType Nation State.",
-        "drawioId": "dCjMzqmgwiT5h25rW3wv-4",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "Adversary 1..* — 1 AdversaryType"
+        "cardinality": "Adversary 1..* — 1 AdversaryType",
+        "metamodelSource": "Adversary",
+        "metamodelTarget": "AdversaryType",
+        "description": "Russia's SVR hasAdversaryType Nation State.",
+        "drawioId": "dCjMzqmgwiT5h25rW3wv-4"
       }
     },
     {
       "data": {
         "id": "5p-efhzWygpeI9_lYFaW-3",
-        "label": "startsWith",
         "name": "startsWith",
+        "label": "startsWith",
         "kind": "relationship",
         "source": "xuD4CoUZLWJXzUS_sh0j-2",
         "target": "5p-efhzWygpeI9_lYFaW-2",
         "sourceLabel": "Spearphishing Attack",
         "targetLabel": "AS1: Spearphishing mimicking Onedrive",
-        "sourceMetamodelEntity": "Threat",
-        "targetMetamodelEntity": "ThreatStep",
-        "description": "Spearphishing Attack startsWith AS1: Spearphishing mimicking Onedrive.",
-        "drawioId": "5p-efhzWygpeI9_lYFaW-3",
         "sourceCardinality": "",
         "targetCardinality": "",
-        "cardinality": ""
+        "cardinality": "",
+        "metamodelSource": "Threat",
+        "metamodelTarget": "ThreatStep",
+        "description": "Spearphishing Attack startsWith AS1: Spearphishing mimicking Onedrive.",
+        "drawioId": "5p-efhzWygpeI9_lYFaW-3"
+      }
+    },
+    {
+      "data": {
+        "id": "MH3u3nxTp3A76fCaIXuf-2",
+        "name": "refersTo",
+        "label": "refersTo",
+        "kind": "relationship",
+        "source": "5p-efhzWygpeI9_lYFaW-2",
+        "target": "MH3u3nxTp3A76fCaIXuf-1",
+        "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
+        "targetLabel": "Spearphishing",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "AttackStep",
+        "description": "AS1: Spearphishing mimicking Onedrive refersTo Spearphishing.",
+        "drawioId": "MH3u3nxTp3A76fCaIXuf-2"
       }
     },
     {
       "data": {
         "id": "QWGctnTdT4-Q2VtuhLHI-3",
-        "label": "implements",
         "name": "implements",
+        "label": "implements",
         "kind": "relationship",
         "source": "5p-efhzWygpeI9_lYFaW-2",
         "target": "QWGctnTdT4-Q2VtuhLHI-2",
         "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
         "targetLabel": "T1566.003",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "TTP",
-        "description": "AS1: Spearphishing mimicking Onedrive implements T1566.003.",
-        "drawioId": "QWGctnTdT4-Q2VtuhLHI-3",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP"
+        "cardinality": "ThreatStep 1..* — 1 TTP",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "TTP",
+        "description": "AS1: Spearphishing mimicking Onedrive implements T1566.003.",
+        "drawioId": "QWGctnTdT4-Q2VtuhLHI-3"
       }
     },
     {
       "data": {
         "id": "P7PCyI3RzNPrK-RiMjAq-3",
-        "label": "followedBy",
         "name": "followedBy",
+        "label": "followedBy",
         "kind": "relationship",
         "source": "5p-efhzWygpeI9_lYFaW-2",
         "target": "P7PCyI3RzNPrK-RiMjAq-2",
         "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
         "targetLabel": "AS2: Redirect to compromised website",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "ThreatStep",
-        "description": "AS1: Spearphishing mimicking Onedrive followedBy AS2: Redirect to compromised website.",
-        "drawioId": "P7PCyI3RzNPrK-RiMjAq-3",
         "sourceCardinality": "0..*",
         "targetCardinality": "",
-        "cardinality": "ThreatStep 0..* —  ThreatStep"
+        "cardinality": "ThreatStep 0..* —  ThreatStep",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "ThreatStep",
+        "description": "AS1: Spearphishing mimicking Onedrive followedBy AS2: Redirect to compromised website.",
+        "drawioId": "P7PCyI3RzNPrK-RiMjAq-3"
+      }
+    },
+    {
+      "data": {
+        "id": "P7PCyI3RzNPrK-RiMjAq-10",
+        "name": "refersTo",
+        "label": "refersTo",
+        "kind": "relationship",
+        "source": "P7PCyI3RzNPrK-RiMjAq-2",
+        "target": "P7PCyI3RzNPrK-RiMjAq-9",
+        "sourceLabel": "AS2: Redirect to compromised website",
+        "targetLabel": "Use of compromised website",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "AttackStep",
+        "description": "AS2: Redirect to compromised website refersTo Use of compromised website.",
+        "drawioId": "P7PCyI3RzNPrK-RiMjAq-10"
       }
     },
     {
       "data": {
         "id": "gcXcCobT5xsXrkAcETY5-1",
-        "label": "exploits",
         "name": "exploits",
+        "label": "exploits",
         "kind": "relationship",
         "source": "P7PCyI3RzNPrK-RiMjAq-2",
         "target": "lRILMvQgxyY53MFmug6h-7",
         "sourceLabel": "AS2: Redirect to compromised website",
         "targetLabel": "Prone to Phishing",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "HumanVulnerability",
-        "description": "AS2: Redirect to compromised website exploits Prone to Phishing.",
-        "drawioId": "gcXcCobT5xsXrkAcETY5-1",
         "sourceCardinality": "",
         "targetCardinality": "",
-        "cardinality": ""
+        "cardinality": "",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "HumanVulnerability",
+        "description": "AS2: Redirect to compromised website exploits Prone to Phishing.",
+        "drawioId": "gcXcCobT5xsXrkAcETY5-1"
       }
     },
     {
       "data": {
         "id": "Hs5jixxFsbNwWR-Au2Cb-4",
-        "label": "followedBy",
         "name": "followedBy",
+        "label": "followedBy",
         "kind": "relationship",
         "source": "P7PCyI3RzNPrK-RiMjAq-2",
         "target": "Hs5jixxFsbNwWR-Au2Cb-3",
         "sourceLabel": "AS2: Redirect to compromised website",
         "targetLabel": "AS3: Download and Execute Malicious ZIP",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "ThreatStep",
-        "description": "AS2: Redirect to compromised website followedBy AS3: Download and Execute Malicious ZIP.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-4",
         "sourceCardinality": "0..*",
         "targetCardinality": "",
-        "cardinality": "ThreatStep 0..* —  ThreatStep"
+        "cardinality": "ThreatStep 0..* —  ThreatStep",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "ThreatStep",
+        "description": "AS2: Redirect to compromised website followedBy AS3: Download and Execute Malicious ZIP.",
+        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-4"
       }
     },
     {
       "data": {
         "id": "P7PCyI3RzNPrK-RiMjAq-6",
-        "label": "implements",
         "name": "implements",
+        "label": "implements",
         "kind": "relationship",
         "source": "P7PCyI3RzNPrK-RiMjAq-2",
         "target": "P7PCyI3RzNPrK-RiMjAq-8",
         "sourceLabel": "AS2: Redirect to compromised website",
         "targetLabel": "T1584.001",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "TTP",
-        "description": "AS2: Redirect to compromised website implements T1584.001.",
-        "drawioId": "P7PCyI3RzNPrK-RiMjAq-6",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP"
+        "cardinality": "ThreatStep 1..* — 1 TTP",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "TTP",
+        "description": "AS2: Redirect to compromised website implements T1584.001.",
+        "drawioId": "P7PCyI3RzNPrK-RiMjAq-6"
       }
     },
     {
       "data": {
         "id": "Hs5jixxFsbNwWR-Au2Cb-1",
-        "label": "exploitsVulnerability",
         "name": "exploitsVulnerability",
+        "label": "exploitsVulnerability",
         "kind": "relationship",
         "source": "P7PCyI3RzNPrK-RiMjAq-8",
         "target": "lRILMvQgxyY53MFmug6h-7",
         "sourceLabel": "T1584.001",
         "targetLabel": "Prone to Phishing",
-        "sourceMetamodelEntity": "TTP",
-        "targetMetamodelEntity": "HumanVulnerability",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "metamodelSource": "TTP",
+        "metamodelTarget": "HumanVulnerability",
         "description": "T1584.001 exploitsVulnerability Prone to Phishing.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-1",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "TTP 1..* — 1 Vulnerability"
+        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-1"
       }
     },
     {
       "data": {
         "id": "1cakm77nuum5QVv6bJuu-1",
-        "label": "hasAccessTo",
         "name": "hasAccessTo",
+        "label": "hasAccessTo",
         "kind": "relationship",
         "source": "1cakm77nuum5QVv6bJuu-3",
         "target": "1cakm77nuum5QVv6bJuu-6",
         "sourceLabel": "U1: Employee 1",
         "targetLabel": "N1: Workstation",
-        "sourceMetamodelEntity": "User",
-        "targetMetamodelEntity": "Node",
-        "description": "U1: Employee 1 hasAccessTo N1: Workstation.",
-        "drawioId": "1cakm77nuum5QVv6bJuu-1",
         "sourceCardinality": "",
         "targetCardinality": "",
-        "cardinality": ""
+        "cardinality": "",
+        "metamodelSource": "User",
+        "metamodelTarget": "Node",
+        "description": "U1: Employee 1 hasAccessTo N1: Workstation.",
+        "drawioId": "1cakm77nuum5QVv6bJuu-1"
       }
     },
     {
       "data": {
         "id": "1cakm77nuum5QVv6bJuu-4",
-        "label": "hasNodeType",
         "name": "hasNodeType",
+        "label": "hasNodeType",
         "kind": "relationship",
         "source": "1cakm77nuum5QVv6bJuu-6",
         "target": "1cakm77nuum5QVv6bJuu-7",
         "sourceLabel": "N1: Workstation",
         "targetLabel": "Desktop Computer",
-        "sourceMetamodelEntity": "Node",
-        "targetMetamodelEntity": "NodeType",
-        "description": "N1: Workstation hasNodeType Desktop Computer.",
-        "drawioId": "1cakm77nuum5QVv6bJuu-4",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "Node 1..* — 1 NodeType"
+        "cardinality": "Node 1..* — 1 NodeType",
+        "metamodelSource": "Node",
+        "metamodelTarget": "NodeType",
+        "description": "N1: Workstation hasNodeType Desktop Computer.",
+        "drawioId": "1cakm77nuum5QVv6bJuu-4"
       }
     },
     {
       "data": {
         "id": "WG_jXR4R0mnxslE-pLWJ-2",
-        "label": "hostsResource",
         "name": "hostsResource",
+        "label": "hostsResource",
         "kind": "relationship",
         "source": "1cakm77nuum5QVv6bJuu-6",
         "target": "QCLqYGuow9h_xnNMhb7T-2",
         "sourceLabel": "N1: Workstation",
         "targetLabel": "Project Data",
-        "sourceMetamodelEntity": "Node",
-        "targetMetamodelEntity": "Asset",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "metamodelSource": "Node",
+        "metamodelTarget": "Asset",
         "description": "N1: Workstation hostsResource Project Data.",
-        "drawioId": "WG_jXR4R0mnxslE-pLWJ-2",
-        "sourceCardinality": "1",
-        "targetCardinality": "1..*",
-        "cardinality": "Node 1 — 1..* Resource"
+        "drawioId": "WG_jXR4R0mnxslE-pLWJ-2"
       }
     },
     {
       "data": {
         "id": "lRILMvQgxyY53MFmug6h-1",
-        "label": "exploitsVulnerability",
         "name": "exploitsVulnerability",
+        "label": "exploitsVulnerability",
         "kind": "relationship",
         "source": "QWGctnTdT4-Q2VtuhLHI-2",
         "target": "lRILMvQgxyY53MFmug6h-7",
         "sourceLabel": "T1566.003",
         "targetLabel": "Prone to Phishing",
-        "sourceMetamodelEntity": "TTP",
-        "targetMetamodelEntity": "HumanVulnerability",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "metamodelSource": "TTP",
+        "metamodelTarget": "HumanVulnerability",
         "description": "T1566.003 exploitsVulnerability Prone to Phishing.",
-        "drawioId": "lRILMvQgxyY53MFmug6h-1",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "TTP 1..* — 1 Vulnerability"
+        "drawioId": "lRILMvQgxyY53MFmug6h-1"
       }
     },
     {
       "data": {
         "id": "lRILMvQgxyY53MFmug6h-3",
-        "label": "exploits",
         "name": "exploits",
+        "label": "exploits",
         "kind": "relationship",
         "source": "5p-efhzWygpeI9_lYFaW-2",
         "target": "lRILMvQgxyY53MFmug6h-7",
         "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
         "targetLabel": "Prone to Phishing",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "HumanVulnerability",
-        "description": "AS1: Spearphishing mimicking Onedrive exploits Prone to Phishing.",
-        "drawioId": "lRILMvQgxyY53MFmug6h-3",
         "sourceCardinality": "",
         "targetCardinality": "",
-        "cardinality": ""
+        "cardinality": "",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "HumanVulnerability",
+        "description": "AS1: Spearphishing mimicking Onedrive exploits Prone to Phishing.",
+        "drawioId": "lRILMvQgxyY53MFmug6h-3"
       }
     },
     {
       "data": {
         "id": "lRILMvQgxyY53MFmug6h-5",
-        "label": "affectsUser",
         "name": "affectsUser",
+        "label": "affectsUser",
         "kind": "relationship",
         "source": "lRILMvQgxyY53MFmug6h-7",
         "target": "1cakm77nuum5QVv6bJuu-3",
         "sourceLabel": "Prone to Phishing",
         "targetLabel": "U1: Employee 1",
-        "sourceMetamodelEntity": "HumanVulnerability",
-        "targetMetamodelEntity": "User",
-        "description": "Prone to Phishing affectsUser U1: Employee 1.",
-        "drawioId": "lRILMvQgxyY53MFmug6h-5",
         "sourceCardinality": "0..*",
         "targetCardinality": "0..*",
-        "cardinality": "HumanVulnerability 0..* — 0..* User"
+        "cardinality": "HumanVulnerability 0..* — 0..* User",
+        "metamodelSource": "HumanVulnerability",
+        "metamodelTarget": "User",
+        "description": "Prone to Phishing affectsUser U1: Employee 1.",
+        "drawioId": "lRILMvQgxyY53MFmug6h-5"
+      }
+    },
+    {
+      "data": {
+        "id": "Hs5jixxFsbNwWR-Au2Cb-7",
+        "name": "refersTo",
+        "label": "refersTo",
+        "kind": "relationship",
+        "source": "Hs5jixxFsbNwWR-Au2Cb-3",
+        "target": "Hs5jixxFsbNwWR-Au2Cb-6",
+        "sourceLabel": "AS3: Download and Execute Malicious ZIP",
+        "targetLabel": "User Execution of Malicious Files",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "AttackStep",
+        "description": "AS3: Download and Execute Malicious ZIP refersTo User Execution of Malicious Files.",
+        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-7"
       }
     },
     {
       "data": {
         "id": "Hs5jixxFsbNwWR-Au2Cb-12",
-        "label": "implements",
         "name": "implements",
+        "label": "implements",
         "kind": "relationship",
         "source": "Hs5jixxFsbNwWR-Au2Cb-3",
         "target": "Hs5jixxFsbNwWR-Au2Cb-11",
         "sourceLabel": "AS3: Download and Execute Malicious ZIP",
         "targetLabel": "T1204.002",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "TTP",
-        "description": "AS3: Download and Execute Malicious ZIP implements T1204.002.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-12",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP"
+        "cardinality": "ThreatStep 1..* — 1 TTP",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "TTP",
+        "description": "AS3: Download and Execute Malicious ZIP implements T1204.002.",
+        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-12"
       }
     },
     {
       "data": {
         "id": "Hs5jixxFsbNwWR-Au2Cb-17",
-        "label": "followedBy",
         "name": "followedBy",
+        "label": "followedBy",
         "kind": "relationship",
         "source": "Hs5jixxFsbNwWR-Au2Cb-3",
         "target": "Hs5jixxFsbNwWR-Au2Cb-16",
         "sourceLabel": "AS3: Download and Execute Malicious ZIP",
         "targetLabel": "AS4: DLL Implant with Powershell",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "ThreatStep",
-        "description": "AS3: Download and Execute Malicious ZIP followedBy AS4: DLL Implant with Powershell.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-17",
         "sourceCardinality": "0..*",
         "targetCardinality": "",
-        "cardinality": "ThreatStep 0..* —  ThreatStep"
+        "cardinality": "ThreatStep 0..* —  ThreatStep",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "ThreatStep",
+        "description": "AS3: Download and Execute Malicious ZIP followedBy AS4: DLL Implant with Powershell.",
+        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-17"
       }
     },
     {
       "data": {
         "id": "kntNElvYiTp8xnw6UYOk-2",
-        "label": "employs",
         "name": "employs",
+        "label": "employs",
         "kind": "relationship",
         "source": "Hs5jixxFsbNwWR-Au2Cb-3",
         "target": "kntNElvYiTp8xnw6UYOk-1",
         "sourceLabel": "AS3: Download and Execute Malicious ZIP",
         "targetLabel": "ds7002.zip",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "AttackToolInstance",
-        "description": "AS3: Download and Execute Malicious ZIP employs ds7002.zip.",
-        "drawioId": "kntNElvYiTp8xnw6UYOk-2",
         "sourceCardinality": "1..*",
         "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance"
+        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "AttackToolInstance",
+        "description": "AS3: Download and Execute Malicious ZIP employs ds7002.zip.",
+        "drawioId": "kntNElvYiTp8xnw6UYOk-2"
       }
     },
     {
       "data": {
         "id": "Hs5jixxFsbNwWR-Au2Cb-9",
-        "label": "exploits",
         "name": "exploits",
+        "label": "exploits",
         "kind": "relationship",
-        "source": "Hs5jixxFsbNwWR-Au2Cb-3",
+        "source": "Hs5jixxFsbNwWR-Au2Cb-6",
         "target": "lRILMvQgxyY53MFmug6h-7",
-        "sourceLabel": "AS3: Download and Execute Malicious ZIP",
+        "sourceLabel": "User Execution of Malicious Files",
         "targetLabel": "Prone to Phishing",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "HumanVulnerability",
-        "description": "AS3: Download and Execute Malicious ZIP exploits Prone to Phishing.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-9",
         "sourceCardinality": "",
         "targetCardinality": "",
-        "cardinality": ""
+        "cardinality": "",
+        "metamodelSource": "AttackStep",
+        "metamodelTarget": "HumanVulnerability",
+        "description": "User Execution of Malicious Files exploits Prone to Phishing.",
+        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-9"
       }
     },
     {
       "data": {
         "id": "Hs5jixxFsbNwWR-Au2Cb-14",
-        "label": "exploitsVulnerability",
         "name": "exploitsVulnerability",
+        "label": "exploitsVulnerability",
         "kind": "relationship",
         "source": "Hs5jixxFsbNwWR-Au2Cb-11",
         "target": "lRILMvQgxyY53MFmug6h-7",
         "sourceLabel": "T1204.002",
         "targetLabel": "Prone to Phishing",
-        "sourceMetamodelEntity": "TTP",
-        "targetMetamodelEntity": "HumanVulnerability",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "metamodelSource": "TTP",
+        "metamodelTarget": "HumanVulnerability",
         "description": "T1204.002 exploitsVulnerability Prone to Phishing.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-14",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "TTP 1..* — 1 Vulnerability"
+        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-14"
+      }
+    },
+    {
+      "data": {
+        "id": "Hs5jixxFsbNwWR-Au2Cb-23",
+        "name": "refersTo",
+        "label": "refersTo",
+        "kind": "relationship",
+        "source": "Hs5jixxFsbNwWR-Au2Cb-16",
+        "target": "Hs5jixxFsbNwWR-Au2Cb-22",
+        "sourceLabel": "AS4: DLL Implant with Powershell",
+        "targetLabel": "Inject of Malicious Files",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "AttackStep",
+        "description": "AS4: DLL Implant with Powershell refersTo Inject of Malicious Files.",
+        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-23"
       }
     },
     {
       "data": {
         "id": "i68WAE7NELcuDDsLpOV2-3",
-        "label": "followedBy",
         "name": "followedBy",
+        "label": "followedBy",
         "kind": "relationship",
         "source": "Hs5jixxFsbNwWR-Au2Cb-16",
         "target": "i68WAE7NELcuDDsLpOV2-2",
         "sourceLabel": "AS4: DLL Implant with Powershell",
         "targetLabel": "AS5: Malicious File Execution",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "ThreatStep",
-        "description": "AS4: DLL Implant with Powershell followedBy AS5: Malicious File Execution.",
-        "drawioId": "i68WAE7NELcuDDsLpOV2-3",
         "sourceCardinality": "0..*",
         "targetCardinality": "",
-        "cardinality": "ThreatStep 0..* —  ThreatStep"
+        "cardinality": "ThreatStep 0..* —  ThreatStep",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "ThreatStep",
+        "description": "AS4: DLL Implant with Powershell followedBy AS5: Malicious File Execution.",
+        "drawioId": "i68WAE7NELcuDDsLpOV2-3"
       }
     },
     {
       "data": {
         "id": "i68WAE7NELcuDDsLpOV2-11",
-        "label": "employs",
         "name": "employs",
+        "label": "employs",
         "kind": "relationship",
         "source": "Hs5jixxFsbNwWR-Au2Cb-16",
         "target": "i68WAE7NELcuDDsLpOV2-6",
         "sourceLabel": "AS4: DLL Implant with Powershell",
         "targetLabel": "Powershell Instance",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "AttackToolInstance",
-        "description": "AS4: DLL Implant with Powershell employs Powershell Instance.",
-        "drawioId": "i68WAE7NELcuDDsLpOV2-11",
         "sourceCardinality": "1..*",
         "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance"
+        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "AttackToolInstance",
+        "description": "AS4: DLL Implant with Powershell employs Powershell Instance.",
+        "drawioId": "i68WAE7NELcuDDsLpOV2-11"
       }
     },
     {
       "data": {
         "id": "Hs5jixxFsbNwWR-Au2Cb-19",
-        "label": "implements",
         "name": "implements",
+        "label": "implements",
         "kind": "relationship",
         "source": "Hs5jixxFsbNwWR-Au2Cb-16",
         "target": "Hs5jixxFsbNwWR-Au2Cb-21",
         "sourceLabel": "AS4: DLL Implant with Powershell",
         "targetLabel": "T1059.001",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "TTP",
-        "description": "AS4: DLL Implant with Powershell implements T1059.001.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-19",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP"
+        "cardinality": "ThreatStep 1..* — 1 TTP",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "TTP",
+        "description": "AS4: DLL Implant with Powershell implements T1059.001.",
+        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-19"
       }
     },
     {
       "data": {
         "id": "7ORuww9_r7kVZ126CwW4-3",
-        "label": "instanceOf",
         "name": "instanceOf",
+        "label": "instanceOf",
         "kind": "relationship",
         "source": "kntNElvYiTp8xnw6UYOk-1",
         "target": "7ORuww9_r7kVZ126CwW4-2",
         "sourceLabel": "ds7002.zip",
         "targetLabel": "ZIP File",
-        "sourceMetamodelEntity": "AttackToolInstance",
-        "targetMetamodelEntity": "AttackTool",
-        "description": "ds7002.zip instanceOf ZIP File.",
-        "drawioId": "7ORuww9_r7kVZ126CwW4-3",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool"
+        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+        "metamodelSource": "AttackToolInstance",
+        "metamodelTarget": "AttackTool",
+        "description": "ds7002.zip instanceOf ZIP File.",
+        "drawioId": "7ORuww9_r7kVZ126CwW4-3"
       }
     },
     {
       "data": {
         "id": "i68WAE7NELcuDDsLpOV2-13",
-        "label": "deploys",
         "name": "deploys",
+        "label": "deploys",
         "kind": "relationship",
         "source": "i68WAE7NELcuDDsLpOV2-6",
         "target": "i68WAE7NELcuDDsLpOV2-12",
         "sourceLabel": "Powershell Instance",
         "targetLabel": "ds7002.PDF",
-        "sourceMetamodelEntity": "AttackToolInstance",
-        "targetMetamodelEntity": "AttackToolInstance",
-        "description": "Powershell Instance deploys ds7002.PDF.",
-        "drawioId": "i68WAE7NELcuDDsLpOV2-13",
         "sourceCardinality": "0..*",
         "targetCardinality": "",
-        "cardinality": "AttackToolInstance 0..* —  AttackToolInstance"
+        "cardinality": "AttackToolInstance 0..* —  AttackToolInstance",
+        "metamodelSource": "AttackToolInstance",
+        "metamodelTarget": "AttackToolInstance",
+        "description": "Powershell Instance deploys ds7002.PDF.",
+        "drawioId": "i68WAE7NELcuDDsLpOV2-13"
       }
     },
     {
       "data": {
         "id": "i68WAE7NELcuDDsLpOV2-16",
-        "label": "deploys",
         "name": "deploys",
+        "label": "deploys",
         "kind": "relationship",
         "source": "kntNElvYiTp8xnw6UYOk-1",
         "target": "i68WAE7NELcuDDsLpOV2-15",
         "sourceLabel": "ds7002.zip",
         "targetLabel": "ds7002.lnk",
-        "sourceMetamodelEntity": "AttackToolInstance",
-        "targetMetamodelEntity": "AttackToolInstance",
-        "description": "ds7002.zip deploys ds7002.lnk.",
-        "drawioId": "i68WAE7NELcuDDsLpOV2-16",
         "sourceCardinality": "0..*",
         "targetCardinality": "",
-        "cardinality": "AttackToolInstance 0..* —  AttackToolInstance"
+        "cardinality": "AttackToolInstance 0..* —  AttackToolInstance",
+        "metamodelSource": "AttackToolInstance",
+        "metamodelTarget": "AttackToolInstance",
+        "description": "ds7002.zip deploys ds7002.lnk.",
+        "drawioId": "i68WAE7NELcuDDsLpOV2-16"
       }
     },
     {
       "data": {
         "id": "afhzImNPabiAoD0HF1qV-2",
-        "label": "associatedTo",
         "name": "associatedTo",
+        "label": "associatedTo",
         "kind": "relationship",
         "source": "afhzImNPabiAoD0HF1qV-1",
         "target": "kntNElvYiTp8xnw6UYOk-1",
         "sourceLabel": "cd92f19d3ad4ec50f6d19652af010fe07dca55e1",
         "targetLabel": "ds7002.zip",
-        "sourceMetamodelEntity": "Indicator",
-        "targetMetamodelEntity": "AttackToolInstance",
-        "description": "cd92f19d3ad4ec50f6d19652af010fe07dca55e1 associatedTo ds7002.zip.",
-        "drawioId": "afhzImNPabiAoD0HF1qV-2",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "Indicator 1..* — 1 AttackToolInstance"
+        "cardinality": "Indicator 1..* — 1 AttackToolInstance",
+        "metamodelSource": "Indicator",
+        "metamodelTarget": "AttackToolInstance",
+        "description": "cd92f19d3ad4ec50f6d19652af010fe07dca55e1 associatedTo ds7002.zip.",
+        "drawioId": "afhzImNPabiAoD0HF1qV-2"
       }
     },
     {
       "data": {
         "id": "qzW-ANQ4cShhyDxj2iRk-20",
-        "label": "implements",
         "name": "implements",
+        "label": "implements",
         "kind": "relationship",
         "source": "i68WAE7NELcuDDsLpOV2-2",
         "target": "qzW-ANQ4cShhyDxj2iRk-19",
         "sourceLabel": "AS5: Malicious File Execution",
         "targetLabel": "T1218.011",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "TTP",
-        "description": "AS5: Malicious File Execution implements T1218.011.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-20",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP"
+        "cardinality": "ThreatStep 1..* — 1 TTP",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "TTP",
+        "description": "AS5: Malicious File Execution implements T1218.011.",
+        "drawioId": "qzW-ANQ4cShhyDxj2iRk-20"
       }
     },
     {
       "data": {
         "id": "qzW-ANQ4cShhyDxj2iRk-22",
-        "label": "employs",
         "name": "employs",
+        "label": "employs",
         "kind": "relationship",
         "source": "i68WAE7NELcuDDsLpOV2-2",
         "target": "i68WAE7NELcuDDsLpOV2-6",
         "sourceLabel": "AS5: Malicious File Execution",
         "targetLabel": "Powershell Instance",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "AttackToolInstance",
-        "description": "AS5: Malicious File Execution employs Powershell Instance.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-22",
         "sourceCardinality": "1..*",
         "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance"
+        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "AttackToolInstance",
+        "description": "AS5: Malicious File Execution employs Powershell Instance.",
+        "drawioId": "qzW-ANQ4cShhyDxj2iRk-22"
       }
     },
     {
       "data": {
         "id": "qzW-ANQ4cShhyDxj2iRk-24",
-        "label": "employs",
         "name": "employs",
+        "label": "employs",
         "kind": "relationship",
         "source": "i68WAE7NELcuDDsLpOV2-2",
         "target": "qzW-ANQ4cShhyDxj2iRk-3",
         "sourceLabel": "AS5: Malicious File Execution",
         "targetLabel": "cyzfc.dat",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "AttackToolInstance",
-        "description": "AS5: Malicious File Execution employs cyzfc.dat.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-24",
         "sourceCardinality": "1..*",
         "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance"
+        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "AttackToolInstance",
+        "description": "AS5: Malicious File Execution employs cyzfc.dat.",
+        "drawioId": "qzW-ANQ4cShhyDxj2iRk-24"
       }
     },
     {
       "data": {
         "id": "qzW-ANQ4cShhyDxj2iRk-27",
-        "label": "followedBy",
         "name": "followedBy",
+        "label": "followedBy",
         "kind": "relationship",
         "source": "i68WAE7NELcuDDsLpOV2-2",
         "target": "qzW-ANQ4cShhyDxj2iRk-26",
         "sourceLabel": "AS5: Malicious File Execution",
         "targetLabel": "AS6: Deploy Cobalt Strike",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "ThreatStep",
-        "description": "AS5: Malicious File Execution followedBy AS6: Deploy Cobalt Strike.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-27",
         "sourceCardinality": "0..*",
         "targetCardinality": "",
-        "cardinality": "ThreatStep 0..* —  ThreatStep"
+        "cardinality": "ThreatStep 0..* —  ThreatStep",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "ThreatStep",
+        "description": "AS5: Malicious File Execution followedBy AS6: Deploy Cobalt Strike.",
+        "drawioId": "qzW-ANQ4cShhyDxj2iRk-27"
       }
     },
     {
       "data": {
         "id": "JgCm936JxhOEmBgDc_UP-7",
-        "label": "implements",
         "name": "implements",
+        "label": "implements",
         "kind": "relationship",
         "source": "qzW-ANQ4cShhyDxj2iRk-26",
         "target": "JgCm936JxhOEmBgDc_UP-6",
         "sourceLabel": "AS6: Deploy Cobalt Strike",
         "targetLabel": "T1588.002",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "TTP",
-        "description": "AS6: Deploy Cobalt Strike implements T1588.002.",
-        "drawioId": "JgCm936JxhOEmBgDc_UP-7",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP"
+        "cardinality": "ThreatStep 1..* — 1 TTP",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "TTP",
+        "description": "AS6: Deploy Cobalt Strike implements T1588.002.",
+        "drawioId": "JgCm936JxhOEmBgDc_UP-7"
       }
     },
     {
       "data": {
         "id": "i68WAE7NELcuDDsLpOV2-4",
-        "label": "instanceOf",
         "name": "instanceOf",
+        "label": "instanceOf",
         "kind": "relationship",
         "source": "i68WAE7NELcuDDsLpOV2-6",
         "target": "i68WAE7NELcuDDsLpOV2-10",
         "sourceLabel": "Powershell Instance",
         "targetLabel": "Powershell",
-        "sourceMetamodelEntity": "AttackToolInstance",
-        "targetMetamodelEntity": "AttackTool",
-        "description": "Powershell Instance instanceOf Powershell.",
-        "drawioId": "i68WAE7NELcuDDsLpOV2-4",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool"
+        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+        "metamodelSource": "AttackToolInstance",
+        "metamodelTarget": "AttackTool",
+        "description": "Powershell Instance instanceOf Powershell.",
+        "drawioId": "i68WAE7NELcuDDsLpOV2-4"
       }
     },
     {
       "data": {
         "id": "qzW-ANQ4cShhyDxj2iRk-4",
-        "label": "deploys",
         "name": "deploys",
+        "label": "deploys",
         "kind": "relationship",
         "source": "i68WAE7NELcuDDsLpOV2-6",
         "target": "qzW-ANQ4cShhyDxj2iRk-3",
         "sourceLabel": "Powershell Instance",
         "targetLabel": "cyzfc.dat",
-        "sourceMetamodelEntity": "AttackToolInstance",
-        "targetMetamodelEntity": "AttackToolInstance",
-        "description": "Powershell Instance deploys cyzfc.dat.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-4",
         "sourceCardinality": "0..*",
         "targetCardinality": "",
-        "cardinality": "AttackToolInstance 0..* —  AttackToolInstance"
+        "cardinality": "AttackToolInstance 0..* —  AttackToolInstance",
+        "metamodelSource": "AttackToolInstance",
+        "metamodelTarget": "AttackToolInstance",
+        "description": "Powershell Instance deploys cyzfc.dat.",
+        "drawioId": "qzW-ANQ4cShhyDxj2iRk-4"
       }
     },
     {
       "data": {
         "id": "qzW-ANQ4cShhyDxj2iRk-10",
-        "label": "instanceOf",
         "name": "instanceOf",
+        "label": "instanceOf",
         "kind": "relationship",
         "source": "i68WAE7NELcuDDsLpOV2-12",
         "target": "qzW-ANQ4cShhyDxj2iRk-9",
         "sourceLabel": "ds7002.PDF",
         "targetLabel": "PDF File",
-        "sourceMetamodelEntity": "AttackToolInstance",
-        "targetMetamodelEntity": "AttackTool",
-        "description": "ds7002.PDF instanceOf PDF File.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-10",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool"
+        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+        "metamodelSource": "AttackToolInstance",
+        "metamodelTarget": "AttackTool",
+        "description": "ds7002.PDF instanceOf PDF File.",
+        "drawioId": "qzW-ANQ4cShhyDxj2iRk-10"
       }
     },
     {
       "data": {
         "id": "qzW-ANQ4cShhyDxj2iRk-7",
-        "label": "instanceOf",
         "name": "instanceOf",
+        "label": "instanceOf",
         "kind": "relationship",
         "source": "i68WAE7NELcuDDsLpOV2-15",
         "target": "qzW-ANQ4cShhyDxj2iRk-6",
         "sourceLabel": "ds7002.lnk",
         "targetLabel": "LNK File",
-        "sourceMetamodelEntity": "AttackToolInstance",
-        "targetMetamodelEntity": "AttackTool",
-        "description": "ds7002.lnk instanceOf LNK File.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-7",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool"
+        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+        "metamodelSource": "AttackToolInstance",
+        "metamodelTarget": "AttackTool",
+        "description": "ds7002.lnk instanceOf LNK File.",
+        "drawioId": "qzW-ANQ4cShhyDxj2iRk-7"
       }
     },
     {
       "data": {
         "id": "qzW-ANQ4cShhyDxj2iRk-13",
-        "label": "instanceOf",
         "name": "instanceOf",
+        "label": "instanceOf",
         "kind": "relationship",
         "source": "qzW-ANQ4cShhyDxj2iRk-3",
         "target": "qzW-ANQ4cShhyDxj2iRk-12",
         "sourceLabel": "cyzfc.dat",
         "targetLabel": "DAT File",
-        "sourceMetamodelEntity": "AttackToolInstance",
-        "targetMetamodelEntity": "AttackTool",
-        "description": "cyzfc.dat instanceOf DAT File.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-13",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool"
+        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+        "metamodelSource": "AttackToolInstance",
+        "metamodelTarget": "AttackTool",
+        "description": "cyzfc.dat instanceOf DAT File.",
+        "drawioId": "qzW-ANQ4cShhyDxj2iRk-13"
       }
     },
     {
       "data": {
         "id": "qzW-ANQ4cShhyDxj2iRk-16",
-        "label": "refersTo",
         "name": "refersTo",
+        "label": "refersTo",
         "kind": "relationship",
         "source": "i68WAE7NELcuDDsLpOV2-2",
         "target": "qzW-ANQ4cShhyDxj2iRk-18",
         "sourceLabel": "AS5: Malicious File Execution",
         "targetLabel": "Execute DLL",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "ThreatStep",
-        "description": "AS5: Malicious File Execution refersTo Execute DLL.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-16",
         "sourceCardinality": "",
         "targetCardinality": "",
-        "cardinality": ""
+        "cardinality": "",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "AttackStep",
+        "description": "AS5: Malicious File Execution refersTo Execute DLL.",
+        "drawioId": "qzW-ANQ4cShhyDxj2iRk-16"
       }
     },
     {
       "data": {
         "id": "qzW-ANQ4cShhyDxj2iRk-30",
-        "label": "followedBy",
         "name": "followedBy",
+        "label": "followedBy",
         "kind": "relationship",
         "source": "qzW-ANQ4cShhyDxj2iRk-26",
         "target": "qzW-ANQ4cShhyDxj2iRk-29",
         "sourceLabel": "AS6: Deploy Cobalt Strike",
         "targetLabel": "AS7: Backdoor Implementation",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "ThreatStep",
-        "description": "AS6: Deploy Cobalt Strike followedBy AS7: Backdoor Implementation.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-30",
         "sourceCardinality": "0..*",
         "targetCardinality": "",
-        "cardinality": "ThreatStep 0..* —  ThreatStep"
+        "cardinality": "ThreatStep 0..* —  ThreatStep",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "ThreatStep",
+        "description": "AS6: Deploy Cobalt Strike followedBy AS7: Backdoor Implementation.",
+        "drawioId": "qzW-ANQ4cShhyDxj2iRk-30"
       }
     },
     {
       "data": {
         "id": "qzW-ANQ4cShhyDxj2iRk-33",
-        "label": "employs",
         "name": "employs",
+        "label": "employs",
         "kind": "relationship",
         "source": "qzW-ANQ4cShhyDxj2iRk-26",
         "target": "qzW-ANQ4cShhyDxj2iRk-32",
         "sourceLabel": "AS6: Deploy Cobalt Strike",
         "targetLabel": "Cobalt Strike Instance",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "AttackToolInstance",
-        "description": "AS6: Deploy Cobalt Strike employs Cobalt Strike Instance.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-33",
         "sourceCardinality": "1..*",
         "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance"
+        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "AttackToolInstance",
+        "description": "AS6: Deploy Cobalt Strike employs Cobalt Strike Instance.",
+        "drawioId": "qzW-ANQ4cShhyDxj2iRk-33"
+      }
+    },
+    {
+      "data": {
+        "id": "JgCm936JxhOEmBgDc_UP-4",
+        "name": "refersTo",
+        "label": "refersTo",
+        "kind": "relationship",
+        "source": "qzW-ANQ4cShhyDxj2iRk-26",
+        "target": "Hs5jixxFsbNwWR-Au2Cb-22",
+        "sourceLabel": "AS6: Deploy Cobalt Strike",
+        "targetLabel": "Inject of Malicious Files",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "AttackStep",
+        "description": "AS6: Deploy Cobalt Strike refersTo Inject of Malicious Files.",
+        "drawioId": "JgCm936JxhOEmBgDc_UP-4"
       }
     },
     {
       "data": {
         "id": "JgCm936JxhOEmBgDc_UP-11",
-        "label": "implements",
         "name": "implements",
+        "label": "implements",
         "kind": "relationship",
         "source": "qzW-ANQ4cShhyDxj2iRk-29",
         "target": "JgCm936JxhOEmBgDc_UP-10",
         "sourceLabel": "AS7: Backdoor Implementation",
         "targetLabel": "T1005",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "TTP",
-        "description": "AS7: Backdoor Implementation implements T1005.",
-        "drawioId": "JgCm936JxhOEmBgDc_UP-11",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP"
+        "cardinality": "ThreatStep 1..* — 1 TTP",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "TTP",
+        "description": "AS7: Backdoor Implementation implements T1005.",
+        "drawioId": "JgCm936JxhOEmBgDc_UP-11"
+      }
+    },
+    {
+      "data": {
+        "id": "JgCm936JxhOEmBgDc_UP-14",
+        "name": "refersTo",
+        "label": "refersTo",
+        "kind": "relationship",
+        "source": "qzW-ANQ4cShhyDxj2iRk-29",
+        "target": "JgCm936JxhOEmBgDc_UP-13",
+        "sourceLabel": "AS7: Backdoor Implementation",
+        "targetLabel": "Backdoor",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "AttackStep",
+        "description": "AS7: Backdoor Implementation refersTo Backdoor.",
+        "drawioId": "JgCm936JxhOEmBgDc_UP-14"
       }
     },
     {
       "data": {
         "id": "xL1UhOB1JyQPO_Ga4dQB-1",
-        "label": "compromises",
         "name": "compromises",
+        "label": "compromises",
         "kind": "relationship",
         "source": "qzW-ANQ4cShhyDxj2iRk-29",
         "target": "qSmbUWHLwFiRWG7dhJGA-1",
         "sourceLabel": "AS7: Backdoor Implementation",
         "targetLabel": "ASR1: Confidentiality of organization's data",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "Asset\nSecurityRequirement",
-        "description": "AS7: Backdoor Implementation compromises ASR1: Confidentiality of organization's data.",
-        "drawioId": "xL1UhOB1JyQPO_Ga4dQB-1",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 Asset\nSecurityRequirement"
+        "cardinality": "ThreatStep 1..* — 1 Asset\nSecurityRequirement",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "Asset\nSecurityRequirement",
+        "description": "AS7: Backdoor Implementation compromises ASR1: Confidentiality of organization's data.",
+        "drawioId": "xL1UhOB1JyQPO_Ga4dQB-1"
       }
     },
     {
       "data": {
         "id": "sm1cul3d3wHS5KGZIJT--1",
-        "label": "targetsResource",
         "name": "targetsResource",
+        "label": "targetsResource",
         "kind": "relationship",
         "source": "qzW-ANQ4cShhyDxj2iRk-29",
         "target": "QCLqYGuow9h_xnNMhb7T-2",
         "sourceLabel": "AS7: Backdoor Implementation",
         "targetLabel": "Project Data",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "Asset",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "metamodelSource": "ThreatStep",
+        "metamodelTarget": "Asset",
         "description": "AS7: Backdoor Implementation targetsResource Project Data.",
-        "drawioId": "sm1cul3d3wHS5KGZIJT--1",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 Resource"
+        "drawioId": "sm1cul3d3wHS5KGZIJT--1"
       }
     },
     {
       "data": {
         "id": "qzW-ANQ4cShhyDxj2iRk-36",
-        "label": "instanceOf",
         "name": "instanceOf",
+        "label": "instanceOf",
         "kind": "relationship",
         "source": "qzW-ANQ4cShhyDxj2iRk-32",
         "target": "qzW-ANQ4cShhyDxj2iRk-35",
         "sourceLabel": "Cobalt Strike Instance",
         "targetLabel": "Cobalt Strike",
-        "sourceMetamodelEntity": "AttackToolInstance",
-        "targetMetamodelEntity": "AttackTool",
-        "description": "Cobalt Strike Instance instanceOf Cobalt Strike.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-36",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool"
+        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+        "metamodelSource": "AttackToolInstance",
+        "metamodelTarget": "AttackTool",
+        "description": "Cobalt Strike Instance instanceOf Cobalt Strike.",
+        "drawioId": "qzW-ANQ4cShhyDxj2iRk-36"
       }
     },
     {
       "data": {
         "id": "qzW-ANQ4cShhyDxj2iRk-41",
-        "label": "usedBy",
         "name": "usedBy",
+        "label": "usedBy",
         "kind": "relationship",
         "source": "qzW-ANQ4cShhyDxj2iRk-38",
         "target": "1cakm77nuum5QVv6bJuu-3",
         "sourceLabel": "Prod-Infra",
         "targetLabel": "U1: Employee 1",
-        "sourceMetamodelEntity": "Infrastructure",
-        "targetMetamodelEntity": "User",
-        "description": "Prod-Infra usedBy U1: Employee 1.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-41",
         "sourceCardinality": "1",
         "targetCardinality": "1..*",
-        "cardinality": "Infrastructure 1 — 1..* User"
+        "cardinality": "Infrastructure 1 — 1..* User",
+        "metamodelSource": "Infrastructure",
+        "metamodelTarget": "User",
+        "description": "Prod-Infra usedBy U1: Employee 1.",
+        "drawioId": "qzW-ANQ4cShhyDxj2iRk-41"
       }
     },
     {
       "data": {
         "id": "qVrTcyufrUnFQZm5Z7Rl-3",
-        "label": "madeBy",
         "name": "madeBy",
+        "label": "madeBy",
         "kind": "relationship",
         "source": "qzW-ANQ4cShhyDxj2iRk-38",
         "target": "1cakm77nuum5QVv6bJuu-6",
         "sourceLabel": "Prod-Infra",
         "targetLabel": "N1: Workstation",
-        "sourceMetamodelEntity": "Infrastructure",
-        "targetMetamodelEntity": "Node",
-        "description": "Prod-Infra madeBy N1: Workstation.",
-        "drawioId": "qVrTcyufrUnFQZm5Z7Rl-3",
         "sourceCardinality": "1",
         "targetCardinality": "1..*",
-        "cardinality": "Infrastructure 1 — 1..* Node"
+        "cardinality": "Infrastructure 1 — 1..* Node",
+        "metamodelSource": "Infrastructure",
+        "metamodelTarget": "Node",
+        "description": "Prod-Infra madeBy N1: Workstation.",
+        "drawioId": "qVrTcyufrUnFQZm5Z7Rl-3"
       }
     },
     {
       "data": {
         "id": "qSmbUWHLwFiRWG7dhJGA-2",
-        "label": "drivesSecurityRequirement",
         "name": "drivesSecurityRequirement",
+        "label": "drivesSecurityRequirement",
         "kind": "relationship",
         "source": "qVrTcyufrUnFQZm5Z7Rl-5",
         "target": "qSmbUWHLwFiRWG7dhJGA-1",
         "sourceLabel": "BR1: Organization's data must remain confidential",
         "targetLabel": "ASR1: Confidentiality of organization's data",
-        "sourceMetamodelEntity": "BusinessRequirement",
-        "targetMetamodelEntity": "Asset\nSecurityRequirement",
-        "description": "BR1: Organization's data must remain confidential drivesSecurityRequirement ASR1: Confidentiality of organization's data.",
-        "drawioId": "qSmbUWHLwFiRWG7dhJGA-2",
         "sourceCardinality": "1..*",
         "targetCardinality": "1..*",
-        "cardinality": "BusinessRequirement 1..* — 1..* Asset\nSecurityRequirement"
+        "cardinality": "BusinessRequirement 1..* — 1..* Asset\nSecurityRequirement",
+        "metamodelSource": "BusinessRequirement",
+        "metamodelTarget": "Asset\nSecurityRequirement",
+        "description": "BR1: Organization's data must remain confidential drivesSecurityRequirement ASR1: Confidentiality of organization's data.",
+        "drawioId": "qSmbUWHLwFiRWG7dhJGA-2"
       }
     },
     {
       "data": {
         "id": "9SliPCzggZYN6JWVdhkB-3",
-        "label": "implementationOf",
         "name": "implementationOf",
+        "label": "implementationOf",
         "kind": "relationship",
         "source": "qSmbUWHLwFiRWG7dhJGA-1",
         "target": "9SliPCzggZYN6JWVdhkB-2",
         "sourceLabel": "ASR1: Confidentiality of organization's data",
         "targetLabel": "Confidentiality",
-        "sourceMetamodelEntity": "Asset\nSecurityRequirement",
-        "targetMetamodelEntity": "SecurityRequirement",
-        "description": "ASR1: Confidentiality of organization's data implementationOf Confidentiality.",
-        "drawioId": "9SliPCzggZYN6JWVdhkB-3",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "Asset\nSecurityRequirement 1..* — 1 SecurityRequirement"
+        "cardinality": "Asset\nSecurityRequirement 1..* — 1 SecurityRequirement",
+        "metamodelSource": "Asset\nSecurityRequirement",
+        "metamodelTarget": "SecurityRequirement",
+        "description": "ASR1: Confidentiality of organization's data implementationOf Confidentiality.",
+        "drawioId": "9SliPCzggZYN6JWVdhkB-3"
       }
     },
     {
       "data": {
         "id": "QCLqYGuow9h_xnNMhb7T-4",
-        "label": "hasSecurityRequirement",
         "name": "hasSecurityRequirement",
+        "label": "hasSecurityRequirement",
         "kind": "relationship",
         "source": "QCLqYGuow9h_xnNMhb7T-2",
         "target": "qSmbUWHLwFiRWG7dhJGA-1",
         "sourceLabel": "Project Data",
         "targetLabel": "ASR1: Confidentiality of organization's data",
-        "sourceMetamodelEntity": "Asset",
-        "targetMetamodelEntity": "Asset\nSecurityRequirement",
-        "description": "Project Data hasSecurityRequirement ASR1: Confidentiality of organization's data.",
-        "drawioId": "QCLqYGuow9h_xnNMhb7T-4",
         "sourceCardinality": "1",
         "targetCardinality": "1..*",
-        "cardinality": "Asset 1 — 1..* Asset\nSecurityRequirement"
+        "cardinality": "Asset 1 — 1..* Asset\nSecurityRequirement",
+        "metamodelSource": "Asset",
+        "metamodelTarget": "Asset\nSecurityRequirement",
+        "description": "Project Data hasSecurityRequirement ASR1: Confidentiality of organization's data.",
+        "drawioId": "QCLqYGuow9h_xnNMhb7T-4"
+      }
+    },
+    {
+      "data": {
+        "id": "PxmGDmhAHKnVwSBL0HCw-1",
+        "name": "impacts",
+        "label": "impacts",
+        "kind": "relationship",
+        "source": "JgCm936JxhOEmBgDc_UP-10",
+        "target": "qSmbUWHLwFiRWG7dhJGA-1",
+        "sourceLabel": "T1005",
+        "targetLabel": "ASR1: Confidentiality of organization's data",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "metamodelSource": "TTP",
+        "metamodelTarget": "Asset\nSecurityRequirement",
+        "description": "T1005 impacts ASR1: Confidentiality of organization's data.",
+        "drawioId": "PxmGDmhAHKnVwSBL0HCw-1"
       }
     },
     {
       "data": {
         "id": "zjPglk1kbyInOb65LJGi-1",
-        "label": "violates",
         "name": "violates",
+        "label": "violates",
         "kind": "relationship",
-        "source": "JgCm936JxhOEmBgDc_UP-10",
+        "source": "JgCm936JxhOEmBgDc_UP-13",
         "target": "9SliPCzggZYN6JWVdhkB-2",
-        "sourceLabel": "T1005",
+        "sourceLabel": "Backdoor",
         "targetLabel": "Confidentiality",
-        "sourceMetamodelEntity": "TTP",
-        "targetMetamodelEntity": "SecurityRequirement",
-        "description": "T1005 violates Confidentiality.",
-        "drawioId": "zjPglk1kbyInOb65LJGi-1",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "TTP 1..* — 1 SecurityRequirement"
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "metamodelSource": "AttackStep",
+        "metamodelTarget": "SecurityRequirement",
+        "description": "Backdoor violates Confidentiality.",
+        "drawioId": "zjPglk1kbyInOb65LJGi-1"
       }
     }
   ]

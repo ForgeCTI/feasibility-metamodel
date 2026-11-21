@@ -90,17 +90,25 @@ function initCaseImplementation(caseData) {
         selector: "edge",
         style: {
           label: "data(label)",
+          "source-label": "data(sourceCardinality)",
+          "target-label": "data(targetCardinality)",
           width: 2,
           "line-color": "rgba(173, 194, 217, 0.58)",
           "target-arrow-color": "rgba(173, 194, 217, 0.72)",
           "target-arrow-shape": "vee",
           "curve-style": "bezier",
           "font-size": "10px",
+          "source-text-offset": 22,
+          "target-text-offset": 22,
+          "source-text-margin-y": -8,
+          "target-text-margin-y": -8,
           color: "#e9f1fb",
           "text-background-color": "#07111f",
           "text-background-opacity": 0.92,
           "text-background-padding": "3px",
-          "text-rotation": "autorotate"
+          "text-rotation": "autorotate",
+          "source-text-rotation": "autorotate",
+          "target-text-rotation": "autorotate"
         }
       },
       {
@@ -230,8 +238,23 @@ function renderCaseRelation(data) {
     <span class="badge relationship">Relationship</span>
     <p>${escapeHtml(data.description)}</p>
     <dl>
-      <dt>Source</dt><dd>${escapeHtml(data.sourceLabel)}</dd>
-      <dt>Target</dt><dd>${escapeHtml(data.targetLabel)}</dd>
+      <dt>Source</dt>
+      <dd>${escapeHtml(data.sourceLabel)} <span class="cardinality-pill">${escapeHtml(data.sourceCardinality || "")}</span></dd>
+
+      <dt>Source metamodel entity</dt>
+      <dd>${escapeHtml(data.sourceMetamodelEntity || "")}</dd>
+
+      <dt>Target</dt>
+      <dd>${escapeHtml(data.targetLabel)} <span class="cardinality-pill">${escapeHtml(data.targetCardinality || "")}</span></dd>
+
+      <dt>Target metamodel entity</dt>
+      <dd>${escapeHtml(data.targetMetamodelEntity || "")}</dd>
+
+      <dt>Cardinality</dt>
+      <dd>${escapeHtml(data.cardinality || "No cardinality is stored for this relationship.")}</dd>
+
+      <dt>Metamodel relationship match</dt>
+      <dd>${data.matchedMetamodelRelationship === false ? "Not matched exactly in the current metamodel" : "Matched"}</dd>
     </dl>
   `;
 }
@@ -245,7 +268,9 @@ function renderCaseRelationList(title, relationships, direction) {
     <ul class="relation-list">
       ${relationships.map((rel) => {
         const text = direction === "outgoing" ? `${rel.label} → ${rel.targetLabel}` : `${rel.sourceLabel} → ${rel.label}`;
-        return `<li><span>${escapeHtml(text)}</span><small>${escapeHtml(rel.description)}</small></li>`;
+        const cardinality = `${rel.sourceCardinality || ""} → ${rel.targetCardinality || ""}`.trim();
+        const match = rel.matchedMetamodelRelationship === false ? "Relationship not matched exactly in the current metamodel." : "";
+        return `<li><span>${escapeHtml(text)}</span><small><strong>Cardinality:</strong> ${escapeHtml(cardinality || "not stored")}</small><small>${escapeHtml(rel.description)}</small>${match ? `<small>${escapeHtml(match)}</small>` : ""}</li>`;
       }).join("")}
     </ul>
   `;
