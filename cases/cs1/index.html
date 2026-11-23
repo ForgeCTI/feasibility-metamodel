@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>CS1 Implementation | Feasibility-Oriented Metamodel</title>
+  <title>CS1 — APT espionage against a regulated sector | Feasibility-Oriented Metamodel</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="../../style.css" />
   <script src="https://unpkg.com/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
@@ -34,6 +34,14 @@
         <div class="case-legend-row"><span class="legend-swatch generic-a-priori"></span> Generic a priori</div>
         <div class="case-legend-row"><span class="legend-swatch instance-specific"></span> Instance specific</div>
         <div class="case-legend-row"><span class="legend-swatch a-posteriori"></span> A posteriori</div>
+        <h2>Feasibility view</h2>
+        <label class="check-row scenario-row"><input type="radio" name="scenario" value="original" checked /><span></span>Original instance</label>
+        <label class="check-row scenario-row"><input type="radio" name="scenario" value="variant" /><span></span>Negative variant</label>
+        <p class="help">Threat-step borders show the outcome of each step in the selected instance.</p>
+        <div class="case-legend-row"><span class="outcome-swatch" style="--outcome:#22c55e"></span> Feasible</div>
+        <div class="case-legend-row"><span class="outcome-swatch" style="--outcome:#ef4444"></span> Not feasible</div>
+        <div class="case-legend-row"><span class="outcome-swatch" style="--outcome:#f59e0b"></span> Undetermined</div>
+        <div class="case-legend-row"><span class="outcome-swatch dashed" style="--outcome:#94a3b8"></span> Adversary-side step</div>
         <div id="layoutNotice" class="layout-notice" role="status"></div>
       </aside>
 

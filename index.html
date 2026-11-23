@@ -38,6 +38,9 @@
         <label class="check-row submodel-row"><input type="checkbox" class="submodel-filter" value="infrastructure" checked /><span class="submodel-swatch infrastructure"></span>Infrastructure</label>
         <label class="check-row submodel-row"><input type="checkbox" class="submodel-filter" value="cyber-threat" checked /><span class="submodel-swatch cyber-threat"></span>Cyber threat</label>
 
+        <h2>Core metamodel</h2>
+        <label class="check-row"><input type="checkbox" id="coreOnly" /><span class="legend-swatch core-swatch"></span>Core metamodel only</label>
+
         <h2>Search</h2>
         <input id="search" type="search" placeholder="Entity name" />
 
@@ -45,7 +48,7 @@
         <p id="stats" class="stats"></p>
 
         <h2>How to use</h2>
-        <p class="help">Click a node to highlight its neighborhood. Click a relationship to inspect source, target, and cardinalities. Drag entities to adjust positions, then use <strong>Save layout</strong>.</p>
+        <p class="help">Click a node to highlight its neighborhood. Click a relationship to inspect source, target, and cardinalities. Hollow-triangle arrows are generalizations. Drag entities to adjust positions, then use <strong>Save layout</strong>.</p>
         <div id="layoutNotice" class="layout-notice" role="status"></div>
       </aside>
 

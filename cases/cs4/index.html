@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>CS4 — Phishing-led compromise and access misuse | Feasibility-Oriented Metamodel</title>
+  <title>CS4 — Attack against government data and services | Feasibility-Oriented Metamodel</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="../../style.css" />
   <script src="https://unpkg.com/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
@@ -12,8 +12,8 @@
     <header class="topbar">
       <div>
         <p class="eyebrow">Case-study implementation</p>
-        <h1 id="caseTitle">CS4 — Phishing-led compromise and access misuse</h1>
-        <p id="caseSubtitle" class="subtitle">Interactive implementation of the phishing-led compromise case study.</p>
+        <h1 id="caseTitle">CS4</h1>
+        <p id="caseSubtitle" class="subtitle"></p>
       </div>
       <nav class="actions" aria-label="Page navigation">
         <a class="button-link" href="../../">Metamodel</a>
@@ -27,20 +27,27 @@
 
     <section class="case-implementation-content">
       <aside class="case-implementation-sidebar">
-        <h2>Implementation</h2>
+        <h2>Case summary</h2>
         <p id="caseStats" class="stats"></p>
+        <p class="help">Entities are draggable. Adjust positions directly on the canvas, then use <strong>Save layout</strong> to keep your arrangement in this browser.</p>
         <h2>Information classes</h2>
         <div class="case-legend-row"><span class="legend-swatch generic-a-priori"></span> Generic a priori</div>
         <div class="case-legend-row"><span class="legend-swatch instance-specific"></span> Instance specific</div>
         <div class="case-legend-row"><span class="legend-swatch a-posteriori"></span> A posteriori</div>
-        <h2>Layout</h2>
-        <p class="help">Entities are movable. Drag nodes to adjust the implementation layout, then use <strong>Save layout</strong> to store the positions in this browser.</p>
-        <p id="layoutNotice" class="layout-notice"></p>
+        <h2>Feasibility view</h2>
+        <label class="check-row scenario-row"><input type="radio" name="scenario" value="original" checked /><span></span>Original instance</label>
+        <label class="check-row scenario-row"><input type="radio" name="scenario" value="variant" /><span></span>Negative variant</label>
+        <p class="help">Threat-step borders show the outcome of each step in the selected instance.</p>
+        <div class="case-legend-row"><span class="outcome-swatch" style="--outcome:#22c55e"></span> Feasible</div>
+        <div class="case-legend-row"><span class="outcome-swatch" style="--outcome:#ef4444"></span> Not feasible</div>
+        <div class="case-legend-row"><span class="outcome-swatch" style="--outcome:#f59e0b"></span> Undetermined</div>
+        <div class="case-legend-row"><span class="outcome-swatch dashed" style="--outcome:#94a3b8"></span> Adversary-side step</div>
+        <div id="layoutNotice" class="layout-notice" role="status"></div>
       </aside>
 
-      <section id="caseGraph" class="case-graph" aria-label="CS4 implementation graph"></section>
+      <section id="caseGraph" class="case-graph" aria-label="Interactive implementation graph"></section>
 
-      <aside id="caseDetails" class="case-details details">
+      <aside id="caseDetails" class="details case-details">
         <h2>Case implementation</h2>
         <p>Click an entity or relationship to inspect its details.</p>
       </aside>

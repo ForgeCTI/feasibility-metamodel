@@ -1,1136 +1,600 @@
 const metamodel = {
   "metadata": {
     "title": "Feasibility-Oriented Metamodel",
-    "source": "metamodel_v2-Leonardo's touch.drawio.xml",
-    "diagram": "Leonardo's touch",
+    "source": "A CTI Metamodel for Intelligence-driven and Infrastructure-aware Feasibility Evaluation (Computers & Security, revised version): Figures 3–9; information sources from Supplementary Material, Table S1.",
     "nodeClasses": {
       "generic-a-priori": {
         "label": "Generic a priori",
         "color": "red",
-        "description": "Reusable, generic knowledge available before the concrete use case."
+        "description": "Reusable cybersecurity knowledge that is independent of a specific organization, such as vulnerability classes, software taxonomies, or TTPs."
       },
       "instance-specific": {
         "label": "Instance specific",
         "color": "blue",
-        "description": "Use-case-specific entities describing the concrete organization, infrastructure, assets, and requirements."
+        "description": "A-priori knowledge describing the organization and infrastructure under analysis, such as nodes, users, and business requirements; collected by the defenders."
       },
       "a-posteriori": {
         "label": "A posteriori",
         "color": "yellow",
-        "description": "Observed or derived information available after or during threat analysis."
+        "description": "Facts that become available only during operations: observed (ingested as evidence from CTI, telemetry, or assessments) or inferred (derived by combining generic, instance-specific, and observed knowledge)."
       }
     },
     "submetamodels": {
       "organization": {
         "label": "Organization",
-        "description": "Organizational context, business requirements, sectors, countries, and security requirements."
+        "description": "Organizational context needed to scope feasibility analysis and support prioritization: sectors, countries, international bodies, business requirements, and asset security requirements."
       },
       "infrastructure": {
         "label": "Infrastructure",
-        "description": "Concrete assets, nodes, users, resources, applications, ports, processes, and information handled by the organization."
+        "description": "The concrete environment against which attack preconditions are checked: nodes, connections and their scope, ports, users and accounts, resources (code and information), OS and application instances, and deployed security controls."
       },
       "cyber-threat": {
         "label": "Cyber threat",
-        "description": "Threat knowledge, adversaries, campaigns, attack steps, tools, vulnerabilities, indicators, and observed events."
+        "description": "Adversary-related knowledge and its connection to feasibility determinants: threat actors, adversaries, campaigns, threats and threat steps, TTPs, vulnerabilities, attack tools, configurations, and indicators."
       }
     },
-    "possibleSourcesPolicy": "Each entity includes an entity-specific possibleSourcesOfInformation array used by the sidebar renderer.",
-    "positioning": "drawio-relative-layout",
-    "positioningDescription": "Each node stores exact Draw.io center coordinates and normalized relative coordinates. script.js maps them to a Draw.io-like virtual canvas with a spacing multiplier to preserve distances.",
-    "drawioLayout": {
-      "sourceMinX": 40.0,
-      "sourceMinY": 740.0,
-      "sourceWidth": 1734.0,
-      "sourceHeight": 950.0,
-      "spacing": 1.18,
-      "marginX": 160,
-      "marginY": 120,
-      "description": "Coordinates extracted from the Leonardo's touch Draw.io diagram."
-    }
+    "positioning": "preset"
   },
   "nodes": [
     {
       "data": {
         "id": "organization",
+        "name": "Organization",
         "label": "Organization",
         "kind": "entity",
-        "nodeClass": "instance-specific",
-        "nodeClassLabel": "Instance specific",
-        "description": "Organization is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-12",
-        "name": "Organization",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "organization",
         "submetamodelLabel": "Organization",
+        "core": true,
+        "description": "The administrative domain under analysis. It manages one or more infrastructures, defines the business requirements that must be guaranteed, operates in one or more economic sectors, and is based in at least one country.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Organization registry and official website",
-          "Internal governance documents and organizational charts",
-          "CMDB or asset ownership records",
-          "Security interviews with business and IT owners"
+          "Organization registry",
+          "Internal governance documents",
+          "Organizational charts",
+          "Asset ownership records",
+          "Interviews with business and IT owners"
         ],
         "outgoingRelations": [
           {
-            "id": "organization-operates-in-sector",
+            "id": "organization-operatesIn-sector",
             "name": "operatesIn",
             "label": "operatesIn",
+            "kind": "relationship",
             "source": "organization",
-            "sourceLabel": "Organization",
-            "sourceCardinality": "1",
             "target": "sector",
+            "sourceLabel": "Organization",
             "targetLabel": "Sector",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1..*",
-            "cardinality": "Organization 1 — 1..* Sector",
-            "description": "Organization operatesIn Sector."
+            "cardinality": "Organization 0..* — 1..* Sector",
+            "description": "Organization operatesIn Sector.",
+            "core": false
+          },
+          {
+            "id": "organization-basedIn-home-country",
+            "name": "basedIn",
+            "label": "basedIn",
+            "kind": "relationship",
+            "source": "organization",
+            "target": "home-country",
+            "sourceLabel": "Organization",
+            "targetLabel": "HomeCountry",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Organization 1..* — 1..* HomeCountry",
+            "description": "Organization basedIn HomeCountry.",
+            "core": false
+          },
+          {
+            "id": "organization-hasBusinessRequirement-business-requirement",
+            "name": "hasBusinessRequirement",
+            "label": "hasBusinessRequirement",
+            "kind": "relationship",
+            "source": "organization",
+            "target": "business-requirement",
+            "sourceLabel": "Organization",
+            "targetLabel": "BusinessRequirement",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Organization 1 — 1..* BusinessRequirement",
+            "description": "Organization hasBusinessRequirement BusinessRequirement.",
+            "core": true
           },
           {
             "id": "organization-manages-infrastructure",
             "name": "manages",
             "label": "manages",
+            "kind": "relationship",
             "source": "organization",
-            "sourceLabel": "Organization",
-            "sourceCardinality": "1",
             "target": "infrastructure",
+            "sourceLabel": "Organization",
             "targetLabel": "Infrastructure",
+            "sourceCardinality": "1",
             "targetCardinality": "1..*",
             "cardinality": "Organization 1 — 1..* Infrastructure",
-            "description": "Organization manages Infrastructure."
-          },
-          {
-            "id": "organization-based-in-home-country",
-            "name": "basedIn",
-            "label": "basedIn",
-            "source": "organization",
-            "sourceLabel": "Organization",
-            "sourceCardinality": "1",
-            "target": "home-country",
-            "targetLabel": "HomeCountry",
-            "targetCardinality": "",
-            "cardinality": "Organization 1 —  HomeCountry",
-            "description": "Organization basedIn HomeCountry."
-          },
-          {
-            "id": "organization-has-business-requirement-business-requirement",
-            "name": "hasBusinessRequirement",
-            "label": "hasBusinessRequirement",
-            "source": "organization",
-            "sourceLabel": "Organization",
-            "sourceCardinality": "1",
-            "target": "business-requirement",
-            "targetLabel": "BusinessRequirement",
-            "targetCardinality": "1..*",
-            "cardinality": "Organization 1 — 1..* BusinessRequirement",
-            "description": "Organization hasBusinessRequirement BusinessRequirement."
+            "description": "Organization manages Infrastructure.",
+            "core": true
           }
         ],
         "incomingRelations": [],
-        "drawioPosition": {
-          "x": 250.0,
-          "y": 770.0
-        },
-        "drawioGeometry": {
-          "x": 190.0,
-          "y": 750.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.121107,
-          "y": 0.031579
-        }
+        "layoutWidth": 126,
+        "layoutHeight": 42,
+        "textMaxWidth": 116
+      },
+      "position": {
+        "x": 0,
+        "y": 0
       }
     },
     {
       "data": {
         "id": "sector",
+        "name": "Sector",
         "label": "Sector",
         "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "Sector is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-13",
-        "name": "Sector",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
         "submetamodel": "organization",
         "submetamodelLabel": "Organization",
+        "core": false,
+        "description": "Economic sector in which the organization operates (e.g., defense, finance). Matched against the sectors on which a campaign focuses to assess campaign relevance (determinant D1).",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Sector classification taxonomies such as NACE, NAICS, or SIC",
-          "Public sector reports and regulatory guidance",
-          "CTI reports describing sector-targeted campaigns",
-          "Industry ISAC or CERT advisories"
+          "NACE, NAICS, or SIC taxonomies",
+          "Sector reports",
+          "Regulatory guidance",
+          "CTI reports about sector targeting",
+          "ISAC or CERT advisories"
         ],
         "outgoingRelations": [],
         "incomingRelations": [
           {
-            "id": "organization-operates-in-sector",
+            "id": "organization-operatesIn-sector",
             "name": "operatesIn",
             "label": "operatesIn",
+            "kind": "relationship",
             "source": "organization",
-            "sourceLabel": "Organization",
-            "sourceCardinality": "1",
             "target": "sector",
+            "sourceLabel": "Organization",
             "targetLabel": "Sector",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1..*",
-            "cardinality": "Organization 1 — 1..* Sector",
-            "description": "Organization operatesIn Sector."
+            "cardinality": "Organization 0..* — 1..* Sector",
+            "description": "Organization operatesIn Sector.",
+            "core": false
           },
           {
-            "id": "campaign-targets-sector-sector",
-            "name": "targetsSector",
-            "label": "targetsSector",
+            "id": "campaign-focusesOn-sector",
+            "name": "focusesOn",
+            "label": "focusesOn",
+            "kind": "relationship",
             "source": "campaign",
-            "sourceLabel": "Campaign",
-            "sourceCardinality": "0..*",
             "target": "sector",
+            "sourceLabel": "Campaign",
             "targetLabel": "Sector",
+            "sourceCardinality": "0..*",
             "targetCardinality": "0..*",
             "cardinality": "Campaign 0..* — 0..* Sector",
-            "description": "Campaign targetsSector Sector."
+            "description": "Campaign focusesOn Sector.",
+            "core": false
           }
         ],
-        "drawioPosition": {
-          "x": 390.0,
-          "y": 1140.0
-        },
-        "drawioGeometry": {
-          "x": 330.0,
-          "y": 1120.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.201845,
-          "y": 0.421053
-        }
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": -234,
+        "y": -8
       }
     },
     {
       "data": {
-        "id": "node",
-        "label": "Node",
+        "id": "home-country",
+        "name": "HomeCountry",
+        "label": "HomeCountry",
         "kind": "entity",
-        "nodeClass": "instance-specific",
-        "nodeClassLabel": "Instance specific",
-        "description": "Node is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-24",
-        "name": "Node",
-        "informationClass": "instance-specific",
-        "informationClassLabel": "Instance specific",
-        "submetamodel": "infrastructure",
-        "submetamodelLabel": "Infrastructure",
-        "possibleSourcesOfInformation": [
-          "CMDB and asset inventory",
-          "Network discovery scans",
-          "Endpoint management or EDR inventory",
-          "Infrastructure-as-code and cloud asset exports"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "node-has-node-type-node-type",
-            "name": "hasNodeType",
-            "label": "hasNodeType",
-            "source": "node",
-            "sourceLabel": "Node",
-            "sourceCardinality": "1..*",
-            "target": "node-type",
-            "targetLabel": "NodeType",
-            "targetCardinality": "1",
-            "cardinality": "Node 1..* — 1 NodeType",
-            "description": "Node hasNodeType NodeType."
-          },
-          {
-            "id": "node-hosts-resource-resource",
-            "name": "hostsResource",
-            "label": "hostsResource",
-            "source": "node",
-            "sourceLabel": "Node",
-            "sourceCardinality": "1",
-            "target": "resource",
-            "targetLabel": "Resource",
-            "targetCardinality": "1..*",
-            "cardinality": "Node 1 — 1..* Resource",
-            "description": "Node hostsResource Resource."
-          },
-          {
-            "id": "node-exposes-port-port",
-            "name": "exposesPort",
-            "label": "exposesPort",
-            "source": "node",
-            "sourceLabel": "Node",
-            "sourceCardinality": "1",
-            "target": "port",
-            "targetLabel": "Port",
-            "targetCardinality": "1..*",
-            "cardinality": "Node 1 — 1..* Port",
-            "description": "Node exposesPort Port."
-          },
-          {
-            "id": "node-is-destination-connection",
-            "name": "isDestination",
-            "label": "isDestination",
-            "source": "node",
-            "sourceLabel": "Node",
-            "sourceCardinality": "1",
-            "target": "connection",
-            "targetLabel": "Connection",
-            "targetCardinality": "0..*",
-            "cardinality": "Node 1 — 0..* Connection",
-            "description": "Node isDestination Connection."
-          },
-          {
-            "id": "node-runs-os-osinstance",
-            "name": "runsOS",
-            "label": "runsOS",
-            "source": "node",
-            "sourceLabel": "Node",
-            "sourceCardinality": "1",
-            "target": "osinstance",
-            "targetLabel": "OSInstance",
-            "targetCardinality": "1",
-            "cardinality": "Node 1 — 1 OSInstance",
-            "description": "Node runsOS OSInstance."
-          },
-          {
-            "id": "node-runs-app-application-instance",
-            "name": "runsApp",
-            "label": "runsApp",
-            "source": "node",
-            "sourceLabel": "Node",
-            "sourceCardinality": "1",
-            "target": "application-instance",
-            "targetLabel": "ApplicationInstance",
-            "targetCardinality": "0..*",
-            "cardinality": "Node 1 — 0..* ApplicationInstance",
-            "description": "Node runsApp ApplicationInstance."
-          },
-          {
-            "id": "node-runs-node",
-            "name": "runs",
-            "label": "runs",
-            "source": "node",
-            "sourceLabel": "Node",
-            "sourceCardinality": "1",
-            "target": "node",
-            "targetLabel": "Node",
-            "targetCardinality": "1..*",
-            "cardinality": "Node 1 — 1..* Node",
-            "description": "Node runs Node."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "infrastructure-made-by-node",
-            "name": "madeBy",
-            "label": "madeBy",
-            "source": "infrastructure",
-            "sourceLabel": "Infrastructure",
-            "sourceCardinality": "1",
-            "target": "node",
-            "targetLabel": "Node",
-            "targetCardinality": "1..*",
-            "cardinality": "Infrastructure 1 — 1..* Node",
-            "description": "Infrastructure madeBy Node."
-          },
-          {
-            "id": "user-has-access-to-node",
-            "name": "hasAccessTo",
-            "label": "hasAccessTo",
-            "source": "user",
-            "sourceLabel": "User",
-            "sourceCardinality": "",
-            "target": "node",
-            "targetLabel": "Node",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "User hasAccessTo Node."
-          },
-          {
-            "id": "node-runs-node",
-            "name": "runs",
-            "label": "runs",
-            "source": "node",
-            "sourceLabel": "Node",
-            "sourceCardinality": "1",
-            "target": "node",
-            "targetLabel": "Node",
-            "targetCardinality": "1..*",
-            "cardinality": "Node 1 — 1..* Node",
-            "description": "Node runs Node."
-          },
-          {
-            "id": "attack-tool-instance-deployed-to-node",
-            "name": "deployedTo",
-            "label": "deployedTo",
-            "source": "attack-tool-instance",
-            "sourceLabel": "AttackToolInstance",
-            "sourceCardinality": "",
-            "target": "node",
-            "targetLabel": "Node",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AttackToolInstance deployedTo Node."
-          }
-        ],
-        "drawioPosition": {
-          "x": 560.0,
-          "y": 1350.0
-        },
-        "drawioGeometry": {
-          "x": 500.0,
-          "y": 1330.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.299885,
-          "y": 0.642105
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "osinstance",
-        "label": "OSInstance",
-        "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "OS is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-25",
-        "name": "OSInstance",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
-        "submetamodel": "infrastructure",
-        "submetamodelLabel": "Infrastructure",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "core": false,
+        "description": "Country in which the organization is based (e.g., the UK). Matched against the countries targeted by a campaign to assess campaign relevance.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
+          "ISO 3166 country codes",
+          "Official institutional sources. The basedIn relation of the organization is instance-specific and can be derived from official company records and regulatory filings"
         ],
         "outgoingRelations": [
           {
-            "id": "osinstance-instance-of-os",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "osinstance",
-            "sourceLabel": "OSInstance",
-            "sourceCardinality": "0..*",
-            "target": "os",
-            "targetLabel": "OS",
-            "targetCardinality": "1",
-            "cardinality": "OSInstance 0..* — 1 OS",
-            "description": "OSInstance instanceOf OS."
+            "id": "home-country-partsOf-international-body",
+            "name": "partsOf",
+            "label": "partsOf",
+            "kind": "relationship",
+            "source": "home-country",
+            "target": "international-body",
+            "sourceLabel": "HomeCountry",
+            "targetLabel": "InternationalBody",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "HomeCountry 1..* — 0..* InternationalBody",
+            "description": "HomeCountry partsOf InternationalBody.",
+            "core": false
           }
         ],
         "incomingRelations": [
           {
-            "id": "node-runs-os-osinstance",
-            "name": "runsOS",
-            "label": "runsOS",
-            "source": "node",
-            "sourceLabel": "Node",
-            "sourceCardinality": "1",
-            "target": "osinstance",
-            "targetLabel": "OSInstance",
-            "targetCardinality": "1",
-            "cardinality": "Node 1 — 1 OSInstance",
-            "description": "Node runsOS OSInstance."
+            "id": "organization-basedIn-home-country",
+            "name": "basedIn",
+            "label": "basedIn",
+            "kind": "relationship",
+            "source": "organization",
+            "target": "home-country",
+            "sourceLabel": "Organization",
+            "targetLabel": "HomeCountry",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Organization 1..* — 1..* HomeCountry",
+            "description": "Organization basedIn HomeCountry.",
+            "core": false
           },
           {
-            "id": "attack-tool-instance-designed-for-osinstance",
-            "name": "designedFor",
-            "label": "designedFor",
-            "source": "attack-tool-instance",
-            "sourceLabel": "AttackToolInstance",
-            "sourceCardinality": "1..*",
-            "target": "osinstance",
-            "targetLabel": "OSInstance",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 OSInstance",
-            "description": "AttackToolInstance designedFor OSInstance."
+            "id": "campaign-targets-home-country",
+            "name": "targets",
+            "label": "targets",
+            "kind": "relationship",
+            "source": "campaign",
+            "target": "home-country",
+            "sourceLabel": "Campaign",
+            "targetLabel": "HomeCountry",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "Campaign 0..* — 0..* HomeCountry",
+            "description": "Campaign targets HomeCountry.",
+            "core": false
           }
         ],
-        "drawioPosition": {
-          "x": 840.0,
-          "y": 1490.0
-        },
-        "drawioGeometry": {
-          "x": 780.0,
-          "y": 1470.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.461361,
-          "y": 0.789474
-        }
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 0,
+        "y": -136
       }
     },
     {
       "data": {
-        "id": "port",
-        "label": "Port",
+        "id": "international-body",
+        "name": "InternationalBody",
+        "label": "InternationalBody",
         "kind": "entity",
-        "nodeClass": "instance-specific",
-        "nodeClassLabel": "Instance specific",
-        "description": "Port is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "core": false,
+        "description": "International body with which the organization's home country is part of or affiliated (e.g., NATO, the European Union). Campaigns may target international bodies as a whole.",
         "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-30",
-        "name": "Port",
-        "informationClass": "instance-specific",
-        "informationClassLabel": "Instance specific",
-        "submetamodel": "infrastructure",
-        "submetamodelLabel": "Infrastructure",
         "possibleSourcesOfInformation": [
-          "Network scans such as Nmap or vulnerability scanner output",
-          "Firewall and security-group configurations",
-          "Service inventory and load balancer configuration",
-          "Host-level listening service inspection"
+          "Official institutional websites",
+          "Treaty or alliance membership lists",
+          "Public policy documents",
+          "Regulatory documentation"
         ],
         "outgoingRelations": [],
         "incomingRelations": [
           {
-            "id": "node-exposes-port-port",
-            "name": "exposesPort",
-            "label": "exposesPort",
-            "source": "node",
-            "sourceLabel": "Node",
-            "sourceCardinality": "1",
-            "target": "port",
-            "targetLabel": "Port",
-            "targetCardinality": "1..*",
-            "cardinality": "Node 1 — 1..* Port",
-            "description": "Node exposesPort Port."
-          },
-          {
-            "id": "code-listens-on-port",
-            "name": "listensOn",
-            "label": "listensOn",
-            "source": "code",
-            "sourceLabel": "Code",
-            "sourceCardinality": "1",
-            "target": "port",
-            "targetLabel": "Port",
-            "targetCardinality": "0..*",
-            "cardinality": "Code 1 — 0..* Port",
-            "description": "Code listensOn Port."
-          },
-          {
-            "id": "connection-has-destination-port-port",
-            "name": "hasDestinationPort",
-            "label": "hasDestinationPort",
-            "source": "connection",
-            "sourceLabel": "Connection",
-            "sourceCardinality": "1..*",
-            "target": "port",
-            "targetLabel": "Port",
-            "targetCardinality": "1",
-            "cardinality": "Connection 1..* — 1 Port",
-            "description": "Connection hasDestinationPort Port."
-          }
-        ],
-        "drawioPosition": {
-          "x": 560.0,
-          "y": 1670.0
-        },
-        "drawioGeometry": {
-          "x": 500.0,
-          "y": 1650.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.299885,
-          "y": 0.978947
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "threat-actor",
-        "label": "ThreatActor",
-        "kind": "entity",
-        "nodeClass": "a-posteriori",
-        "nodeClassLabel": "A posteriori",
-        "description": "ThreatSource is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-41",
-        "name": "ThreatActor",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "threat-actor-related-to-adversary",
-            "name": "relatedTo",
-            "label": "relatedTo",
-            "source": "threat-actor",
-            "sourceLabel": "ThreatActor",
-            "sourceCardinality": "1..*",
-            "target": "adversary",
-            "targetLabel": "Adversary",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatActor 1..* — 0..* Adversary",
-            "description": "ThreatActor relatedTo Adversary."
-          },
-          {
-            "id": "threat-actor-initiates-threat",
-            "name": "initiates",
-            "label": "initiates",
-            "source": "threat-actor",
-            "sourceLabel": "ThreatActor",
-            "sourceCardinality": "1",
-            "target": "threat",
-            "targetLabel": "Threat",
-            "targetCardinality": "1",
-            "cardinality": "ThreatActor 1 — 1 Threat",
-            "description": "ThreatActor initiates Threat."
-          },
-          {
-            "id": "threat-actor-has-expertise-expertise",
-            "name": "hasExpertise",
-            "label": "hasExpertise",
-            "source": "threat-actor",
-            "sourceLabel": "ThreatActor",
-            "sourceCardinality": "1..*",
-            "target": "expertise",
-            "targetLabel": "Expertise",
-            "targetCardinality": "1",
-            "cardinality": "ThreatActor 1..* — 1 Expertise",
-            "description": "ThreatActor hasExpertise Expertise."
-          },
-          {
-            "id": "threat-actor-alias-threat-actor",
-            "name": "alias",
-            "label": "alias",
-            "source": "threat-actor",
-            "sourceLabel": "ThreatActor",
-            "sourceCardinality": "0..*",
-            "target": "threat-actor",
-            "targetLabel": "ThreatActor",
-            "targetCardinality": "",
-            "cardinality": "ThreatActor 0..* —  ThreatActor",
-            "description": "ThreatActor alias ThreatActor."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "threat-actor-alias-threat-actor",
-            "name": "alias",
-            "label": "alias",
-            "source": "threat-actor",
-            "sourceLabel": "ThreatActor",
-            "sourceCardinality": "0..*",
-            "target": "threat-actor",
-            "targetLabel": "ThreatActor",
-            "targetCardinality": "",
-            "cardinality": "ThreatActor 0..* —  ThreatActor",
-            "description": "ThreatActor alias ThreatActor."
-          }
-        ],
-        "drawioPosition": {
-          "x": 1450.0,
-          "y": 900.0
-        },
-        "drawioGeometry": {
-          "x": 1390.0,
-          "y": 880.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.813149,
-          "y": 0.168421
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "attack-tool-instance",
-        "label": "AttackToolInstance",
-        "kind": "entity",
-        "nodeClass": "a-posteriori",
-        "nodeClassLabel": "A posteriori",
-        "description": "AttackToolInstance is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-50",
-        "name": "AttackToolInstance",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "attack-tool-instance-produces-indicator",
-            "name": "produces",
-            "label": "produces",
-            "source": "attack-tool-instance",
-            "sourceLabel": "AttackToolInstance",
-            "sourceCardinality": "1",
-            "target": "indicator",
-            "targetLabel": "Indicator",
-            "targetCardinality": "1..*",
-            "cardinality": "AttackToolInstance 1 — 1..* Indicator",
-            "description": "AttackToolInstance produces Indicator."
-          },
-          {
-            "id": "attack-tool-instance-instance-of-attack-tool",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "attack-tool-instance",
-            "sourceLabel": "AttackToolInstance",
-            "sourceCardinality": "1..*",
-            "target": "attack-tool",
-            "targetLabel": "AttackTool",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-            "description": "AttackToolInstance instanceOf AttackTool."
-          },
-          {
-            "id": "attack-tool-instance-has-config-attack-tool-configuration",
-            "name": "hasConfig",
-            "label": "hasConfig",
-            "source": "attack-tool-instance",
-            "sourceLabel": "AttackToolInstance",
-            "sourceCardinality": "1",
-            "target": "attack-tool-configuration",
-            "targetLabel": "AttackToolConfiguration",
-            "targetCardinality": "0..*",
-            "cardinality": "AttackToolInstance 1 — 0..* AttackToolConfiguration",
-            "description": "AttackToolInstance hasConfig AttackToolConfiguration."
-          },
-          {
-            "id": "attack-tool-instance-designed-for-osinstance",
-            "name": "designedFor",
-            "label": "designedFor",
-            "source": "attack-tool-instance",
-            "sourceLabel": "AttackToolInstance",
-            "sourceCardinality": "1..*",
-            "target": "osinstance",
-            "targetLabel": "OSInstance",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 OSInstance",
-            "description": "AttackToolInstance designedFor OSInstance."
-          },
-          {
-            "id": "attack-tool-instance-deploys-attack-tool-instance",
-            "name": "deploys",
-            "label": "deploys",
-            "source": "attack-tool-instance",
-            "sourceLabel": "AttackToolInstance",
-            "sourceCardinality": "0..*",
-            "target": "attack-tool-instance",
-            "targetLabel": "AttackToolInstance",
-            "targetCardinality": "",
-            "cardinality": "AttackToolInstance 0..* —  AttackToolInstance",
-            "description": "AttackToolInstance deploys AttackToolInstance."
-          },
-          {
-            "id": "attack-tool-instance-deployed-to-node",
-            "name": "deployedTo",
-            "label": "deployedTo",
-            "source": "attack-tool-instance",
-            "sourceLabel": "AttackToolInstance",
-            "sourceCardinality": "",
-            "target": "node",
-            "targetLabel": "Node",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AttackToolInstance deployedTo Node."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "indicator-associated-to-attack-tool-instance",
-            "name": "associatedTo",
-            "label": "associatedTo",
-            "source": "indicator",
-            "sourceLabel": "Indicator",
-            "sourceCardinality": "1..*",
-            "target": "attack-tool-instance",
-            "targetLabel": "AttackToolInstance",
-            "targetCardinality": "1",
-            "cardinality": "Indicator 1..* — 1 AttackToolInstance",
-            "description": "Indicator associatedTo AttackToolInstance."
-          },
-          {
-            "id": "attack-tool-instance-deploys-attack-tool-instance",
-            "name": "deploys",
-            "label": "deploys",
-            "source": "attack-tool-instance",
-            "sourceLabel": "AttackToolInstance",
-            "sourceCardinality": "0..*",
-            "target": "attack-tool-instance",
-            "targetLabel": "AttackToolInstance",
-            "targetCardinality": "",
-            "cardinality": "AttackToolInstance 0..* —  AttackToolInstance",
-            "description": "AttackToolInstance deploys AttackToolInstance."
-          },
-          {
-            "id": "threat-step-employs-attack-tool-instance",
-            "name": "employs",
-            "label": "employs",
-            "source": "threat-step",
-            "sourceLabel": "ThreatStep",
-            "sourceCardinality": "1..*",
-            "target": "attack-tool-instance",
-            "targetLabel": "AttackToolInstance",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-            "description": "ThreatStep employs AttackToolInstance."
-          }
-        ],
-        "drawioPosition": {
-          "x": 1349.0,
-          "y": 1250.0
-        },
-        "drawioGeometry": {
-          "x": 1289.0,
-          "y": 1230.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.754902,
-          "y": 0.536842
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "campaign",
-        "label": "Campaign",
-        "kind": "entity",
-        "nodeClass": "a-posteriori",
-        "nodeClassLabel": "A posteriori",
-        "description": "Campaign is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-57",
-        "name": "Campaign",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "campaign-targets-sector-sector",
-            "name": "targetsSector",
-            "label": "targetsSector",
-            "source": "campaign",
-            "sourceLabel": "Campaign",
-            "sourceCardinality": "0..*",
-            "target": "sector",
-            "targetLabel": "Sector",
-            "targetCardinality": "0..*",
-            "cardinality": "Campaign 0..* — 0..* Sector",
-            "description": "Campaign targetsSector Sector."
-          },
-          {
-            "id": "campaign-focus-on-home-country",
-            "name": "focusOn",
-            "label": "focusOn",
-            "source": "campaign",
-            "sourceLabel": "Campaign",
-            "sourceCardinality": "0..*",
-            "target": "home-country",
-            "targetLabel": "HomeCountry",
-            "targetCardinality": "0..*",
-            "cardinality": "Campaign 0..* — 0..* HomeCountry",
-            "description": "Campaign focusOn HomeCountry."
-          },
-          {
-            "id": "campaign-targets-international-body-international-body",
-            "name": "targetsInternationalBody",
-            "label": "targetsInternationalBody",
-            "source": "campaign",
-            "sourceLabel": "Campaign",
-            "sourceCardinality": "0..*",
-            "target": "international-body",
-            "targetLabel": "International Body",
-            "targetCardinality": "0..*",
-            "cardinality": "Campaign 0..* — 0..* International Body",
-            "description": "Campaign targetsInternationalBody International Body."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "threat-parts-of-campaign",
+            "id": "home-country-partsOf-international-body",
             "name": "partsOf",
             "label": "partsOf",
-            "source": "threat",
-            "sourceLabel": "Threat",
+            "kind": "relationship",
+            "source": "home-country",
+            "target": "international-body",
+            "sourceLabel": "HomeCountry",
+            "targetLabel": "InternationalBody",
             "sourceCardinality": "1..*",
-            "target": "campaign",
-            "targetLabel": "Campaign",
-            "targetCardinality": "1",
-            "cardinality": "Threat 1..* — 1 Campaign",
-            "description": "Threat partsOf Campaign."
+            "targetCardinality": "0..*",
+            "cardinality": "HomeCountry 1..* — 0..* InternationalBody",
+            "description": "HomeCountry partsOf InternationalBody.",
+            "core": false
+          },
+          {
+            "id": "campaign-targets-international-body",
+            "name": "targets",
+            "label": "targets",
+            "kind": "relationship",
+            "source": "campaign",
+            "target": "international-body",
+            "sourceLabel": "Campaign",
+            "targetLabel": "InternationalBody",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "Campaign 0..* — 0..* InternationalBody",
+            "description": "Campaign targets InternationalBody.",
+            "core": false
           }
         ],
-        "drawioPosition": {
-          "x": 1589.95,
-          "y": 1090.0
-        },
-        "drawioGeometry": {
-          "x": 1529.95,
-          "y": 1070.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.893858,
-          "y": 0.368421
-        }
+        "layoutWidth": 167,
+        "layoutHeight": 42,
+        "textMaxWidth": 157
+      },
+      "position": {
+        "x": -234,
+        "y": -136
       }
     },
     {
       "data": {
-        "id": "indicator",
-        "label": "Indicator",
+        "id": "business-requirement",
+        "name": "BusinessRequirement",
+        "label": "BusinessRequirement",
         "kind": "entity",
-        "nodeClass": "a-posteriori",
-        "nodeClassLabel": "A posteriori",
-        "description": "Indicator is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "core": true,
+        "description": "Mission-critical requirement that the organization must guarantee (e.g., the confidentiality of the attachments and emails stored in users' inboxes). It drives one or more asset security requirements.",
         "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-60",
-        "name": "Indicator",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
+          "Business requirement catalogues",
+          "Governance documents",
+          "Risk registers",
+          "Compliance obligations",
+          "Interviews with business stakeholders"
         ],
         "outgoingRelations": [
           {
-            "id": "indicator-associated-to-attack-tool-instance",
-            "name": "associatedTo",
-            "label": "associatedTo",
-            "source": "indicator",
-            "sourceLabel": "Indicator",
-            "sourceCardinality": "1..*",
-            "target": "attack-tool-instance",
-            "targetLabel": "AttackToolInstance",
-            "targetCardinality": "1",
-            "cardinality": "Indicator 1..* — 1 AttackToolInstance",
-            "description": "Indicator associatedTo AttackToolInstance."
+            "id": "business-requirement-drivesSecurityRequirement-asset-security-requirement",
+            "name": "drivesSecurityRequirement",
+            "label": "drivesSecurityRequirement",
+            "kind": "relationship",
+            "source": "business-requirement",
+            "target": "asset-security-requirement",
+            "sourceLabel": "BusinessRequirement",
+            "targetLabel": "AssetSecurityRequirement",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+            "description": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement.",
+            "core": true
           }
         ],
         "incomingRelations": [
           {
-            "id": "attack-tool-instance-produces-indicator",
-            "name": "produces",
-            "label": "produces",
-            "source": "attack-tool-instance",
-            "sourceLabel": "AttackToolInstance",
+            "id": "organization-hasBusinessRequirement-business-requirement",
+            "name": "hasBusinessRequirement",
+            "label": "hasBusinessRequirement",
+            "kind": "relationship",
+            "source": "organization",
+            "target": "business-requirement",
+            "sourceLabel": "Organization",
+            "targetLabel": "BusinessRequirement",
             "sourceCardinality": "1",
-            "target": "indicator",
-            "targetLabel": "Indicator",
             "targetCardinality": "1..*",
-            "cardinality": "AttackToolInstance 1 — 1..* Indicator",
-            "description": "AttackToolInstance produces Indicator."
+            "cardinality": "Organization 1 — 1..* BusinessRequirement",
+            "description": "Organization hasBusinessRequirement BusinessRequirement.",
+            "core": true
           }
         ],
-        "drawioPosition": {
-          "x": 1319.5,
-          "y": 1370.0
-        },
-        "drawioGeometry": {
-          "x": 1259.5,
-          "y": 1350.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.737889,
-          "y": 0.663158
-        }
+        "layoutWidth": 184,
+        "layoutHeight": 42,
+        "textMaxWidth": 174
+      },
+      "position": {
+        "x": 243,
+        "y": 0
       }
     },
     {
       "data": {
-        "id": "ttp",
-        "label": "TTP",
+        "id": "asset-security-requirement",
+        "name": "AssetSecurityRequirement",
+        "label": "AssetSecurityRequirement",
         "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "TTP is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "core": true,
+        "description": "Application of a security requirement (confidentiality, integrity, or availability) to a mission-critical resource, i.e., an asset. Threat steps may compromise it, which links feasible steps to the business requirements they threaten (determinant D7, pattern P4).",
         "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-61",
-        "name": "TTP",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
+          "Risk assessment reports",
+          "Security requirement catalogue",
+          "Data classification policy",
+          "Compliance control mapping",
+          "Asset criticality analysis"
         ],
         "outgoingRelations": [
           {
-            "id": "ttp-exploits-vulnerability-vulnerability",
-            "name": "exploitsVulnerability",
-            "label": "exploitsVulnerability",
-            "source": "ttp",
-            "sourceLabel": "TTP",
-            "sourceCardinality": "1..*",
-            "target": "vulnerability",
-            "targetLabel": "Vulnerability",
+            "id": "asset-security-requirement-implementationOf-security-requirement",
+            "name": "implementationOf",
+            "label": "implementationOf",
+            "kind": "relationship",
+            "source": "asset-security-requirement",
+            "target": "security-requirement",
+            "sourceLabel": "AssetSecurityRequirement",
+            "targetLabel": "SecurityRequirement",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "TTP 1..* — 1 Vulnerability",
-            "description": "TTP exploitsVulnerability Vulnerability."
+            "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+            "description": "AssetSecurityRequirement implementationOf SecurityRequirement.",
+            "core": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "business-requirement-drivesSecurityRequirement-asset-security-requirement",
+            "name": "drivesSecurityRequirement",
+            "label": "drivesSecurityRequirement",
+            "kind": "relationship",
+            "source": "business-requirement",
+            "target": "asset-security-requirement",
+            "sourceLabel": "BusinessRequirement",
+            "targetLabel": "AssetSecurityRequirement",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+            "description": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement.",
+            "core": true
+          },
+          {
+            "id": "asset-hasSecurityRequirement-asset-security-requirement",
+            "name": "hasSecurityRequirement",
+            "label": "hasSecurityRequirement",
+            "kind": "relationship",
+            "source": "asset",
+            "target": "asset-security-requirement",
+            "sourceLabel": "Asset",
+            "targetLabel": "AssetSecurityRequirement",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
+            "description": "Asset hasSecurityRequirement AssetSecurityRequirement.",
+            "core": true
+          },
+          {
+            "id": "threat-step-compromises-asset-security-requirement",
+            "name": "compromises",
+            "label": "compromises",
+            "kind": "relationship",
+            "source": "threat-step",
+            "target": "asset-security-requirement",
+            "sourceLabel": "ThreatStep",
+            "targetLabel": "AssetSecurityRequirement",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
+            "description": "ThreatStep compromises AssetSecurityRequirement.",
+            "core": true
+          }
+        ],
+        "layoutWidth": 225,
+        "layoutHeight": 42,
+        "textMaxWidth": 215
+      },
+      "position": {
+        "x": 585,
+        "y": 128
+      }
+    },
+    {
+      "data": {
+        "id": "security-requirement",
+        "name": "SecurityRequirement",
+        "label": "SecurityRequirement",
+        "kind": "entity",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "core": true,
+        "description": "Generic security property: confidentiality, integrity, or availability. Asset security requirements are implementations of it, and TTPs violate it.",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "ISO/IEC 27001",
+          "NIST CSF or SP 800-53",
+          "CIS Controls",
+          "Internal security policies",
+          "Regulatory or compliance frameworks"
+        ],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "asset-security-requirement-implementationOf-security-requirement",
+            "name": "implementationOf",
+            "label": "implementationOf",
+            "kind": "relationship",
+            "source": "asset-security-requirement",
+            "target": "security-requirement",
+            "sourceLabel": "AssetSecurityRequirement",
+            "targetLabel": "SecurityRequirement",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+            "description": "AssetSecurityRequirement implementationOf SecurityRequirement.",
+            "core": true
           },
           {
             "id": "ttp-violates-security-requirement",
             "name": "violates",
             "label": "violates",
+            "kind": "relationship",
             "source": "ttp",
-            "sourceLabel": "TTP",
-            "sourceCardinality": "1..*",
             "target": "security-requirement",
+            "sourceLabel": "TTP",
             "targetLabel": "SecurityRequirement",
+            "sourceCardinality": "1..*",
             "targetCardinality": "1",
             "cardinality": "TTP 1..* — 1 SecurityRequirement",
-            "description": "TTP violates SecurityRequirement."
+            "description": "TTP violates SecurityRequirement.",
+            "core": true
           }
         ],
-        "incomingRelations": [
-          {
-            "id": "threat-step-implements-ttp",
-            "name": "implements",
-            "label": "implements",
-            "source": "threat-step",
-            "sourceLabel": "ThreatStep",
-            "sourceCardinality": "1..*",
-            "target": "ttp",
-            "targetLabel": "TTP",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "ThreatStep implements TTP."
-          }
-        ],
-        "drawioPosition": {
-          "x": 1450.0,
-          "y": 1180.0
-        },
-        "drawioGeometry": {
-          "x": 1390.0,
-          "y": 1160.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.813149,
-          "y": 0.463158
-        }
+        "layoutWidth": 184,
+        "layoutHeight": 42,
+        "textMaxWidth": 174
+      },
+      "position": {
+        "x": 864,
+        "y": 128
       }
     },
     {
       "data": {
         "id": "infrastructure",
+        "name": "Infrastructure",
         "label": "Infrastructure",
         "kind": "entity",
-        "nodeClass": "instance-specific",
-        "nodeClassLabel": "Instance specific",
-        "description": "Infrastructure is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-68",
-        "name": "Infrastructure",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "infrastructure",
         "submetamodelLabel": "Infrastructure",
+        "core": true,
+        "description": "A technical environment managed by the organization (e.g., production or development). It aggregates the nodes it is made of and the users who use it.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Organizational documentation, policies, and business requirement catalogues",
-          "Asset inventory, CMDB, IAM directory, network inventory, and architecture diagrams",
-          "Configuration management, vulnerability scanning, EDR/SIEM inventory, and cloud-management exports",
-          "Interviews, questionnaires, and manual assessment of the target organization"
+          "Enterprise architecture diagrams",
+          "CMDB",
+          "Asset inventory",
+          "Network topology",
+          "Cloud inventory",
+          "Infrastructure-as-code repositories"
         ],
         "outgoingRelations": [
           {
-            "id": "infrastructure-made-by-node",
+            "id": "infrastructure-madeBy-node",
             "name": "madeBy",
             "label": "madeBy",
+            "kind": "relationship",
             "source": "infrastructure",
-            "sourceLabel": "Infrastructure",
-            "sourceCardinality": "1",
             "target": "node",
+            "sourceLabel": "Infrastructure",
             "targetLabel": "Node",
+            "sourceCardinality": "1",
             "targetCardinality": "1..*",
             "cardinality": "Infrastructure 1 — 1..* Node",
-            "description": "Infrastructure madeBy Node."
+            "description": "Infrastructure madeBy Node.",
+            "core": true
           },
           {
-            "id": "infrastructure-used-by-user",
+            "id": "infrastructure-usedBy-user",
             "name": "usedBy",
             "label": "usedBy",
+            "kind": "relationship",
             "source": "infrastructure",
-            "sourceLabel": "Infrastructure",
-            "sourceCardinality": "1",
             "target": "user",
+            "sourceLabel": "Infrastructure",
             "targetLabel": "User",
+            "sourceCardinality": "1",
             "targetCardinality": "1..*",
             "cardinality": "Infrastructure 1 — 1..* User",
-            "description": "Infrastructure usedBy User."
+            "description": "Infrastructure usedBy User.",
+            "core": true
           }
         ],
         "incomingRelations": [
@@ -1138,706 +602,2002 @@ const metamodel = {
             "id": "organization-manages-infrastructure",
             "name": "manages",
             "label": "manages",
+            "kind": "relationship",
             "source": "organization",
-            "sourceLabel": "Organization",
-            "sourceCardinality": "1",
             "target": "infrastructure",
+            "sourceLabel": "Organization",
             "targetLabel": "Infrastructure",
+            "sourceCardinality": "1",
             "targetCardinality": "1..*",
             "cardinality": "Organization 1 — 1..* Infrastructure",
-            "description": "Organization manages Infrastructure."
+            "description": "Organization manages Infrastructure.",
+            "core": true
           }
         ],
-        "drawioPosition": {
-          "x": 560.0,
-          "y": 1140.0
-        },
-        "drawioGeometry": {
-          "x": 500.0,
-          "y": 1120.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.299885,
-          "y": 0.421053
-        }
+        "layoutWidth": 143,
+        "layoutHeight": 42,
+        "textMaxWidth": 133
+      },
+      "position": {
+        "x": 0,
+        "y": 136
+      }
+    },
+    {
+      "data": {
+        "id": "node",
+        "name": "Node",
+        "label": "Node",
+        "kind": "entity",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "core": true,
+        "description": "Addressable computational or networked unit, such as a host, virtual machine, or container. It hosts resources, exposes ports, runs an operating system instance, and is the source or destination of connections. An attacker foothold on a node is a derived (inferred) fact produced by earlier threat steps.",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "CMDB",
+          "Network discovery scans",
+          "EDR or endpoint inventory",
+          "Cloud asset exports",
+          "Server inventory"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "node-hostsResource-resource",
+            "name": "hostsResource",
+            "label": "hostsResource",
+            "kind": "relationship",
+            "source": "node",
+            "target": "resource",
+            "sourceLabel": "Node",
+            "targetLabel": "Resource",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Node 1..* — 1..* Resource",
+            "description": "Node hostsResource Resource.",
+            "core": true
+          },
+          {
+            "id": "node-isSource-connection",
+            "name": "isSource",
+            "label": "isSource",
+            "kind": "relationship",
+            "source": "node",
+            "target": "connection",
+            "sourceLabel": "Node",
+            "targetLabel": "Connection",
+            "sourceCardinality": "0..1",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 0..1 — 0..* Connection",
+            "description": "Node isSource Connection.",
+            "core": true
+          },
+          {
+            "id": "node-isDestination-connection",
+            "name": "isDestination",
+            "label": "isDestination",
+            "kind": "relationship",
+            "source": "node",
+            "target": "connection",
+            "sourceLabel": "Node",
+            "targetLabel": "Connection",
+            "sourceCardinality": "0..1",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 0..1 — 0..* Connection",
+            "description": "Node isDestination Connection.",
+            "core": true
+          },
+          {
+            "id": "node-connectsTo-node",
+            "name": "connectsTo",
+            "label": "connectsTo",
+            "kind": "relationship",
+            "source": "node",
+            "target": "node",
+            "sourceLabel": "Node",
+            "targetLabel": "Node",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 0..* — 0..* Node",
+            "description": "Node connectsTo Node.",
+            "core": true
+          },
+          {
+            "id": "node-hasNodeType-node-type",
+            "name": "hasNodeType",
+            "label": "hasNodeType",
+            "kind": "relationship",
+            "source": "node",
+            "target": "node-type",
+            "sourceLabel": "Node",
+            "targetLabel": "NodeType",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Node 1..* — 1 NodeType",
+            "description": "Node hasNodeType NodeType.",
+            "core": false
+          },
+          {
+            "id": "node-runsOS-osinstance",
+            "name": "runsOS",
+            "label": "runsOS",
+            "kind": "relationship",
+            "source": "node",
+            "target": "osinstance",
+            "sourceLabel": "Node",
+            "targetLabel": "OSInstance",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Node 1..* — 1 OSInstance",
+            "description": "Node runsOS OSInstance.",
+            "core": false
+          },
+          {
+            "id": "node-exposesPort-port",
+            "name": "exposesPort",
+            "label": "exposesPort",
+            "kind": "relationship",
+            "source": "node",
+            "target": "port",
+            "sourceLabel": "Node",
+            "targetLabel": "Port",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 1..* — 0..* Port",
+            "description": "Node exposesPort Port.",
+            "core": false
+          },
+          {
+            "id": "node-runs-node",
+            "name": "runs",
+            "label": "runs",
+            "kind": "relationship",
+            "source": "node",
+            "target": "node",
+            "sourceLabel": "Node",
+            "targetLabel": "Node",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Node 1 — 1..* Node",
+            "description": "Node runs Node.",
+            "core": false
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "infrastructure-madeBy-node",
+            "name": "madeBy",
+            "label": "madeBy",
+            "kind": "relationship",
+            "source": "infrastructure",
+            "target": "node",
+            "sourceLabel": "Infrastructure",
+            "targetLabel": "Node",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Infrastructure 1 — 1..* Node",
+            "description": "Infrastructure madeBy Node.",
+            "core": true
+          },
+          {
+            "id": "node-connectsTo-node",
+            "name": "connectsTo",
+            "label": "connectsTo",
+            "kind": "relationship",
+            "source": "node",
+            "target": "node",
+            "sourceLabel": "Node",
+            "targetLabel": "Node",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 0..* — 0..* Node",
+            "description": "Node connectsTo Node.",
+            "core": true
+          },
+          {
+            "id": "node-runs-node",
+            "name": "runs",
+            "label": "runs",
+            "kind": "relationship",
+            "source": "node",
+            "target": "node",
+            "sourceLabel": "Node",
+            "targetLabel": "Node",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Node 1 — 1..* Node",
+            "description": "Node runs Node.",
+            "core": false
+          },
+          {
+            "id": "user-hasAccessTo-node",
+            "name": "hasAccessTo",
+            "label": "hasAccessTo",
+            "kind": "relationship",
+            "source": "user",
+            "target": "node",
+            "sourceLabel": "User",
+            "targetLabel": "Node",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "User 1..* — 1..* Node",
+            "description": "User hasAccessTo Node.",
+            "core": false
+          },
+          {
+            "id": "account-grantsAccessTo-node",
+            "name": "grantsAccessTo",
+            "label": "grantsAccessTo",
+            "kind": "relationship",
+            "source": "account",
+            "target": "node",
+            "sourceLabel": "Account",
+            "targetLabel": "Node",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "Account 0..* — 0..* Node",
+            "description": "Account grantsAccessTo Node.",
+            "core": false
+          },
+          {
+            "id": "security-control-protects-node",
+            "name": "protects",
+            "label": "protects",
+            "kind": "relationship",
+            "source": "security-control",
+            "target": "node",
+            "sourceLabel": "SecurityControl",
+            "targetLabel": "Node",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "SecurityControl 0..* — 0..* Node",
+            "description": "SecurityControl protects Node.",
+            "core": false
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 207,
+        "y": 280
       }
     },
     {
       "data": {
         "id": "node-type",
+        "name": "NodeType",
         "label": "NodeType",
         "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "NodeType is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-69",
-        "name": "NodeType",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
         "submetamodel": "infrastructure",
         "submetamodelLabel": "Infrastructure",
+        "core": false,
+        "description": "Generic category of node, such as workstation, server, or container. Can be derived from general knowledge and frameworks such as MITRE D3FEND.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
+          "CMDB classification schema",
+          "Infrastructure architecture standards",
+          "Cloud service catalogues",
+          "Enterprise reference architecture"
         ],
         "outgoingRelations": [],
         "incomingRelations": [
           {
-            "id": "node-has-node-type-node-type",
+            "id": "node-hasNodeType-node-type",
             "name": "hasNodeType",
             "label": "hasNodeType",
+            "kind": "relationship",
             "source": "node",
-            "sourceLabel": "Node",
-            "sourceCardinality": "1..*",
             "target": "node-type",
+            "sourceLabel": "Node",
             "targetLabel": "NodeType",
+            "sourceCardinality": "1..*",
             "targetCardinality": "1",
             "cardinality": "Node 1..* — 1 NodeType",
-            "description": "Node hasNodeType NodeType."
+            "description": "Node hasNodeType NodeType.",
+            "core": false
           }
         ],
-        "drawioPosition": {
-          "x": 460.0,
-          "y": 1490.0
-        },
-        "drawioGeometry": {
-          "x": 400.0,
-          "y": 1470.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.242215,
-          "y": 0.789474
-        }
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 378,
+        "y": 178
       }
     },
     {
       "data": {
-        "id": "application",
-        "label": "Application",
+        "id": "port",
+        "name": "Port",
+        "label": "Port",
         "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "ApplicationType is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-70",
-        "name": "Application",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
         "submetamodel": "infrastructure",
         "submetamodelLabel": "Infrastructure",
+        "core": false,
+        "description": "Addressable service access point exposed by a node, through which communication can be directed to a process or service. Required to represent preconditions involving exposure.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Application portfolio catalogues",
-          "Software classification taxonomies",
-          "Vendor product documentation",
-          "Enterprise architecture repositories"
+          "Network scan results",
+          "Vulnerability scanner output",
+          "Firewall rules",
+          "Security group configurations",
+          "Host listening-service inspection"
         ],
         "outgoingRelations": [],
         "incomingRelations": [
           {
-            "id": "application-instance-instance-of-application",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "application-instance",
-            "sourceLabel": "ApplicationInstance",
-            "sourceCardinality": "0..*",
-            "target": "application",
-            "targetLabel": "Application",
-            "targetCardinality": "1",
-            "cardinality": "ApplicationInstance 0..* — 1 Application",
-            "description": "ApplicationInstance instanceOf Application."
+            "id": "node-exposesPort-port",
+            "name": "exposesPort",
+            "label": "exposesPort",
+            "kind": "relationship",
+            "source": "node",
+            "target": "port",
+            "sourceLabel": "Node",
+            "targetLabel": "Port",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 1..* — 0..* Port",
+            "description": "Node exposesPort Port.",
+            "core": false
           },
           {
-            "id": "software-vulnerability-affects-application",
-            "name": "affects",
-            "label": "affects",
-            "source": "software-vulnerability",
-            "sourceLabel": "SoftwareVulnerability",
-            "sourceCardinality": "0..*",
-            "target": "application",
-            "targetLabel": "Application",
+            "id": "connection-hasDestinationPort-port",
+            "name": "hasDestinationPort",
+            "label": "hasDestinationPort",
+            "kind": "relationship",
+            "source": "connection",
+            "target": "port",
+            "sourceLabel": "Connection",
+            "targetLabel": "Port",
+            "sourceCardinality": "1..*",
             "targetCardinality": "1",
-            "cardinality": "SoftwareVulnerability 0..* — 1 Application",
-            "description": "SoftwareVulnerability affects Application."
+            "cardinality": "Connection 1..* — 1 Port",
+            "description": "Connection hasDestinationPort Port.",
+            "core": false
           }
         ],
-        "drawioPosition": {
-          "x": 970.0,
-          "y": 1670.0
-        },
-        "drawioGeometry": {
-          "x": 910.0,
-          "y": 1650.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.536332,
-          "y": 0.978947
-        }
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 423,
+        "y": 544
       }
     },
     {
       "data": {
-        "id": "config-vulnerability",
-        "label": "ConfigVulnerability",
+        "id": "connection",
+        "name": "Connection",
+        "label": "Connection",
         "kind": "entity",
-        "nodeClass": "a-posteriori",
-        "nodeClassLabel": "A posteriori",
-        "description": "ConfigVulnerability is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-71",
-        "name": "ConfigVulnerability",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "core": true,
+        "description": "Logical communication between endpoints, defining reachability. Each connection has a destination port and a scope: an internal connection links two nodes of the infrastructure; an inbound connection has only a destination node and represents reachability from outside (e.g., the Internet); an outbound connection has only a source node and represents the ability to reach external endpoints. The boundary of the infrastructure is therefore represented without a dedicated entity: an exposed port is reachable from outside only if an inbound connection targets it.",
+        "attributes": [
+          "scope ∈ {internal, inbound, outbound}"
+        ],
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
+          "Network topology maps",
+          "Firewall rules",
+          "Security groups",
+          "NetFlow or IPFIX records",
+          "Cloud flow logs",
+          "Service dependency maps",
+          "Perimeter firewall and proxy policies and external attack-surface scans for inbound and outbound connections"
         ],
         "outgoingRelations": [
           {
-            "id": "config-vulnerability-affects-code",
+            "id": "connection-hasDestinationPort-port",
+            "name": "hasDestinationPort",
+            "label": "hasDestinationPort",
+            "kind": "relationship",
+            "source": "connection",
+            "target": "port",
+            "sourceLabel": "Connection",
+            "targetLabel": "Port",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Connection 1..* — 1 Port",
+            "description": "Connection hasDestinationPort Port.",
+            "core": false
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "node-isSource-connection",
+            "name": "isSource",
+            "label": "isSource",
+            "kind": "relationship",
+            "source": "node",
+            "target": "connection",
+            "sourceLabel": "Node",
+            "targetLabel": "Connection",
+            "sourceCardinality": "0..1",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 0..1 — 0..* Connection",
+            "description": "Node isSource Connection.",
+            "core": true
+          },
+          {
+            "id": "node-isDestination-connection",
+            "name": "isDestination",
+            "label": "isDestination",
+            "kind": "relationship",
+            "source": "node",
+            "target": "connection",
+            "sourceLabel": "Node",
+            "targetLabel": "Connection",
+            "sourceCardinality": "0..1",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 0..1 — 0..* Connection",
+            "description": "Node isDestination Connection.",
+            "core": true
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 207,
+        "y": 544
+      }
+    },
+    {
+      "data": {
+        "id": "user",
+        "name": "User",
+        "label": "User",
+        "kind": "entity",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "core": true,
+        "description": "Human actor with access to information and nodes, such as an employee. A user may have several accounts.",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "IAM directory",
+          "Active Directory or Entra ID",
+          "HR records",
+          "Privileged access management systems",
+          "Application access-control lists",
+          "Role assignment matrices"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "user-hasUserType-user-type",
+            "name": "hasUserType",
+            "label": "hasUserType",
+            "kind": "relationship",
+            "source": "user",
+            "target": "user-type",
+            "sourceLabel": "User",
+            "targetLabel": "UserType",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "User 1..* — 1 UserType",
+            "description": "User hasUserType UserType.",
+            "core": false
+          },
+          {
+            "id": "user-accessInformation-information",
+            "name": "accessInformation",
+            "label": "accessInformation",
+            "kind": "relationship",
+            "source": "user",
+            "target": "information",
+            "sourceLabel": "User",
+            "targetLabel": "Information",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "User 1..* — 0..* Information",
+            "description": "User accessInformation Information.",
+            "core": false
+          },
+          {
+            "id": "user-hasAccessTo-node",
+            "name": "hasAccessTo",
+            "label": "hasAccessTo",
+            "kind": "relationship",
+            "source": "user",
+            "target": "node",
+            "sourceLabel": "User",
+            "targetLabel": "Node",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "User 1..* — 1..* Node",
+            "description": "User hasAccessTo Node.",
+            "core": false
+          },
+          {
+            "id": "user-hasAccount-account",
+            "name": "hasAccount",
+            "label": "hasAccount",
+            "kind": "relationship",
+            "source": "user",
+            "target": "account",
+            "sourceLabel": "User",
+            "targetLabel": "Account",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "User 1 — 0..* Account",
+            "description": "User hasAccount Account.",
+            "core": false
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "infrastructure-usedBy-user",
+            "name": "usedBy",
+            "label": "usedBy",
+            "kind": "relationship",
+            "source": "infrastructure",
+            "target": "user",
+            "sourceLabel": "Infrastructure",
+            "targetLabel": "User",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Infrastructure 1 — 1..* User",
+            "description": "Infrastructure usedBy User.",
+            "core": true
+          },
+          {
+            "id": "security-control-protects-user",
+            "name": "protects",
+            "label": "protects",
+            "kind": "relationship",
+            "source": "security-control",
+            "target": "user",
+            "sourceLabel": "SecurityControl",
+            "targetLabel": "User",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "SecurityControl 0..* — 0..* User",
+            "description": "SecurityControl protects User.",
+            "core": false
+          },
+          {
+            "id": "human-vulnerability-affects-user",
             "name": "affects",
             "label": "affects",
-            "source": "config-vulnerability",
-            "sourceLabel": "ConfigVulnerability",
+            "kind": "relationship",
+            "source": "human-vulnerability",
+            "target": "user",
+            "sourceLabel": "HumanVulnerability",
+            "targetLabel": "User",
             "sourceCardinality": "0..*",
-            "target": "code",
-            "targetLabel": "Code",
             "targetCardinality": "1..*",
-            "cardinality": "ConfigVulnerability 0..* — 1..* Code",
-            "description": "ConfigVulnerability affects Code."
+            "cardinality": "HumanVulnerability 0..* — 1..* User",
+            "description": "HumanVulnerability affects User.",
+            "core": false
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": -234,
+        "y": 280
+      }
+    },
+    {
+      "data": {
+        "id": "user-type",
+        "name": "UserType",
+        "label": "UserType",
+        "kind": "entity",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "core": false,
+        "description": "Generic category of user, such as employee, contractor, or administrator.",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "IAM role catalogue",
+          "HR job-family definitions",
+          "RBAC or ABAC models",
+          "Privileged access policy",
+          "Access-control standards"
+        ],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "user-hasUserType-user-type",
+            "name": "hasUserType",
+            "label": "hasUserType",
+            "kind": "relationship",
+            "source": "user",
+            "target": "user-type",
+            "sourceLabel": "User",
+            "targetLabel": "UserType",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "User 1..* — 1 UserType",
+            "description": "User hasUserType UserType.",
+            "core": false
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": -468,
+        "y": 280
+      }
+    },
+    {
+      "data": {
+        "id": "account",
+        "name": "Account",
+        "label": "Account",
+        "kind": "entity",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "core": false,
+        "description": "Identity through which a user authenticates. Each account has an account type and grants access to specific nodes and resources. Many attack steps target identities rather than nodes (credential phishing, reuse of valid accounts, theft of session cookies); credentials and sessions obtained by an attacker are represented as derived facts on the account.",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "IAM directory",
+          "Active Directory or Entra ID",
+          "SaaS and cloud administration consoles",
+          "Privileged access management systems",
+          "Local account inventories"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "account-hasAccountType-account-type",
+            "name": "hasAccountType",
+            "label": "hasAccountType",
+            "kind": "relationship",
+            "source": "account",
+            "target": "account-type",
+            "sourceLabel": "Account",
+            "targetLabel": "AccountType",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Account 1..* — 1 AccountType",
+            "description": "Account hasAccountType AccountType.",
+            "core": false
+          },
+          {
+            "id": "account-grantsAccessTo-resource",
+            "name": "grantsAccessTo",
+            "label": "grantsAccessTo",
+            "kind": "relationship",
+            "source": "account",
+            "target": "resource",
+            "sourceLabel": "Account",
+            "targetLabel": "Resource",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Account 0..* — 1..* Resource",
+            "description": "Account grantsAccessTo Resource.",
+            "core": false
+          },
+          {
+            "id": "account-grantsAccessTo-node",
+            "name": "grantsAccessTo",
+            "label": "grantsAccessTo",
+            "kind": "relationship",
+            "source": "account",
+            "target": "node",
+            "sourceLabel": "Account",
+            "targetLabel": "Node",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "Account 0..* — 0..* Node",
+            "description": "Account grantsAccessTo Node.",
+            "core": false
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "user-hasAccount-account",
+            "name": "hasAccount",
+            "label": "hasAccount",
+            "kind": "relationship",
+            "source": "user",
+            "target": "account",
+            "sourceLabel": "User",
+            "targetLabel": "Account",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "User 1 — 0..* Account",
+            "description": "User hasAccount Account.",
+            "core": false
+          },
+          {
+            "id": "security-control-protects-account",
+            "name": "protects",
+            "label": "protects",
+            "kind": "relationship",
+            "source": "security-control",
+            "target": "account",
+            "sourceLabel": "SecurityControl",
+            "targetLabel": "Account",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "SecurityControl 0..* — 0..* Account",
+            "description": "SecurityControl protects Account.",
+            "core": false
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": -234,
+        "y": 425
+      }
+    },
+    {
+      "data": {
+        "id": "account-type",
+        "name": "AccountType",
+        "label": "AccountType",
+        "kind": "entity",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "core": false,
+        "description": "Generic category of account, such as local, domain, cloud, or privileged.",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "MITRE D3FEND user account taxonomy",
+          "IAM and RBAC models",
+          "Identity provider documentation"
+        ],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "account-hasAccountType-account-type",
+            "name": "hasAccountType",
+            "label": "hasAccountType",
+            "kind": "relationship",
+            "source": "account",
+            "target": "account-type",
+            "sourceLabel": "Account",
+            "targetLabel": "AccountType",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Account 1..* — 1 AccountType",
+            "description": "Account hasAccountType AccountType.",
+            "core": false
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": -468,
+        "y": 425
+      }
+    },
+    {
+      "data": {
+        "id": "security-control",
+        "name": "SecurityControl",
+        "label": "SecurityControl",
+        "kind": "entity",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "core": false,
+        "description": "Deployed defensive measure (e.g., the multi-factor authentication enforced on the mailbox accounts). It protects nodes, users, accounts, and resources and may mitigate specific vulnerabilities. Following the open-world treatment of the paper, a control that is not represented is assumed to be absent.",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "Security tool inventory",
+          "EDR and antivirus consoles",
+          "IAM and authentication policies (e.g., MFA enforcement)",
+          "Firewall and email-gateway configurations",
+          "Security awareness program records",
+          "Audit reports"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "security-control-instanceOf-security-control-type",
+            "name": "instanceOf",
+            "label": "instanceOf",
+            "kind": "relationship",
+            "source": "security-control",
+            "target": "security-control-type",
+            "sourceLabel": "SecurityControl",
+            "targetLabel": "SecurityControlType",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "SecurityControl 1..* — 1 SecurityControlType",
+            "description": "SecurityControl instanceOf SecurityControlType.",
+            "core": false
+          },
+          {
+            "id": "security-control-mitigates-vulnerability",
+            "name": "mitigates",
+            "label": "mitigates",
+            "kind": "relationship",
+            "source": "security-control",
+            "target": "vulnerability",
+            "sourceLabel": "SecurityControl",
+            "targetLabel": "Vulnerability",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "SecurityControl 0..* — 0..* Vulnerability",
+            "description": "SecurityControl mitigates Vulnerability.",
+            "core": false
+          },
+          {
+            "id": "security-control-protects-node",
+            "name": "protects",
+            "label": "protects",
+            "kind": "relationship",
+            "source": "security-control",
+            "target": "node",
+            "sourceLabel": "SecurityControl",
+            "targetLabel": "Node",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "SecurityControl 0..* — 0..* Node",
+            "description": "SecurityControl protects Node.",
+            "core": false
+          },
+          {
+            "id": "security-control-protects-user",
+            "name": "protects",
+            "label": "protects",
+            "kind": "relationship",
+            "source": "security-control",
+            "target": "user",
+            "sourceLabel": "SecurityControl",
+            "targetLabel": "User",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "SecurityControl 0..* — 0..* User",
+            "description": "SecurityControl protects User.",
+            "core": false
+          },
+          {
+            "id": "security-control-protects-account",
+            "name": "protects",
+            "label": "protects",
+            "kind": "relationship",
+            "source": "security-control",
+            "target": "account",
+            "sourceLabel": "SecurityControl",
+            "targetLabel": "Account",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "SecurityControl 0..* — 0..* Account",
+            "description": "SecurityControl protects Account.",
+            "core": false
+          },
+          {
+            "id": "security-control-protects-resource",
+            "name": "protects",
+            "label": "protects",
+            "kind": "relationship",
+            "source": "security-control",
+            "target": "resource",
+            "sourceLabel": "SecurityControl",
+            "targetLabel": "Resource",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "SecurityControl 0..* — 0..* Resource",
+            "description": "SecurityControl protects Resource.",
+            "core": false
           }
         ],
         "incomingRelations": [],
-        "drawioPosition": {
-          "x": 1070.0,
-          "y": 1480.0
-        },
-        "drawioGeometry": {
-          "x": 1010.0,
-          "y": 1460.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.594002,
-          "y": 0.778947
-        }
+        "layoutWidth": 151,
+        "layoutHeight": 42,
+        "textMaxWidth": 141
+      },
+      "position": {
+        "x": -234,
+        "y": 586
       }
     },
     {
       "data": {
-        "id": "vulnerability",
-        "label": "Vulnerability",
+        "id": "security-control-type",
+        "name": "SecurityControlType",
+        "label": "SecurityControlType",
         "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "Vulnerability is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-74",
-        "name": "Vulnerability",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "threat-step-exploits-vulnerability",
-            "name": "exploits",
-            "label": "exploits",
-            "source": "threat-step",
-            "sourceLabel": "ThreatStep",
-            "sourceCardinality": "",
-            "target": "vulnerability",
-            "targetLabel": "Vulnerability",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "ThreatStep exploits Vulnerability."
-          },
-          {
-            "id": "ttp-exploits-vulnerability-vulnerability",
-            "name": "exploitsVulnerability",
-            "label": "exploitsVulnerability",
-            "source": "ttp",
-            "sourceLabel": "TTP",
-            "sourceCardinality": "1..*",
-            "target": "vulnerability",
-            "targetLabel": "Vulnerability",
-            "targetCardinality": "1",
-            "cardinality": "TTP 1..* — 1 Vulnerability",
-            "description": "TTP exploitsVulnerability Vulnerability."
-          },
-          {
-            "id": "software-vulnerability-relates-to-vulnerability",
-            "name": "relatesTo",
-            "label": "relatesTo",
-            "source": "software-vulnerability",
-            "sourceLabel": "SoftwareVulnerability",
-            "sourceCardinality": "",
-            "target": "vulnerability",
-            "targetLabel": "Vulnerability",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "SoftwareVulnerability relatesTo Vulnerability."
-          }
-        ],
-        "drawioPosition": {
-          "x": 1180.0,
-          "y": 1000.0
-        },
-        "drawioGeometry": {
-          "x": 1120.0,
-          "y": 980.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.657439,
-          "y": 0.273684
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "home-country",
-        "label": "HomeCountry",
-        "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "HomeCountry is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "core": false,
+        "description": "Generic type of security control (e.g., multi-factor authentication, phishing-resistant MFA, application control), derivable from catalogues such as MITRE D3FEND and NIST SP 800-53. A control type counters the TTPs it is designed to prevent; this relation drives the negative patterns of feasibility evaluation.",
         "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-77",
-        "name": "HomeCountry",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "organization",
-        "submetamodelLabel": "Organization",
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
+          "MITRE D3FEND",
+          "NIST SP 800-53",
+          "CIS Controls",
+          "ISO/IEC 27002",
+          "Vendor documentation of security products"
         ],
         "outgoingRelations": [
           {
-            "id": "home-country-parts-of-international-body",
-            "name": "partsOf",
-            "label": "partsOf",
-            "source": "home-country",
-            "sourceLabel": "HomeCountry",
-            "sourceCardinality": "1..*",
-            "target": "international-body",
-            "targetLabel": "International Body",
-            "targetCardinality": "1..*",
-            "cardinality": "HomeCountry 1..* — 1..* International Body",
-            "description": "HomeCountry partsOf International Body."
+            "id": "security-control-type-counters-ttp",
+            "name": "counters",
+            "label": "counters",
+            "kind": "relationship",
+            "source": "security-control-type",
+            "target": "ttp",
+            "sourceLabel": "SecurityControlType",
+            "targetLabel": "TTP",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "SecurityControlType 0..* — 0..* TTP",
+            "description": "SecurityControlType counters TTP.",
+            "core": false
           }
         ],
         "incomingRelations": [
           {
-            "id": "organization-based-in-home-country",
-            "name": "basedIn",
-            "label": "basedIn",
-            "source": "organization",
-            "sourceLabel": "Organization",
-            "sourceCardinality": "1",
-            "target": "home-country",
-            "targetLabel": "HomeCountry",
-            "targetCardinality": "",
-            "cardinality": "Organization 1 —  HomeCountry",
-            "description": "Organization basedIn HomeCountry."
-          },
-          {
-            "id": "campaign-focus-on-home-country",
-            "name": "focusOn",
-            "label": "focusOn",
-            "source": "campaign",
-            "sourceLabel": "Campaign",
-            "sourceCardinality": "0..*",
-            "target": "home-country",
-            "targetLabel": "HomeCountry",
-            "targetCardinality": "0..*",
-            "cardinality": "Campaign 0..* — 0..* HomeCountry",
-            "description": "Campaign focusOn HomeCountry."
+            "id": "security-control-instanceOf-security-control-type",
+            "name": "instanceOf",
+            "label": "instanceOf",
+            "kind": "relationship",
+            "source": "security-control",
+            "target": "security-control-type",
+            "sourceLabel": "SecurityControl",
+            "targetLabel": "SecurityControlType",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "SecurityControl 1..* — 1 SecurityControlType",
+            "description": "SecurityControl instanceOf SecurityControlType.",
+            "core": false
           }
         ],
-        "drawioPosition": {
-          "x": 100.0,
-          "y": 1130.0
-        },
-        "drawioGeometry": {
-          "x": 40.0,
-          "y": 1110.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.034602,
-          "y": 0.410526
-        }
+        "layoutWidth": 184,
+        "layoutHeight": 42,
+        "textMaxWidth": 174
+      },
+      "position": {
+        "x": -234,
+        "y": 731
       }
     },
     {
       "data": {
         "id": "resource",
+        "name": "Resource",
         "label": "Resource",
         "kind": "entity",
-        "nodeClass": "instance-specific",
-        "nodeClassLabel": "Instance specific",
-        "description": "Resource is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-81",
-        "name": "Resource",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "infrastructure",
         "submetamodelLabel": "Infrastructure",
+        "core": true,
+        "description": "Element that can be hosted, processed, accessed, or acted upon within the infrastructure. A resource is either Code or Information.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Organizational documentation, policies, and business requirement catalogues",
-          "Asset inventory, CMDB, IAM directory, network inventory, and architecture diagrams",
-          "Configuration management, vulnerability scanning, EDR/SIEM inventory, and cloud-management exports",
-          "Interviews, questionnaires, and manual assessment of the target organization"
+          "Business process documentation",
+          "Asset catalogue",
+          "Service catalogue",
+          "Data inventory",
+          "Interviews with asset or process owners"
+        ],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "node-hostsResource-resource",
+            "name": "hostsResource",
+            "label": "hostsResource",
+            "kind": "relationship",
+            "source": "node",
+            "target": "resource",
+            "sourceLabel": "Node",
+            "targetLabel": "Resource",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Node 1..* — 1..* Resource",
+            "description": "Node hostsResource Resource.",
+            "core": true
+          },
+          {
+            "id": "account-grantsAccessTo-resource",
+            "name": "grantsAccessTo",
+            "label": "grantsAccessTo",
+            "kind": "relationship",
+            "source": "account",
+            "target": "resource",
+            "sourceLabel": "Account",
+            "targetLabel": "Resource",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Account 0..* — 1..* Resource",
+            "description": "Account grantsAccessTo Resource.",
+            "core": false
+          },
+          {
+            "id": "security-control-protects-resource",
+            "name": "protects",
+            "label": "protects",
+            "kind": "relationship",
+            "source": "security-control",
+            "target": "resource",
+            "sourceLabel": "SecurityControl",
+            "targetLabel": "Resource",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "SecurityControl 0..* — 0..* Resource",
+            "description": "SecurityControl protects Resource.",
+            "core": false
+          },
+          {
+            "id": "threat-step-targetsResource-resource",
+            "name": "targetsResource",
+            "label": "targetsResource",
+            "kind": "relationship",
+            "source": "threat-step",
+            "target": "resource",
+            "sourceLabel": "ThreatStep",
+            "targetLabel": "Resource",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1 — 0..* Resource",
+            "description": "ThreatStep targetsResource Resource.",
+            "core": true
+          },
+          {
+            "id": "asset-specializes-resource",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
+            "source": "asset",
+            "target": "resource",
+            "sourceLabel": "Asset",
+            "targetLabel": "Resource",
+            "sourceCardinality": "",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "Asset is a specialization of Resource (UML generalization).",
+            "core": true
+          },
+          {
+            "id": "code-specializes-resource",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
+            "source": "code",
+            "target": "resource",
+            "sourceLabel": "Code",
+            "targetLabel": "Resource",
+            "sourceCardinality": "",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "Code is a specialization of Resource (UML generalization).",
+            "core": false
+          },
+          {
+            "id": "information-specializes-resource",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
+            "source": "information",
+            "target": "resource",
+            "sourceLabel": "Information",
+            "targetLabel": "Resource",
+            "sourceCardinality": "",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "Information is a specialization of Resource (UML generalization).",
+            "core": false
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 576,
+        "y": 408
+      }
+    },
+    {
+      "data": {
+        "id": "asset",
+        "name": "Asset",
+        "label": "Asset",
+        "kind": "entity",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "core": true,
+        "description": "A resource with an associated asset security requirement, i.e., a mission-critical resource (e.g., the emails stored on the mail server).",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "CMDB",
+          "Business impact analysis",
+          "Asset ownership catalogue",
+          "Data or service ownership records",
+          "Enterprise architecture documentation"
         ],
         "outgoingRelations": [
           {
-            "id": "resource-relates-to-code",
-            "name": "relatesTo",
-            "label": "relatesTo",
-            "source": "resource",
-            "sourceLabel": "Resource",
-            "sourceCardinality": "",
-            "target": "code",
-            "targetLabel": "Code",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "Resource relatesTo Code."
+            "id": "asset-hasSecurityRequirement-asset-security-requirement",
+            "name": "hasSecurityRequirement",
+            "label": "hasSecurityRequirement",
+            "kind": "relationship",
+            "source": "asset",
+            "target": "asset-security-requirement",
+            "sourceLabel": "Asset",
+            "targetLabel": "AssetSecurityRequirement",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
+            "description": "Asset hasSecurityRequirement AssetSecurityRequirement.",
+            "core": true
           },
           {
-            "id": "resource-relates-to-asset",
-            "name": "relatesTo",
-            "label": "relatesTo",
-            "source": "resource",
-            "sourceLabel": "Resource",
+            "id": "asset-specializes-resource",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
+            "source": "asset",
+            "target": "resource",
+            "sourceLabel": "Asset",
+            "targetLabel": "Resource",
             "sourceCardinality": "",
-            "target": "asset",
-            "targetLabel": "Asset",
             "targetCardinality": "",
             "cardinality": "",
-            "description": "Resource relatesTo Asset."
+            "description": "Asset is a specialization of Resource (UML generalization).",
+            "core": true
+          }
+        ],
+        "incomingRelations": [],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 576,
+        "y": 280
+      }
+    },
+    {
+      "data": {
+        "id": "code",
+        "name": "Code",
+        "label": "Code",
+        "kind": "entity",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "core": false,
+        "description": "Identifiable unit of IT execution, such as a service, daemon, or application runtime. Specialized as an application instance or an operating system instance.",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "Source-code repositories",
+          "Artifact registries",
+          "CI/CD pipelines",
+          "Software bill of materials",
+          "Internal development documentation"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "code-specializes-resource",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
+            "source": "code",
+            "target": "resource",
+            "sourceLabel": "Code",
+            "targetLabel": "Resource",
+            "sourceCardinality": "",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "Code is a specialization of Resource (UML generalization).",
+            "core": false
           }
         ],
         "incomingRelations": [
           {
-            "id": "node-hosts-resource-resource",
-            "name": "hostsResource",
-            "label": "hostsResource",
-            "source": "node",
-            "sourceLabel": "Node",
-            "sourceCardinality": "1",
-            "target": "resource",
-            "targetLabel": "Resource",
+            "id": "config-vulnerability-affects-code",
+            "name": "affects",
+            "label": "affects",
+            "kind": "relationship",
+            "source": "config-vulnerability",
+            "target": "code",
+            "sourceLabel": "ConfigVulnerability",
+            "targetLabel": "Code",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1..*",
-            "cardinality": "Node 1 — 1..* Resource",
-            "description": "Node hostsResource Resource."
+            "cardinality": "ConfigVulnerability 0..* — 1..* Code",
+            "description": "ConfigVulnerability affects Code.",
+            "core": false
           },
           {
-            "id": "threat-step-targets-resource-resource",
-            "name": "targetsResource",
-            "label": "targetsResource",
-            "source": "threat-step",
-            "sourceLabel": "ThreatStep",
-            "sourceCardinality": "1..*",
-            "target": "resource",
-            "targetLabel": "Resource",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 Resource",
-            "description": "ThreatStep targetsResource Resource."
+            "id": "osinstance-specializes-code",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
+            "source": "osinstance",
+            "target": "code",
+            "sourceLabel": "OSInstance",
+            "targetLabel": "Code",
+            "sourceCardinality": "",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "OSInstance is a specialization of Code (UML generalization).",
+            "core": false
+          },
+          {
+            "id": "application-instance-specializes-code",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
+            "source": "application-instance",
+            "target": "code",
+            "sourceLabel": "ApplicationInstance",
+            "targetLabel": "Code",
+            "sourceCardinality": "",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "ApplicationInstance is a specialization of Code (UML generalization).",
+            "core": false
           }
         ],
-        "drawioPosition": {
-          "x": 970.0,
-          "y": 1270.0
-        },
-        "drawioGeometry": {
-          "x": 910.0,
-          "y": 1250.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.536332,
-          "y": 0.557895
-        }
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 378,
+        "y": 680
+      }
+    },
+    {
+      "data": {
+        "id": "information",
+        "name": "Information",
+        "label": "Information",
+        "kind": "entity",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "core": false,
+        "description": "Data stored, processed, or transmitted within the infrastructure, classified through an information type.",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "Data catalogue",
+          "DLP or classification tools",
+          "Document repositories",
+          "Email systems",
+          "Database inventories",
+          "Business owner interviews"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "information-hasInformationType-information-type",
+            "name": "hasInformationType",
+            "label": "hasInformationType",
+            "kind": "relationship",
+            "source": "information",
+            "target": "information-type",
+            "sourceLabel": "Information",
+            "targetLabel": "InformationType",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Information 1..* — 1 InformationType",
+            "description": "Information hasInformationType InformationType.",
+            "core": false
+          },
+          {
+            "id": "information-specializes-resource",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
+            "source": "information",
+            "target": "resource",
+            "sourceLabel": "Information",
+            "targetLabel": "Resource",
+            "sourceCardinality": "",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "Information is a specialization of Resource (UML generalization).",
+            "core": false
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "user-accessInformation-information",
+            "name": "accessInformation",
+            "label": "accessInformation",
+            "kind": "relationship",
+            "source": "user",
+            "target": "information",
+            "sourceLabel": "User",
+            "targetLabel": "Information",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "User 1..* — 0..* Information",
+            "description": "User accessInformation Information.",
+            "core": false
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 648,
+        "y": 680
       }
     },
     {
       "data": {
         "id": "information-type",
+        "name": "InformationType",
         "label": "InformationType",
         "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "InformationType is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-82",
-        "name": "InformationType",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
         "submetamodel": "infrastructure",
         "submetamodelLabel": "Infrastructure",
+        "core": false,
+        "description": "Generic classification of information, such as credentials, personal data, or intellectual property.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
+          "Data classification policy",
+          "Information governance catalogue",
+          "DLP classification rules",
+          "Data dictionary",
+          "Business glossary"
         ],
         "outgoingRelations": [],
         "incomingRelations": [
           {
-            "id": "information-has-information-type-information-type",
+            "id": "information-hasInformationType-information-type",
             "name": "hasInformationType",
             "label": "hasInformationType",
+            "kind": "relationship",
             "source": "information",
-            "sourceLabel": "Information",
-            "sourceCardinality": "1..*",
             "target": "information-type",
+            "sourceLabel": "Information",
             "targetLabel": "InformationType",
+            "sourceCardinality": "1..*",
             "targetCardinality": "1",
             "cardinality": "Information 1..* — 1 InformationType",
-            "description": "Information hasInformationType InformationType."
+            "description": "Information hasInformationType InformationType.",
+            "core": false
           }
         ],
-        "drawioPosition": {
-          "x": 1111.0,
-          "y": 1410.0
-        },
-        "drawioGeometry": {
-          "x": 1051.0,
-          "y": 1390.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.617647,
-          "y": 0.705263
-        }
+        "layoutWidth": 151,
+        "layoutHeight": 42,
+        "textMaxWidth": 141
+      },
+      "position": {
+        "x": 648,
+        "y": 816
+      }
+    },
+    {
+      "data": {
+        "id": "osinstance",
+        "name": "OSInstance",
+        "label": "OSInstance",
+        "kind": "entity",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "core": false,
+        "description": "Operating system instance running on a node (e.g., an installation of Windows 11). Its platform and version are used by foothold-only preconditions and by version-range constraints.",
+        "attributes": [
+          "version / platform"
+        ],
+        "possibleSourcesOfInformation": [
+          "Endpoint inventory",
+          "EDR or MDM agents",
+          "CMDB",
+          "Configuration management tools",
+          "Cloud instance metadata"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "osinstance-instanceOf-os",
+            "name": "instanceOf",
+            "label": "instanceOf",
+            "kind": "relationship",
+            "source": "osinstance",
+            "target": "os",
+            "sourceLabel": "OSInstance",
+            "targetLabel": "OS",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "OSInstance 1..* — 1 OS",
+            "description": "OSInstance instanceOf OS.",
+            "core": false
+          },
+          {
+            "id": "osinstance-specializes-code",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
+            "source": "osinstance",
+            "target": "code",
+            "sourceLabel": "OSInstance",
+            "targetLabel": "Code",
+            "sourceCardinality": "",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "OSInstance is a specialization of Code (UML generalization).",
+            "core": false
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "node-runsOS-osinstance",
+            "name": "runsOS",
+            "label": "runsOS",
+            "kind": "relationship",
+            "source": "node",
+            "target": "osinstance",
+            "sourceLabel": "Node",
+            "targetLabel": "OSInstance",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Node 1..* — 1 OSInstance",
+            "description": "Node runsOS OSInstance.",
+            "core": false
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 216,
+        "y": 816
+      }
+    },
+    {
+      "data": {
+        "id": "os",
+        "name": "OS",
+        "label": "OS",
+        "kind": "entity",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "core": false,
+        "description": "Generic operating system product (e.g., Windows Server). Software vulnerabilities affect OS products, and the match with an OS instance is inferred from its version.",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "Operating-system vendor documentation",
+          "CPE dictionary",
+          "Software catalogue",
+          "NVD affected-platform data",
+          "Endpoint management baselines"
+        ],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "osinstance-instanceOf-os",
+            "name": "instanceOf",
+            "label": "instanceOf",
+            "kind": "relationship",
+            "source": "osinstance",
+            "target": "os",
+            "sourceLabel": "OSInstance",
+            "targetLabel": "OS",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "OSInstance 1..* — 1 OS",
+            "description": "OSInstance instanceOf OS.",
+            "core": false
+          },
+          {
+            "id": "software-vulnerability-affects-os",
+            "name": "affects",
+            "label": "affects",
+            "kind": "relationship",
+            "source": "software-vulnerability",
+            "target": "os",
+            "sourceLabel": "SoftwareVulnerability",
+            "targetLabel": "OS",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "SoftwareVulnerability 0..* — 1..* OS",
+            "description": "SoftwareVulnerability affects OS.",
+            "core": false
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 216,
+        "y": 944
+      }
+    },
+    {
+      "data": {
+        "id": "application-instance",
+        "name": "ApplicationInstance",
+        "label": "ApplicationInstance",
+        "kind": "entity",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "core": false,
+        "description": "Specific installed or deployed instance of an application (e.g., the mail client running on a workstation, a JBoss server on a web server). The fact that a software vulnerability affects it is inferred by matching affected versions against the inventory.",
+        "attributes": [
+          "version"
+        ],
+        "possibleSourcesOfInformation": [
+          "Application inventory",
+          "CMDB",
+          "Deployment manifests",
+          "Kubernetes or container metadata",
+          "Cloud service inventory",
+          "Endpoint software inventory"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "application-instance-instanceOf-application",
+            "name": "instanceOf",
+            "label": "instanceOf",
+            "kind": "relationship",
+            "source": "application-instance",
+            "target": "application",
+            "sourceLabel": "ApplicationInstance",
+            "targetLabel": "Application",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "ApplicationInstance 1..* — 1 Application",
+            "description": "ApplicationInstance instanceOf Application.",
+            "core": false
+          },
+          {
+            "id": "application-instance-specializes-code",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
+            "source": "application-instance",
+            "target": "code",
+            "sourceLabel": "ApplicationInstance",
+            "targetLabel": "Code",
+            "sourceCardinality": "",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "ApplicationInstance is a specialization of Code (UML generalization).",
+            "core": false
+          }
+        ],
+        "incomingRelations": [],
+        "layoutWidth": 184,
+        "layoutHeight": 42,
+        "textMaxWidth": 174
+      },
+      "position": {
+        "x": 432,
+        "y": 816
+      }
+    },
+    {
+      "data": {
+        "id": "application",
+        "name": "Application",
+        "label": "Application",
+        "kind": "entity",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "core": false,
+        "description": "Generic application product (e.g., Thunderbird, JBoss, SharePoint, Salesforce).",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "Application portfolio catalogue",
+          "Vendor documentation",
+          "Software catalogues",
+          "Product documentation",
+          "Application classification taxonomies"
+        ],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "application-instance-instanceOf-application",
+            "name": "instanceOf",
+            "label": "instanceOf",
+            "kind": "relationship",
+            "source": "application-instance",
+            "target": "application",
+            "sourceLabel": "ApplicationInstance",
+            "targetLabel": "Application",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "ApplicationInstance 1..* — 1 Application",
+            "description": "ApplicationInstance instanceOf Application.",
+            "core": false
+          },
+          {
+            "id": "software-vulnerability-affects-application",
+            "name": "affects",
+            "label": "affects",
+            "kind": "relationship",
+            "source": "software-vulnerability",
+            "target": "application",
+            "sourceLabel": "SoftwareVulnerability",
+            "targetLabel": "Application",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "SoftwareVulnerability 0..* — 1..* Application",
+            "description": "SoftwareVulnerability affects Application.",
+            "core": false
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 432,
+        "y": 944
+      }
+    },
+    {
+      "data": {
+        "id": "threat-actor",
+        "name": "ThreatActor",
+        "label": "ThreatActor",
+        "kind": "entity",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "core": true,
+        "description": "The entity that originated the threat (e.g., Star Blizzard). It may have aliases, may be related to an adversary group, initiates threats, and has an expertise.",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "CTI reports",
+          "Actor profiles",
+          "CERT or government advisories",
+          "Incident reports",
+          "Threat intelligence platforms"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "threat-actor-initiates-threat",
+            "name": "initiates",
+            "label": "initiates",
+            "kind": "relationship",
+            "source": "threat-actor",
+            "target": "threat",
+            "sourceLabel": "ThreatActor",
+            "targetLabel": "Threat",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "ThreatActor 1 — 1..* Threat",
+            "description": "ThreatActor initiates Threat.",
+            "core": true
+          },
+          {
+            "id": "threat-actor-hasExpertise-expertise",
+            "name": "hasExpertise",
+            "label": "hasExpertise",
+            "kind": "relationship",
+            "source": "threat-actor",
+            "target": "expertise",
+            "sourceLabel": "ThreatActor",
+            "targetLabel": "Expertise",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatActor 1 — 0..* Expertise",
+            "description": "ThreatActor hasExpertise Expertise.",
+            "core": true
+          },
+          {
+            "id": "threat-actor-relatedTo-adversary",
+            "name": "relatedTo",
+            "label": "relatedTo",
+            "kind": "relationship",
+            "source": "threat-actor",
+            "target": "adversary",
+            "sourceLabel": "ThreatActor",
+            "targetLabel": "Adversary",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatActor 1..* — 0..* Adversary",
+            "description": "ThreatActor relatedTo Adversary.",
+            "core": false
+          },
+          {
+            "id": "threat-actor-alias-threat-actor",
+            "name": "alias",
+            "label": "alias",
+            "kind": "relationship",
+            "source": "threat-actor",
+            "target": "threat-actor",
+            "sourceLabel": "ThreatActor",
+            "targetLabel": "ThreatActor",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatActor 0..* — 0..* ThreatActor",
+            "description": "ThreatActor alias ThreatActor.",
+            "core": false
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "threat-actor-alias-threat-actor",
+            "name": "alias",
+            "label": "alias",
+            "kind": "relationship",
+            "source": "threat-actor",
+            "target": "threat-actor",
+            "sourceLabel": "ThreatActor",
+            "targetLabel": "ThreatActor",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatActor 0..* — 0..* ThreatActor",
+            "description": "ThreatActor alias ThreatActor.",
+            "core": false
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 1080,
+        "y": 0
       }
     },
     {
       "data": {
         "id": "adversary",
+        "name": "Adversary",
         "label": "Adversary",
         "kind": "entity",
-        "nodeClass": "a-posteriori",
-        "nodeClassLabel": "A posteriori",
-        "description": "Adversary is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-83",
-        "name": "Adversary",
         "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
+        "informationClassLabel": "A posteriori (observed)",
         "submetamodel": "cyber-threat",
         "submetamodelLabel": "Cyber threat",
+        "core": false,
+        "description": "Adversary group or actor with which a threat actor is associated (e.g., foreign security services). Supports contextualization but does not determine feasibility on its own.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
+          "Threat actor profiles",
+          "Attribution reports",
+          "Incident reports",
+          "Malware-family analyses",
+          "CTI platform entities"
         ],
         "outgoingRelations": [
           {
-            "id": "adversary-has-adversary-type-adversary-type",
+            "id": "adversary-hasAdversaryType-adversary-type",
             "name": "hasAdversaryType",
             "label": "hasAdversaryType",
+            "kind": "relationship",
             "source": "adversary",
-            "sourceLabel": "Adversary",
-            "sourceCardinality": "1..*",
             "target": "adversary-type",
+            "sourceLabel": "Adversary",
             "targetLabel": "AdversaryType",
+            "sourceCardinality": "1..*",
             "targetCardinality": "1",
             "cardinality": "Adversary 1..* — 1 AdversaryType",
-            "description": "Adversary hasAdversaryType AdversaryType."
+            "description": "Adversary hasAdversaryType AdversaryType.",
+            "core": false
           }
         ],
         "incomingRelations": [
           {
-            "id": "threat-actor-related-to-adversary",
+            "id": "threat-actor-relatedTo-adversary",
             "name": "relatedTo",
             "label": "relatedTo",
+            "kind": "relationship",
             "source": "threat-actor",
-            "sourceLabel": "ThreatActor",
-            "sourceCardinality": "1..*",
             "target": "adversary",
+            "sourceLabel": "ThreatActor",
             "targetLabel": "Adversary",
+            "sourceCardinality": "1..*",
             "targetCardinality": "0..*",
             "cardinality": "ThreatActor 1..* — 0..* Adversary",
-            "description": "ThreatActor relatedTo Adversary."
+            "description": "ThreatActor relatedTo Adversary.",
+            "core": false
           }
         ],
-        "drawioPosition": {
-          "x": 1714.0,
-          "y": 900.0
-        },
-        "drawioGeometry": {
-          "x": 1654.0,
-          "y": 880.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.965398,
-          "y": 0.168421
-        }
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 1080,
+        "y": -136
       }
     },
     {
       "data": {
-        "id": "international-body",
-        "label": "International Body",
+        "id": "adversary-type",
+        "name": "AdversaryType",
+        "label": "AdversaryType",
         "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "International Body is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-84",
-        "name": "International Body",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
-        "submetamodel": "organization",
-        "submetamodelLabel": "Organization",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "core": false,
+        "description": "Generic category of adversary, such as APT, state-sponsored actor, or cybercriminal.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
+          "Threat actor taxonomies",
+          "CTI platform schemas",
+          "Government threat reports",
+          "Academic threat models",
+          "Industry threat classifications"
         ],
         "outgoingRelations": [],
         "incomingRelations": [
           {
-            "id": "campaign-targets-international-body-international-body",
-            "name": "targetsInternationalBody",
-            "label": "targetsInternationalBody",
-            "source": "campaign",
-            "sourceLabel": "Campaign",
-            "sourceCardinality": "0..*",
-            "target": "international-body",
-            "targetLabel": "International Body",
-            "targetCardinality": "0..*",
-            "cardinality": "Campaign 0..* — 0..* International Body",
-            "description": "Campaign targetsInternationalBody International Body."
-          },
-          {
-            "id": "home-country-parts-of-international-body",
-            "name": "partsOf",
-            "label": "partsOf",
-            "source": "home-country",
-            "sourceLabel": "HomeCountry",
+            "id": "adversary-hasAdversaryType-adversary-type",
+            "name": "hasAdversaryType",
+            "label": "hasAdversaryType",
+            "kind": "relationship",
+            "source": "adversary",
+            "target": "adversary-type",
+            "sourceLabel": "Adversary",
+            "targetLabel": "AdversaryType",
             "sourceCardinality": "1..*",
-            "target": "international-body",
-            "targetLabel": "International Body",
-            "targetCardinality": "1..*",
-            "cardinality": "HomeCountry 1..* — 1..* International Body",
-            "description": "HomeCountry partsOf International Body."
+            "targetCardinality": "1",
+            "cardinality": "Adversary 1..* — 1 AdversaryType",
+            "description": "Adversary hasAdversaryType AdversaryType.",
+            "core": false
           }
         ],
-        "drawioPosition": {
-          "x": 260.0,
-          "y": 1270.0
-        },
-        "drawioGeometry": {
-          "x": 200.0,
-          "y": 1250.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.126874,
-          "y": 0.557895
-        }
+        "layoutWidth": 135,
+        "layoutHeight": 42,
+        "textMaxWidth": 125
+      },
+      "position": {
+        "x": 1314,
+        "y": -136
+      }
+    },
+    {
+      "data": {
+        "id": "expertise",
+        "name": "Expertise",
+        "label": "Expertise",
+        "kind": "entity",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (inferred)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "core": true,
+        "description": "Level of expertise of a threat actor or required by an attack tool (e.g., non-expert, advanced). It is not a feasibility precondition; it is contextual information that supports likelihood estimation in downstream risk assessment.",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "Threat actor capability assessments",
+          "CTI actor profiles",
+          "Observed tradecraft",
+          "Malware sophistication analysis",
+          "Incident-response reports"
+        ],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "threat-actor-hasExpertise-expertise",
+            "name": "hasExpertise",
+            "label": "hasExpertise",
+            "kind": "relationship",
+            "source": "threat-actor",
+            "target": "expertise",
+            "sourceLabel": "ThreatActor",
+            "targetLabel": "Expertise",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatActor 1 — 0..* Expertise",
+            "description": "ThreatActor hasExpertise Expertise.",
+            "core": true
+          },
+          {
+            "id": "attack-tool-requiresExpertise-expertise",
+            "name": "requiresExpertise",
+            "label": "requiresExpertise",
+            "kind": "relationship",
+            "source": "attack-tool",
+            "target": "expertise",
+            "sourceLabel": "AttackTool",
+            "targetLabel": "Expertise",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "AttackTool 1 — 0..* Expertise",
+            "description": "AttackTool requiresExpertise Expertise.",
+            "core": true
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 1314,
+        "y": 0
       }
     },
     {
       "data": {
         "id": "threat",
+        "name": "Threat",
         "label": "Threat",
         "kind": "entity",
-        "nodeClass": "a-posteriori",
-        "nodeClassLabel": "A posteriori",
-        "description": "ThreatEvent is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-89",
-        "name": "Threat",
         "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
+        "informationClassLabel": "A posteriori (observed)",
         "submetamodel": "cyber-threat",
         "submetamodelLabel": "Cyber threat",
+        "core": true,
+        "description": "Threat initiated by a threat actor (e.g., a phishing attack). A threat is a sequence of atomic threat steps and starts with its first step.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Incident timelines and case-management systems",
-          "SIEM and EDR event records",
-          "CTI reports describing observed activity",
-          "Forensic investigation notes"
+          "Threat intelligence reports",
+          "Campaign assessments",
+          "Incident timelines",
+          "Risk or threat assessments",
+          "Adversary activity reports"
         ],
         "outgoingRelations": [
           {
-            "id": "threat-parts-of-campaign",
+            "id": "threat-startsWith-threat-step",
+            "name": "startsWith",
+            "label": "startsWith",
+            "kind": "relationship",
+            "source": "threat",
+            "target": "threat-step",
+            "sourceLabel": "Threat",
+            "targetLabel": "ThreatStep",
+            "sourceCardinality": "1",
+            "targetCardinality": "1",
+            "cardinality": "Threat 1 — 1 ThreatStep",
+            "description": "Threat startsWith ThreatStep.",
+            "core": true
+          },
+          {
+            "id": "threat-partsOf-campaign",
             "name": "partsOf",
             "label": "partsOf",
+            "kind": "relationship",
             "source": "threat",
-            "sourceLabel": "Threat",
-            "sourceCardinality": "1..*",
             "target": "campaign",
+            "sourceLabel": "Threat",
             "targetLabel": "Campaign",
+            "sourceCardinality": "1..*",
             "targetCardinality": "1",
             "cardinality": "Threat 1..* — 1 Campaign",
-            "description": "Threat partsOf Campaign."
+            "description": "Threat partsOf Campaign.",
+            "core": false
           }
         ],
         "incomingRelations": [
@@ -1845,2532 +2605,2271 @@ const metamodel = {
             "id": "threat-actor-initiates-threat",
             "name": "initiates",
             "label": "initiates",
+            "kind": "relationship",
             "source": "threat-actor",
-            "sourceLabel": "ThreatActor",
-            "sourceCardinality": "1",
             "target": "threat",
+            "sourceLabel": "ThreatActor",
             "targetLabel": "Threat",
-            "targetCardinality": "1",
-            "cardinality": "ThreatActor 1 — 1 Threat",
-            "description": "ThreatActor initiates Threat."
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "ThreatActor 1 — 1..* Threat",
+            "description": "ThreatActor initiates Threat.",
+            "core": true
           }
         ],
-        "drawioPosition": {
-          "x": 1450.0,
-          "y": 1000.0
-        },
-        "drawioGeometry": {
-          "x": 1390.0,
-          "y": 980.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.813149,
-          "y": 0.273684
-        }
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 1080,
+        "y": 136
       }
     },
     {
       "data": {
-        "id": "human-vulnerability",
-        "label": "HumanVulnerability",
+        "id": "campaign",
+        "name": "Campaign",
+        "label": "Campaign",
         "kind": "entity",
-        "nodeClass": "a-posteriori",
-        "nodeClassLabel": "A posteriori",
-        "description": "HumanVulnerability is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-96",
-        "name": "HumanVulnerability",
         "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
+        "informationClassLabel": "A posteriori (observed)",
         "submetamodel": "cyber-threat",
         "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "human-vulnerability-affects-user-user",
-            "name": "affectsUser",
-            "label": "affectsUser",
-            "source": "human-vulnerability",
-            "sourceLabel": "HumanVulnerability",
-            "sourceCardinality": "0..*",
-            "target": "user",
-            "targetLabel": "User",
-            "targetCardinality": "0..*",
-            "cardinality": "HumanVulnerability 0..* — 0..* User",
-            "description": "HumanVulnerability affectsUser User."
-          }
-        ],
-        "incomingRelations": [],
-        "drawioPosition": {
-          "x": 1200.5,
-          "y": 1480.0
-        },
-        "drawioGeometry": {
-          "x": 1140.5,
-          "y": 1460.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.669262,
-          "y": 0.778947
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "code",
-        "label": "Code",
-        "kind": "entity",
-        "nodeClass": "instance-specific",
-        "nodeClassLabel": "Instance specific",
-        "description": "Process is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
+        "core": false,
+        "description": "Coherent set of threats sharing operational intent, temporal continuity, or targeting characteristics. It may focus on sectors and target countries or international bodies (pattern P1).",
         "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-97",
-        "name": "Code",
-        "informationClass": "instance-specific",
-        "informationClassLabel": "Instance specific",
-        "submetamodel": "infrastructure",
-        "submetamodelLabel": "Infrastructure",
         "possibleSourcesOfInformation": [
-          "Source-code repositories",
-          "Deployment artifacts and package manifests",
-          "Application inventory",
-          "Software bill of materials"
+          "CTI campaign reports",
+          "Government or CERT advisories",
+          "Threat intelligence platform records",
+          "Incident reports linking multiple events"
         ],
         "outgoingRelations": [
           {
-            "id": "code-access-information",
-            "name": "access",
-            "label": "access",
-            "source": "code",
-            "sourceLabel": "Code",
+            "id": "campaign-focusesOn-sector",
+            "name": "focusesOn",
+            "label": "focusesOn",
+            "kind": "relationship",
+            "source": "campaign",
+            "target": "sector",
+            "sourceLabel": "Campaign",
+            "targetLabel": "Sector",
             "sourceCardinality": "0..*",
-            "target": "information",
-            "targetLabel": "Information",
             "targetCardinality": "0..*",
-            "cardinality": "Code 0..* — 0..* Information",
-            "description": "Code access Information."
+            "cardinality": "Campaign 0..* — 0..* Sector",
+            "description": "Campaign focusesOn Sector.",
+            "core": false
           },
           {
-            "id": "code-listens-on-port",
-            "name": "listensOn",
-            "label": "listensOn",
-            "source": "code",
-            "sourceLabel": "Code",
-            "sourceCardinality": "1",
-            "target": "port",
-            "targetLabel": "Port",
+            "id": "campaign-targets-home-country",
+            "name": "targets",
+            "label": "targets",
+            "kind": "relationship",
+            "source": "campaign",
+            "target": "home-country",
+            "sourceLabel": "Campaign",
+            "targetLabel": "HomeCountry",
+            "sourceCardinality": "0..*",
             "targetCardinality": "0..*",
-            "cardinality": "Code 1 — 0..* Port",
-            "description": "Code listensOn Port."
+            "cardinality": "Campaign 0..* — 0..* HomeCountry",
+            "description": "Campaign targets HomeCountry.",
+            "core": false
+          },
+          {
+            "id": "campaign-targets-international-body",
+            "name": "targets",
+            "label": "targets",
+            "kind": "relationship",
+            "source": "campaign",
+            "target": "international-body",
+            "sourceLabel": "Campaign",
+            "targetLabel": "InternationalBody",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "Campaign 0..* — 0..* InternationalBody",
+            "description": "Campaign targets InternationalBody.",
+            "core": false
           }
         ],
         "incomingRelations": [
           {
-            "id": "config-vulnerability-affects-code",
-            "name": "affects",
-            "label": "affects",
-            "source": "config-vulnerability",
-            "sourceLabel": "ConfigVulnerability",
-            "sourceCardinality": "0..*",
-            "target": "code",
-            "targetLabel": "Code",
-            "targetCardinality": "1..*",
-            "cardinality": "ConfigVulnerability 0..* — 1..* Code",
-            "description": "ConfigVulnerability affects Code."
-          },
-          {
-            "id": "resource-relates-to-code",
-            "name": "relatesTo",
-            "label": "relatesTo",
-            "source": "resource",
-            "sourceLabel": "Resource",
-            "sourceCardinality": "",
-            "target": "code",
-            "targetLabel": "Code",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "Resource relatesTo Code."
-          },
-          {
-            "id": "user-launches-code",
-            "name": "launches",
-            "label": "launches",
-            "source": "user",
-            "sourceLabel": "User",
-            "sourceCardinality": "1",
-            "target": "code",
-            "targetLabel": "Code",
-            "targetCardinality": "0..*",
-            "cardinality": "User 1 — 0..* Code",
-            "description": "User launches Code."
-          },
-          {
-            "id": "application-instance-relates-to-code",
-            "name": "relatesTo",
-            "label": "relatesTo",
-            "source": "application-instance",
-            "sourceLabel": "ApplicationInstance",
-            "sourceCardinality": "",
-            "target": "code",
-            "targetLabel": "Code",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "ApplicationInstance relatesTo Code."
-          }
-        ],
-        "drawioPosition": {
-          "x": 800.0,
-          "y": 1350.0
-        },
-        "drawioGeometry": {
-          "x": 740.0,
-          "y": 1330.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.438293,
-          "y": 0.642105
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "information",
-        "label": "Information",
-        "kind": "entity",
-        "nodeClass": "instance-specific",
-        "nodeClassLabel": "Instance specific",
-        "description": "Information is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-98",
-        "name": "Information",
-        "informationClass": "instance-specific",
-        "informationClassLabel": "Instance specific",
-        "submetamodel": "infrastructure",
-        "submetamodelLabel": "Infrastructure",
-        "possibleSourcesOfInformation": [
-          "Organizational documentation, policies, and business requirement catalogues",
-          "Asset inventory, CMDB, IAM directory, network inventory, and architecture diagrams",
-          "Configuration management, vulnerability scanning, EDR/SIEM inventory, and cloud-management exports",
-          "Interviews, questionnaires, and manual assessment of the target organization"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "information-has-information-type-information-type",
-            "name": "hasInformationType",
-            "label": "hasInformationType",
-            "source": "information",
-            "sourceLabel": "Information",
+            "id": "threat-partsOf-campaign",
+            "name": "partsOf",
+            "label": "partsOf",
+            "kind": "relationship",
+            "source": "threat",
+            "target": "campaign",
+            "sourceLabel": "Threat",
+            "targetLabel": "Campaign",
             "sourceCardinality": "1..*",
-            "target": "information-type",
-            "targetLabel": "InformationType",
             "targetCardinality": "1",
-            "cardinality": "Information 1..* — 1 InformationType",
-            "description": "Information hasInformationType InformationType."
+            "cardinality": "Threat 1..* — 1 Campaign",
+            "description": "Threat partsOf Campaign.",
+            "core": false
           }
         ],
-        "incomingRelations": [
-          {
-            "id": "code-access-information",
-            "name": "access",
-            "label": "access",
-            "source": "code",
-            "sourceLabel": "Code",
-            "sourceCardinality": "0..*",
-            "target": "information",
-            "targetLabel": "Information",
-            "targetCardinality": "0..*",
-            "cardinality": "Code 0..* — 0..* Information",
-            "description": "Code access Information."
-          },
-          {
-            "id": "user-access-information-information",
-            "name": "accessInformation",
-            "label": "accessInformation",
-            "source": "user",
-            "sourceLabel": "User",
-            "sourceCardinality": "1..*",
-            "target": "information",
-            "targetLabel": "Information",
-            "targetCardinality": "0..*",
-            "cardinality": "User 1..* — 0..* Information",
-            "description": "User accessInformation Information."
-          }
-        ],
-        "drawioPosition": {
-          "x": 970.0,
-          "y": 1360.0
-        },
-        "drawioGeometry": {
-          "x": 910.0,
-          "y": 1340.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.536332,
-          "y": 0.652632
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "business-requirement",
-        "label": "BusinessRequirement",
-        "kind": "entity",
-        "nodeClass": "instance-specific",
-        "nodeClassLabel": "Instance specific",
-        "description": "BusinessRequirement is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-102",
-        "name": "BusinessRequirement",
-        "informationClass": "instance-specific",
-        "informationClassLabel": "Instance specific",
-        "submetamodel": "organization",
-        "submetamodelLabel": "Organization",
-        "possibleSourcesOfInformation": [
-          "Organizational documentation, policies, and business requirement catalogues",
-          "Asset inventory, CMDB, IAM directory, network inventory, and architecture diagrams",
-          "Configuration management, vulnerability scanning, EDR/SIEM inventory, and cloud-management exports",
-          "Interviews, questionnaires, and manual assessment of the target organization"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "business-requirement-drives-security-requirement-asset-security-requirement",
-            "name": "drivesSecurityRequirement",
-            "label": "drivesSecurityRequirement",
-            "source": "business-requirement",
-            "sourceLabel": "BusinessRequirement",
-            "sourceCardinality": "1..*",
-            "target": "asset-security-requirement",
-            "targetLabel": "Asset\nSecurityRequirement",
-            "targetCardinality": "1..*",
-            "cardinality": "BusinessRequirement 1..* — 1..* Asset\nSecurityRequirement",
-            "description": "BusinessRequirement drivesSecurityRequirement Asset\nSecurityRequirement."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "organization-has-business-requirement-business-requirement",
-            "name": "hasBusinessRequirement",
-            "label": "hasBusinessRequirement",
-            "source": "organization",
-            "sourceLabel": "Organization",
-            "sourceCardinality": "1",
-            "target": "business-requirement",
-            "targetLabel": "BusinessRequirement",
-            "targetCardinality": "1..*",
-            "cardinality": "Organization 1 — 1..* BusinessRequirement",
-            "description": "Organization hasBusinessRequirement BusinessRequirement."
-          }
-        ],
-        "drawioPosition": {
-          "x": 820.0,
-          "y": 760.0
-        },
-        "drawioGeometry": {
-          "x": 760.0,
-          "y": 740.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.449827,
-          "y": 0.021053
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "user",
-        "label": "User",
-        "kind": "entity",
-        "nodeClass": "instance-specific",
-        "nodeClassLabel": "Instance specific",
-        "description": "User is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-105",
-        "name": "User",
-        "informationClass": "instance-specific",
-        "informationClassLabel": "Instance specific",
-        "submetamodel": "infrastructure",
-        "submetamodelLabel": "Infrastructure",
-        "possibleSourcesOfInformation": [
-          "Organizational documentation, policies, and business requirement catalogues",
-          "Asset inventory, CMDB, IAM directory, network inventory, and architecture diagrams",
-          "Configuration management, vulnerability scanning, EDR/SIEM inventory, and cloud-management exports",
-          "Interviews, questionnaires, and manual assessment of the target organization"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "user-has-access-to-node",
-            "name": "hasAccessTo",
-            "label": "hasAccessTo",
-            "source": "user",
-            "sourceLabel": "User",
-            "sourceCardinality": "",
-            "target": "node",
-            "targetLabel": "Node",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "User hasAccessTo Node."
-          },
-          {
-            "id": "user-launches-code",
-            "name": "launches",
-            "label": "launches",
-            "source": "user",
-            "sourceLabel": "User",
-            "sourceCardinality": "1",
-            "target": "code",
-            "targetLabel": "Code",
-            "targetCardinality": "0..*",
-            "cardinality": "User 1 — 0..* Code",
-            "description": "User launches Code."
-          },
-          {
-            "id": "user-access-information-information",
-            "name": "accessInformation",
-            "label": "accessInformation",
-            "source": "user",
-            "sourceLabel": "User",
-            "sourceCardinality": "1..*",
-            "target": "information",
-            "targetLabel": "Information",
-            "targetCardinality": "0..*",
-            "cardinality": "User 1..* — 0..* Information",
-            "description": "User accessInformation Information."
-          },
-          {
-            "id": "user-has-user-type-user-type",
-            "name": "hasUserType",
-            "label": "hasUserType",
-            "source": "user",
-            "sourceLabel": "User",
-            "sourceCardinality": "1..*",
-            "target": "user-type",
-            "targetLabel": "UserType",
-            "targetCardinality": "1",
-            "cardinality": "User 1..* — 1 UserType",
-            "description": "User hasUserType UserType."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "human-vulnerability-affects-user-user",
-            "name": "affectsUser",
-            "label": "affectsUser",
-            "source": "human-vulnerability",
-            "sourceLabel": "HumanVulnerability",
-            "sourceCardinality": "0..*",
-            "target": "user",
-            "targetLabel": "User",
-            "targetCardinality": "0..*",
-            "cardinality": "HumanVulnerability 0..* — 0..* User",
-            "description": "HumanVulnerability affectsUser User."
-          },
-          {
-            "id": "infrastructure-used-by-user",
-            "name": "usedBy",
-            "label": "usedBy",
-            "source": "infrastructure",
-            "sourceLabel": "Infrastructure",
-            "sourceCardinality": "1",
-            "target": "user",
-            "targetLabel": "User",
-            "targetCardinality": "1..*",
-            "cardinality": "Infrastructure 1 — 1..* User",
-            "description": "Infrastructure usedBy User."
-          }
-        ],
-        "drawioPosition": {
-          "x": 1100.0,
-          "y": 1260.0
-        },
-        "drawioGeometry": {
-          "x": 1040.0,
-          "y": 1240.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.611303,
-          "y": 0.547368
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "application-instance",
-        "label": "ApplicationInstance",
-        "kind": "entity",
-        "nodeClass": "instance-specific",
-        "nodeClassLabel": "Instance specific",
-        "description": "ApplicationInstance is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-107",
-        "name": "ApplicationInstance",
-        "informationClass": "instance-specific",
-        "informationClassLabel": "Instance specific",
-        "submetamodel": "infrastructure",
-        "submetamodelLabel": "Infrastructure",
-        "possibleSourcesOfInformation": [
-          "Organizational documentation, policies, and business requirement catalogues",
-          "Asset inventory, CMDB, IAM directory, network inventory, and architecture diagrams",
-          "Configuration management, vulnerability scanning, EDR/SIEM inventory, and cloud-management exports",
-          "Interviews, questionnaires, and manual assessment of the target organization"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "application-instance-instance-of-application",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "application-instance",
-            "sourceLabel": "ApplicationInstance",
-            "sourceCardinality": "0..*",
-            "target": "application",
-            "targetLabel": "Application",
-            "targetCardinality": "1",
-            "cardinality": "ApplicationInstance 0..* — 1 Application",
-            "description": "ApplicationInstance instanceOf Application."
-          },
-          {
-            "id": "application-instance-relates-to-code",
-            "name": "relatesTo",
-            "label": "relatesTo",
-            "source": "application-instance",
-            "sourceLabel": "ApplicationInstance",
-            "sourceCardinality": "",
-            "target": "code",
-            "targetLabel": "Code",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "ApplicationInstance relatesTo Code."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "node-runs-app-application-instance",
-            "name": "runsApp",
-            "label": "runsApp",
-            "source": "node",
-            "sourceLabel": "Node",
-            "sourceCardinality": "1",
-            "target": "application-instance",
-            "targetLabel": "ApplicationInstance",
-            "targetCardinality": "0..*",
-            "cardinality": "Node 1 — 0..* ApplicationInstance",
-            "description": "Node runsApp ApplicationInstance."
-          }
-        ],
-        "drawioPosition": {
-          "x": 840.0,
-          "y": 1440.0
-        },
-        "drawioGeometry": {
-          "x": 780.0,
-          "y": 1420.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.461361,
-          "y": 0.736842
-        }
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 1314,
+        "y": 136
       }
     },
     {
       "data": {
         "id": "threat-step",
+        "name": "ThreatStep",
         "label": "ThreatStep",
         "kind": "entity",
-        "nodeClass": "a-posteriori",
-        "nodeClassLabel": "A posteriori",
-        "description": "AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-113",
-        "name": "ThreatStep",
         "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
+        "informationClassLabel": "A posteriori (observed)",
         "submetamodel": "cyber-threat",
         "submetamodelLabel": "Cyber threat",
+        "core": true,
+        "description": "Implementation, by a specific threat actor, of a generic TTP (e.g., 'phishing with a PDF with a malicious link embedded'). A threat step is feasible if and only if its precondition, a typed graph pattern over the metamodel vocabulary, has a match in the instance graph on the entities the step refers to and no negative pattern (e.g., a countering security control) applies. Effects of feasible steps are added as derived facts.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
+          "Incident timeline reconstruction",
+          "CTI reports describing concrete actions",
+          "SIEM or EDR detections",
+          "Forensic evidence",
+          "Investigation notes"
         ],
         "outgoingRelations": [
           {
-            "id": "threat-step-exploits-vulnerability",
-            "name": "exploits",
-            "label": "exploits",
+            "id": "threat-step-followedBy-threat-step",
+            "name": "followedBy",
+            "label": "followedBy",
+            "kind": "relationship",
             "source": "threat-step",
+            "target": "threat-step",
             "sourceLabel": "ThreatStep",
-            "sourceCardinality": "",
-            "target": "vulnerability",
-            "targetLabel": "Vulnerability",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "ThreatStep exploits Vulnerability."
+            "targetLabel": "ThreatStep",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
+            "description": "ThreatStep followedBy ThreatStep.",
+            "core": true
           },
           {
             "id": "threat-step-implements-ttp",
             "name": "implements",
             "label": "implements",
+            "kind": "relationship",
             "source": "threat-step",
-            "sourceLabel": "ThreatStep",
-            "sourceCardinality": "1..*",
             "target": "ttp",
+            "sourceLabel": "ThreatStep",
             "targetLabel": "TTP",
+            "sourceCardinality": "1..*",
             "targetCardinality": "1",
             "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "ThreatStep implements TTP."
+            "description": "ThreatStep implements TTP.",
+            "core": true
+          },
+          {
+            "id": "threat-step-targetsResource-resource",
+            "name": "targetsResource",
+            "label": "targetsResource",
+            "kind": "relationship",
+            "source": "threat-step",
+            "target": "resource",
+            "sourceLabel": "ThreatStep",
+            "targetLabel": "Resource",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1 — 0..* Resource",
+            "description": "ThreatStep targetsResource Resource.",
+            "core": true
+          },
+          {
+            "id": "threat-step-exploits-vulnerability",
+            "name": "exploits",
+            "label": "exploits",
+            "kind": "relationship",
+            "source": "threat-step",
+            "target": "vulnerability",
+            "sourceLabel": "ThreatStep",
+            "targetLabel": "Vulnerability",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1..* — 0..* Vulnerability",
+            "description": "ThreatStep exploits Vulnerability.",
+            "core": true
           },
           {
             "id": "threat-step-compromises-asset-security-requirement",
             "name": "compromises",
             "label": "compromises",
+            "kind": "relationship",
             "source": "threat-step",
-            "sourceLabel": "ThreatStep",
-            "sourceCardinality": "1..*",
             "target": "asset-security-requirement",
-            "targetLabel": "Asset\nSecurityRequirement",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 Asset\nSecurityRequirement",
-            "description": "ThreatStep compromises Asset\nSecurityRequirement."
+            "sourceLabel": "ThreatStep",
+            "targetLabel": "AssetSecurityRequirement",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
+            "description": "ThreatStep compromises AssetSecurityRequirement.",
+            "core": true
           },
           {
             "id": "threat-step-employs-attack-tool-instance",
             "name": "employs",
             "label": "employs",
+            "kind": "relationship",
             "source": "threat-step",
-            "sourceLabel": "ThreatStep",
-            "sourceCardinality": "1..*",
             "target": "attack-tool-instance",
+            "sourceLabel": "ThreatStep",
             "targetLabel": "AttackToolInstance",
+            "sourceCardinality": "1..*",
             "targetCardinality": "0..*",
             "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-            "description": "ThreatStep employs AttackToolInstance."
+            "description": "ThreatStep employs AttackToolInstance.",
+            "core": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "threat-startsWith-threat-step",
+            "name": "startsWith",
+            "label": "startsWith",
+            "kind": "relationship",
+            "source": "threat",
+            "target": "threat-step",
+            "sourceLabel": "Threat",
+            "targetLabel": "ThreatStep",
+            "sourceCardinality": "1",
+            "targetCardinality": "1",
+            "cardinality": "Threat 1 — 1 ThreatStep",
+            "description": "Threat startsWith ThreatStep.",
+            "core": true
           },
           {
-            "id": "threat-step-followed-by-threat-step",
+            "id": "threat-step-followedBy-threat-step",
             "name": "followedBy",
             "label": "followedBy",
+            "kind": "relationship",
             "source": "threat-step",
-            "sourceLabel": "ThreatStep",
-            "sourceCardinality": "0..*",
             "target": "threat-step",
+            "sourceLabel": "ThreatStep",
             "targetLabel": "ThreatStep",
-            "targetCardinality": "",
-            "cardinality": "ThreatStep 0..* —  ThreatStep",
-            "description": "ThreatStep followedBy ThreatStep."
-          },
-          {
-            "id": "threat-step-targets-resource-resource",
-            "name": "targetsResource",
-            "label": "targetsResource",
-            "source": "threat-step",
-            "sourceLabel": "ThreatStep",
-            "sourceCardinality": "1..*",
-            "target": "resource",
-            "targetLabel": "Resource",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 Resource",
-            "description": "ThreatStep targetsResource Resource."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "threat-step-followed-by-threat-step",
-            "name": "followedBy",
-            "label": "followedBy",
-            "source": "threat-step",
-            "sourceLabel": "ThreatStep",
             "sourceCardinality": "0..*",
-            "target": "threat-step",
-            "targetLabel": "ThreatStep",
-            "targetCardinality": "",
-            "cardinality": "ThreatStep 0..* —  ThreatStep",
-            "description": "ThreatStep followedBy ThreatStep."
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
+            "description": "ThreatStep followedBy ThreatStep.",
+            "core": true
           }
         ],
-        "drawioPosition": {
-          "x": 1450.0,
-          "y": 1090.0
-        },
-        "drawioGeometry": {
-          "x": 1390.0,
-          "y": 1070.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.813149,
-          "y": 0.368421
-        }
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 1080,
+        "y": 280
       }
     },
     {
       "data": {
-        "id": "attack-tool",
-        "label": "AttackTool",
+        "id": "ttp",
+        "name": "TTP",
+        "label": "TTP",
         "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "AttackTool is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-117",
-        "name": "AttackTool",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
         "submetamodel": "cyber-threat",
         "submetamodelLabel": "Cyber threat",
+        "core": true,
+        "description": "Generic tactic, technique, or procedure, which may correspond to existing taxonomies such as MITRE ATT&CK. Preconditions are defined once per TTP and reused across organizations. A TTP violates a security requirement and may exploit a vulnerability.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
+          "MITRE ATT&CK",
+          "CAPEC",
+          "CTI reports",
+          "Red-team playbooks",
+          "Incident-response reports describing adversary behavior"
         ],
         "outgoingRelations": [
-          {
-            "id": "attack-tool-requires-attack-tool-configuration",
-            "name": "requires",
-            "label": "requires",
-            "source": "attack-tool",
-            "sourceLabel": "AttackTool",
-            "sourceCardinality": "1",
-            "target": "attack-tool-configuration",
-            "targetLabel": "AttackToolConfiguration",
-            "targetCardinality": "0..*",
-            "cardinality": "AttackTool 1 — 0..* AttackToolConfiguration",
-            "description": "AttackTool requires AttackToolConfiguration."
-          },
-          {
-            "id": "attack-tool-requires-expertise-expertise",
-            "name": "requiresExpertise",
-            "label": "requiresExpertise",
-            "source": "attack-tool",
-            "sourceLabel": "AttackTool",
-            "sourceCardinality": "",
-            "target": "expertise",
-            "targetLabel": "Expertise",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AttackTool requiresExpertise Expertise."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "attack-tool-instance-instance-of-attack-tool",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "attack-tool-instance",
-            "sourceLabel": "AttackToolInstance",
-            "sourceCardinality": "1..*",
-            "target": "attack-tool",
-            "targetLabel": "AttackTool",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-            "description": "AttackToolInstance instanceOf AttackTool."
-          }
-        ],
-        "drawioPosition": {
-          "x": 1439.5,
-          "y": 1490.0
-        },
-        "drawioGeometry": {
-          "x": 1379.5,
-          "y": 1470.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.807093,
-          "y": 0.789474
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "attack-tool-configuration",
-        "label": "AttackToolConfiguration",
-        "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "AttackToolConfiguration is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-118",
-        "name": "AttackToolConfiguration",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "attack-tool-instance-has-config-attack-tool-configuration",
-            "name": "hasConfig",
-            "label": "hasConfig",
-            "source": "attack-tool-instance",
-            "sourceLabel": "AttackToolInstance",
-            "sourceCardinality": "1",
-            "target": "attack-tool-configuration",
-            "targetLabel": "AttackToolConfiguration",
-            "targetCardinality": "0..*",
-            "cardinality": "AttackToolInstance 1 — 0..* AttackToolConfiguration",
-            "description": "AttackToolInstance hasConfig AttackToolConfiguration."
-          },
-          {
-            "id": "attack-tool-requires-attack-tool-configuration",
-            "name": "requires",
-            "label": "requires",
-            "source": "attack-tool",
-            "sourceLabel": "AttackTool",
-            "sourceCardinality": "1",
-            "target": "attack-tool-configuration",
-            "targetLabel": "AttackToolConfiguration",
-            "targetCardinality": "0..*",
-            "cardinality": "AttackTool 1 — 0..* AttackToolConfiguration",
-            "description": "AttackTool requires AttackToolConfiguration."
-          }
-        ],
-        "drawioPosition": {
-          "x": 1349.0,
-          "y": 1580.0
-        },
-        "drawioGeometry": {
-          "x": 1274.0,
-          "y": 1562.5,
-          "width": 150.0,
-          "height": 35.0
-        },
-        "layoutWidth": 150.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 138.0,
-        "relativePosition": {
-          "x": 0.754902,
-          "y": 0.884211
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "asset",
-        "label": "Asset",
-        "kind": "entity",
-        "nodeClass": "instance-specific",
-        "nodeClassLabel": "Instance specific",
-        "description": "Asset is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-123",
-        "name": "Asset",
-        "informationClass": "instance-specific",
-        "informationClassLabel": "Instance specific",
-        "submetamodel": "infrastructure",
-        "submetamodelLabel": "Infrastructure",
-        "possibleSourcesOfInformation": [
-          "Organizational documentation, policies, and business requirement catalogues",
-          "Asset inventory, CMDB, IAM directory, network inventory, and architecture diagrams",
-          "Configuration management, vulnerability scanning, EDR/SIEM inventory, and cloud-management exports",
-          "Interviews, questionnaires, and manual assessment of the target organization"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "asset-has-security-requirement-asset-security-requirement",
-            "name": "hasSecurityRequirement",
-            "label": "hasSecurityRequirement",
-            "source": "asset",
-            "sourceLabel": "Asset",
-            "sourceCardinality": "1",
-            "target": "asset-security-requirement",
-            "targetLabel": "Asset\nSecurityRequirement",
-            "targetCardinality": "1..*",
-            "cardinality": "Asset 1 — 1..* Asset\nSecurityRequirement",
-            "description": "Asset hasSecurityRequirement Asset\nSecurityRequirement."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "resource-relates-to-asset",
-            "name": "relatesTo",
-            "label": "relatesTo",
-            "source": "resource",
-            "sourceLabel": "Resource",
-            "sourceCardinality": "",
-            "target": "asset",
-            "targetLabel": "Asset",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "Resource relatesTo Asset."
-          }
-        ],
-        "drawioPosition": {
-          "x": 991.0,
-          "y": 1000.0
-        },
-        "drawioGeometry": {
-          "x": 931.0,
-          "y": 980.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.548443,
-          "y": 0.273684
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "asset-security-requirement",
-        "label": "Asset\nSecurityRequirement",
-        "kind": "entity",
-        "nodeClass": "instance-specific",
-        "nodeClassLabel": "Instance specific",
-        "description": "AssetSecurityRequirement is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
-        "attributes": [],
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-124",
-        "name": "Asset\nSecurityRequirement",
-        "informationClass": "instance-specific",
-        "informationClassLabel": "Instance specific",
-        "submetamodel": "organization",
-        "submetamodelLabel": "Organization",
-        "possibleSourcesOfInformation": [
-          "Security requirement catalogues",
-          "Risk assessment and treatment plans",
-          "Data classification policy and asset criticality analysis",
-          "Compliance controls linked to specific assets"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "asset-security-requirement-implementation-of-security-requirement",
-            "name": "implementationOf",
-            "label": "implementationOf",
-            "source": "asset-security-requirement",
-            "sourceLabel": "Asset\nSecurityRequirement",
-            "sourceCardinality": "1..*",
-            "target": "security-requirement",
-            "targetLabel": "SecurityRequirement",
-            "targetCardinality": "1",
-            "cardinality": "Asset\nSecurityRequirement 1..* — 1 SecurityRequirement",
-            "description": "Asset\nSecurityRequirement implementationOf SecurityRequirement."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "threat-step-compromises-asset-security-requirement",
-            "name": "compromises",
-            "label": "compromises",
-            "source": "threat-step",
-            "sourceLabel": "ThreatStep",
-            "sourceCardinality": "1..*",
-            "target": "asset-security-requirement",
-            "targetLabel": "Asset\nSecurityRequirement",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 Asset\nSecurityRequirement",
-            "description": "ThreatStep compromises Asset\nSecurityRequirement."
-          },
-          {
-            "id": "business-requirement-drives-security-requirement-asset-security-requirement",
-            "name": "drivesSecurityRequirement",
-            "label": "drivesSecurityRequirement",
-            "source": "business-requirement",
-            "sourceLabel": "BusinessRequirement",
-            "sourceCardinality": "1..*",
-            "target": "asset-security-requirement",
-            "targetLabel": "Asset\nSecurityRequirement",
-            "targetCardinality": "1..*",
-            "cardinality": "BusinessRequirement 1..* — 1..* Asset\nSecurityRequirement",
-            "description": "BusinessRequirement drivesSecurityRequirement Asset\nSecurityRequirement."
-          },
-          {
-            "id": "asset-has-security-requirement-asset-security-requirement",
-            "name": "hasSecurityRequirement",
-            "label": "hasSecurityRequirement",
-            "source": "asset",
-            "sourceLabel": "Asset",
-            "sourceCardinality": "1",
-            "target": "asset-security-requirement",
-            "targetLabel": "Asset\nSecurityRequirement",
-            "targetCardinality": "1..*",
-            "cardinality": "Asset 1 — 1..* Asset\nSecurityRequirement",
-            "description": "Asset hasSecurityRequirement Asset\nSecurityRequirement."
-          }
-        ],
-        "drawioPosition": {
-          "x": 820.0,
-          "y": 1000.0
-        },
-        "drawioGeometry": {
-          "x": 760.0,
-          "y": 980.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.449827,
-          "y": 0.273684
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "connection",
-        "label": "Connection",
-        "kind": "entity",
-        "nodeClass": "instance-specific",
-        "nodeClassLabel": "Instance specific",
-        "description": "Connection is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
-        "attributes": [],
-        "drawioId": "WFLJC8hL8nc4JAM74MDT-8",
-        "name": "Connection",
-        "informationClass": "instance-specific",
-        "informationClassLabel": "Instance specific",
-        "submetamodel": "infrastructure",
-        "submetamodelLabel": "Infrastructure",
-        "possibleSourcesOfInformation": [
-          "Organizational documentation, policies, and business requirement catalogues",
-          "Asset inventory, CMDB, IAM directory, network inventory, and architecture diagrams",
-          "Configuration management, vulnerability scanning, EDR/SIEM inventory, and cloud-management exports",
-          "Interviews, questionnaires, and manual assessment of the target organization"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "connection-has-destination-port-port",
-            "name": "hasDestinationPort",
-            "label": "hasDestinationPort",
-            "source": "connection",
-            "sourceLabel": "Connection",
-            "sourceCardinality": "1..*",
-            "target": "port",
-            "targetLabel": "Port",
-            "targetCardinality": "1",
-            "cardinality": "Connection 1..* — 1 Port",
-            "description": "Connection hasDestinationPort Port."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "node-is-destination-connection",
-            "name": "isDestination",
-            "label": "isDestination",
-            "source": "node",
-            "sourceLabel": "Node",
-            "sourceCardinality": "1",
-            "target": "connection",
-            "targetLabel": "Connection",
-            "targetCardinality": "0..*",
-            "cardinality": "Node 1 — 0..* Connection",
-            "description": "Node isDestination Connection."
-          }
-        ],
-        "drawioPosition": {
-          "x": 640.0,
-          "y": 1470.0
-        },
-        "drawioGeometry": {
-          "x": 580.0,
-          "y": 1450.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.346021,
-          "y": 0.768421
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "adversary-type",
-        "label": "AdversaryType",
-        "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "AdversaryType is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "attributes": [],
-        "drawioId": "D0jO0kr4g-7j_zKJJSQx-0",
-        "name": "AdversaryType",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "adversary-has-adversary-type-adversary-type",
-            "name": "hasAdversaryType",
-            "label": "hasAdversaryType",
-            "source": "adversary",
-            "sourceLabel": "Adversary",
-            "sourceCardinality": "1..*",
-            "target": "adversary-type",
-            "targetLabel": "AdversaryType",
-            "targetCardinality": "1",
-            "cardinality": "Adversary 1..* — 1 AdversaryType",
-            "description": "Adversary hasAdversaryType AdversaryType."
-          }
-        ],
-        "drawioPosition": {
-          "x": 1714.0,
-          "y": 1010.0
-        },
-        "drawioGeometry": {
-          "x": 1654.0,
-          "y": 990.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.965398,
-          "y": 0.284211
-        }
-      }
-    },
-    {
-      "data": {
-        "id": "security-requirement",
-        "label": "SecurityRequirement",
-        "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "SecurityRequirement is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "attributes": [],
-        "drawioId": "D0jO0kr4g-7j_zKJJSQx-3",
-        "name": "SecurityRequirement",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "organization",
-        "submetamodelLabel": "Organization",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "asset-security-requirement-implementation-of-security-requirement",
-            "name": "implementationOf",
-            "label": "implementationOf",
-            "source": "asset-security-requirement",
-            "sourceLabel": "Asset\nSecurityRequirement",
-            "sourceCardinality": "1..*",
-            "target": "security-requirement",
-            "targetLabel": "SecurityRequirement",
-            "targetCardinality": "1",
-            "cardinality": "Asset\nSecurityRequirement 1..* — 1 SecurityRequirement",
-            "description": "Asset\nSecurityRequirement implementationOf SecurityRequirement."
-          },
           {
             "id": "ttp-violates-security-requirement",
             "name": "violates",
             "label": "violates",
+            "kind": "relationship",
             "source": "ttp",
-            "sourceLabel": "TTP",
-            "sourceCardinality": "1..*",
             "target": "security-requirement",
+            "sourceLabel": "TTP",
             "targetLabel": "SecurityRequirement",
+            "sourceCardinality": "1..*",
             "targetCardinality": "1",
             "cardinality": "TTP 1..* — 1 SecurityRequirement",
-            "description": "TTP violates SecurityRequirement."
+            "description": "TTP violates SecurityRequirement.",
+            "core": true
+          },
+          {
+            "id": "ttp-exploitsVulnerability-vulnerability",
+            "name": "exploitsVulnerability",
+            "label": "exploitsVulnerability",
+            "kind": "relationship",
+            "source": "ttp",
+            "target": "vulnerability",
+            "sourceLabel": "TTP",
+            "targetLabel": "Vulnerability",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..1",
+            "cardinality": "TTP 1..* — 0..1 Vulnerability",
+            "description": "TTP exploitsVulnerability Vulnerability.",
+            "core": false
           }
         ],
-        "drawioPosition": {
-          "x": 660.0,
-          "y": 900.0
-        },
-        "drawioGeometry": {
-          "x": 600.0,
-          "y": 880.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.357555,
-          "y": 0.168421
-        }
+        "incomingRelations": [
+          {
+            "id": "security-control-type-counters-ttp",
+            "name": "counters",
+            "label": "counters",
+            "kind": "relationship",
+            "source": "security-control-type",
+            "target": "ttp",
+            "sourceLabel": "SecurityControlType",
+            "targetLabel": "TTP",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "SecurityControlType 0..* — 0..* TTP",
+            "description": "SecurityControlType counters TTP.",
+            "core": false
+          },
+          {
+            "id": "threat-step-implements-ttp",
+            "name": "implements",
+            "label": "implements",
+            "kind": "relationship",
+            "source": "threat-step",
+            "target": "ttp",
+            "sourceLabel": "ThreatStep",
+            "targetLabel": "TTP",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "description": "ThreatStep implements TTP.",
+            "core": true
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 810,
+        "y": 280
       }
     },
     {
       "data": {
-        "id": "user-type",
-        "label": "UserType",
+        "id": "vulnerability",
+        "name": "Vulnerability",
+        "label": "Vulnerability",
         "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "UserType is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "attributes": [],
-        "drawioId": "rdsXt6uEBotSDfQAMUaa-0",
-        "name": "UserType",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
-        "submetamodel": "infrastructure",
-        "submetamodelLabel": "Infrastructure",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "core": true,
+        "description": "Weakness that can be exploited to violate a security property. It is specialized into software, configuration, and human vulnerabilities.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
+          "NVD/CVE",
+          "CWE",
+          "Vendor advisories",
+          "Exploit databases",
+          "Vulnerability scanner knowledge bases"
         ],
         "outgoingRelations": [],
         "incomingRelations": [
           {
-            "id": "user-has-user-type-user-type",
-            "name": "hasUserType",
-            "label": "hasUserType",
-            "source": "user",
-            "sourceLabel": "User",
+            "id": "security-control-mitigates-vulnerability",
+            "name": "mitigates",
+            "label": "mitigates",
+            "kind": "relationship",
+            "source": "security-control",
+            "target": "vulnerability",
+            "sourceLabel": "SecurityControl",
+            "targetLabel": "Vulnerability",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "SecurityControl 0..* — 0..* Vulnerability",
+            "description": "SecurityControl mitigates Vulnerability.",
+            "core": false
+          },
+          {
+            "id": "threat-step-exploits-vulnerability",
+            "name": "exploits",
+            "label": "exploits",
+            "kind": "relationship",
+            "source": "threat-step",
+            "target": "vulnerability",
+            "sourceLabel": "ThreatStep",
+            "targetLabel": "Vulnerability",
             "sourceCardinality": "1..*",
-            "target": "user-type",
-            "targetLabel": "UserType",
-            "targetCardinality": "1",
-            "cardinality": "User 1..* — 1 UserType",
-            "description": "User hasUserType UserType."
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1..* — 0..* Vulnerability",
+            "description": "ThreatStep exploits Vulnerability.",
+            "core": true
+          },
+          {
+            "id": "ttp-exploitsVulnerability-vulnerability",
+            "name": "exploitsVulnerability",
+            "label": "exploitsVulnerability",
+            "kind": "relationship",
+            "source": "ttp",
+            "target": "vulnerability",
+            "sourceLabel": "TTP",
+            "targetLabel": "Vulnerability",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..1",
+            "cardinality": "TTP 1..* — 0..1 Vulnerability",
+            "description": "TTP exploitsVulnerability Vulnerability.",
+            "core": false
+          },
+          {
+            "id": "software-vulnerability-specializes-vulnerability",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
+            "source": "software-vulnerability",
+            "target": "vulnerability",
+            "sourceLabel": "SoftwareVulnerability",
+            "targetLabel": "Vulnerability",
+            "sourceCardinality": "",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "SoftwareVulnerability is a specialization of Vulnerability (UML generalization).",
+            "core": false
+          },
+          {
+            "id": "config-vulnerability-specializes-vulnerability",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
+            "source": "config-vulnerability",
+            "target": "vulnerability",
+            "sourceLabel": "ConfigVulnerability",
+            "targetLabel": "Vulnerability",
+            "sourceCardinality": "",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "ConfigVulnerability is a specialization of Vulnerability (UML generalization).",
+            "core": false
+          },
+          {
+            "id": "human-vulnerability-specializes-vulnerability",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
+            "source": "human-vulnerability",
+            "target": "vulnerability",
+            "sourceLabel": "HumanVulnerability",
+            "targetLabel": "Vulnerability",
+            "sourceCardinality": "",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "HumanVulnerability is a specialization of Vulnerability (UML generalization).",
+            "core": false
           }
         ],
-        "drawioPosition": {
-          "x": 1100.0,
-          "y": 1150.0
-        },
-        "drawioGeometry": {
-          "x": 1040.0,
-          "y": 1130.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.611303,
-          "y": 0.431579
-        }
+        "layoutWidth": 135,
+        "layoutHeight": 42,
+        "textMaxWidth": 125
+      },
+      "position": {
+        "x": 810,
+        "y": 476
       }
     },
     {
       "data": {
         "id": "software-vulnerability",
+        "name": "SoftwareVulnerability",
         "label": "SoftwareVulnerability",
         "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "SoftwareVulnerability is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "attributes": [],
-        "drawioId": "NVh1UeR0c02L9Xc4LGjI-0",
-        "name": "SoftwareVulnerability",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
         "submetamodel": "cyber-threat",
         "submetamodelLabel": "Cyber threat",
+        "core": false,
+        "description": "Weakness rooted in software design or implementation (e.g., a CVE entry), linked to the affected operating systems or applications. The fact that it affects a specific instance is inferred knowledge.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
+          "NVD/CVE",
+          "Vendor advisories",
+          "Software composition analysis tools",
+          "Vulnerability scanner results",
+          "Exploit databases",
+          "Proof-of-concept repositories"
         ],
         "outgoingRelations": [
           {
-            "id": "software-vulnerability-relates-to-vulnerability",
-            "name": "relatesTo",
-            "label": "relatesTo",
+            "id": "software-vulnerability-affects-os",
+            "name": "affects",
+            "label": "affects",
+            "kind": "relationship",
             "source": "software-vulnerability",
+            "target": "os",
             "sourceLabel": "SoftwareVulnerability",
-            "sourceCardinality": "",
-            "target": "vulnerability",
-            "targetLabel": "Vulnerability",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "SoftwareVulnerability relatesTo Vulnerability."
+            "targetLabel": "OS",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "SoftwareVulnerability 0..* — 1..* OS",
+            "description": "SoftwareVulnerability affects OS.",
+            "core": false
           },
           {
             "id": "software-vulnerability-affects-application",
             "name": "affects",
             "label": "affects",
+            "kind": "relationship",
             "source": "software-vulnerability",
-            "sourceLabel": "SoftwareVulnerability",
-            "sourceCardinality": "0..*",
             "target": "application",
+            "sourceLabel": "SoftwareVulnerability",
             "targetLabel": "Application",
-            "targetCardinality": "1",
-            "cardinality": "SoftwareVulnerability 0..* — 1 Application",
-            "description": "SoftwareVulnerability affects Application."
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "SoftwareVulnerability 0..* — 1..* Application",
+            "description": "SoftwareVulnerability affects Application.",
+            "core": false
           },
           {
-            "id": "software-vulnerability-affects-os",
-            "name": "affects",
-            "label": "affects",
+            "id": "software-vulnerability-specializes-vulnerability",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
             "source": "software-vulnerability",
+            "target": "vulnerability",
             "sourceLabel": "SoftwareVulnerability",
-            "sourceCardinality": "1..*",
-            "target": "os",
-            "targetLabel": "OS",
-            "targetCardinality": "1",
-            "cardinality": "SoftwareVulnerability 1..* — 1 OS",
-            "description": "SoftwareVulnerability affects OS."
+            "targetLabel": "Vulnerability",
+            "sourceCardinality": "",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "SoftwareVulnerability is a specialization of Vulnerability (UML generalization).",
+            "core": false
           }
         ],
         "incomingRelations": [],
-        "drawioPosition": {
-          "x": 991.0,
-          "y": 1550.0
-        },
-        "drawioGeometry": {
-          "x": 931.0,
-          "y": 1530.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.548443,
-          "y": 0.852632
-        }
+        "layoutWidth": 200,
+        "layoutHeight": 42,
+        "textMaxWidth": 190
+      },
+      "position": {
+        "x": 324,
+        "y": 1062
       }
     },
     {
       "data": {
-        "id": "expertise",
-        "label": "Expertise",
+        "id": "config-vulnerability",
+        "name": "ConfigVulnerability",
+        "label": "ConfigVulnerability",
         "kind": "entity",
-        "nodeClass": "a-posteriori",
-        "nodeClassLabel": "A posteriori",
-        "description": "Expertise is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "attributes": [],
-        "drawioId": "-5rHft1h9aHdpQshA84F-2",
-        "name": "Expertise",
         "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
+        "informationClassLabel": "A posteriori (observed)",
         "submetamodel": "cyber-threat",
         "submetamodelLabel": "Cyber threat",
+        "core": false,
+        "description": "Weakness arising from insecure or erroneous configuration settings (e.g., SMB administrative shares enabled, users allowed to authorize third-party apps). Discovered in the specific environment, e.g., through audits.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
+          "Configuration audit results",
+          "CIS benchmark scans",
+          "Cloud security posture management findings",
+          "Vulnerability scanner misconfiguration checks",
+          "Hardening reports"
         ],
-        "outgoingRelations": [],
-        "incomingRelations": [
+        "outgoingRelations": [
           {
-            "id": "threat-actor-has-expertise-expertise",
-            "name": "hasExpertise",
-            "label": "hasExpertise",
-            "source": "threat-actor",
-            "sourceLabel": "ThreatActor",
-            "sourceCardinality": "1..*",
-            "target": "expertise",
-            "targetLabel": "Expertise",
-            "targetCardinality": "1",
-            "cardinality": "ThreatActor 1..* — 1 Expertise",
-            "description": "ThreatActor hasExpertise Expertise."
+            "id": "config-vulnerability-affects-code",
+            "name": "affects",
+            "label": "affects",
+            "kind": "relationship",
+            "source": "config-vulnerability",
+            "target": "code",
+            "sourceLabel": "ConfigVulnerability",
+            "targetLabel": "Code",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "ConfigVulnerability 0..* — 1..* Code",
+            "description": "ConfigVulnerability affects Code.",
+            "core": false
           },
           {
-            "id": "attack-tool-requires-expertise-expertise",
-            "name": "requiresExpertise",
-            "label": "requiresExpertise",
-            "source": "attack-tool",
-            "sourceLabel": "AttackTool",
+            "id": "config-vulnerability-specializes-vulnerability",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
+            "source": "config-vulnerability",
+            "target": "vulnerability",
+            "sourceLabel": "ConfigVulnerability",
+            "targetLabel": "Vulnerability",
             "sourceCardinality": "",
-            "target": "expertise",
-            "targetLabel": "Expertise",
             "targetCardinality": "",
             "cardinality": "",
-            "description": "AttackTool requiresExpertise Expertise."
+            "description": "ConfigVulnerability is a specialization of Vulnerability (UML generalization).",
+            "core": false
           }
         ],
-        "drawioPosition": {
-          "x": 1670.0,
-          "y": 840.0
-        },
-        "drawioGeometry": {
-          "x": 1610.0,
-          "y": 820.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.940023,
-          "y": 0.105263
-        }
+        "incomingRelations": [],
+        "layoutWidth": 184,
+        "layoutHeight": 42,
+        "textMaxWidth": 174
+      },
+      "position": {
+        "x": 810,
+        "y": 612
       }
     },
     {
       "data": {
-        "id": "os",
-        "label": "OS",
+        "id": "human-vulnerability",
+        "name": "HumanVulnerability",
+        "label": "HumanVulnerability",
         "kind": "entity",
-        "nodeClass": "generic-a-priori",
-        "nodeClassLabel": "Generic a priori",
-        "description": "OS is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "core": false,
+        "description": "Weakness attributable to user behavior or practice, such as susceptibility to phishing or unsafe interaction patterns. Discovered in the specific environment, e.g., through phishing simulations.",
         "attributes": [],
-        "drawioId": "c7kL2Rsf185yzwPImgeT-57",
-        "name": "OS",
+        "possibleSourcesOfInformation": [
+          "Phishing simulation results",
+          "Awareness assessment reports",
+          "IAM reviews",
+          "Incident postmortems",
+          "Social-engineering findings"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "human-vulnerability-affects-user",
+            "name": "affects",
+            "label": "affects",
+            "kind": "relationship",
+            "source": "human-vulnerability",
+            "target": "user",
+            "sourceLabel": "HumanVulnerability",
+            "targetLabel": "User",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "HumanVulnerability 0..* — 1..* User",
+            "description": "HumanVulnerability affects User.",
+            "core": false
+          },
+          {
+            "id": "human-vulnerability-specializes-vulnerability",
+            "name": "specializes",
+            "label": "",
+            "kind": "generalization",
+            "source": "human-vulnerability",
+            "target": "vulnerability",
+            "sourceLabel": "HumanVulnerability",
+            "targetLabel": "Vulnerability",
+            "sourceCardinality": "",
+            "targetCardinality": "",
+            "cardinality": "",
+            "description": "HumanVulnerability is a specialization of Vulnerability (UML generalization).",
+            "core": false
+          }
+        ],
+        "incomingRelations": [],
+        "layoutWidth": 176,
+        "layoutHeight": 42,
+        "textMaxWidth": 166
+      },
+      "position": {
+        "x": -468,
+        "y": 586
+      }
+    },
+    {
+      "data": {
+        "id": "attack-tool-instance",
+        "name": "AttackToolInstance",
+        "label": "AttackToolInstance",
+        "kind": "entity",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "core": true,
+        "description": "Concrete deployment of an attack tool operated during a campaign (e.g., the EvilGinx deployment operated by Star Blizzard). It has a configuration, produces indicators, and may deploy other tool instances.",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "Incident-response reports",
+          "Malware sandbox output",
+          "EDR or SIEM telemetry",
+          "Forensic artifacts",
+          "Command-line or configuration evidence"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "attack-tool-instance-instanceOf-attack-tool",
+            "name": "instanceOf",
+            "label": "instanceOf",
+            "kind": "relationship",
+            "source": "attack-tool-instance",
+            "target": "attack-tool",
+            "sourceLabel": "AttackToolInstance",
+            "targetLabel": "AttackTool",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+            "description": "AttackToolInstance instanceOf AttackTool.",
+            "core": true
+          },
+          {
+            "id": "attack-tool-instance-hasConfig-attack-tool-configuration",
+            "name": "hasConfig",
+            "label": "hasConfig",
+            "kind": "relationship",
+            "source": "attack-tool-instance",
+            "target": "attack-tool-configuration",
+            "sourceLabel": "AttackToolInstance",
+            "targetLabel": "AttackToolConfiguration",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "AttackToolInstance 1..* — 1 AttackToolConfiguration",
+            "description": "AttackToolInstance hasConfig AttackToolConfiguration.",
+            "core": true
+          },
+          {
+            "id": "attack-tool-instance-deploys-attack-tool-instance",
+            "name": "deploys",
+            "label": "deploys",
+            "kind": "relationship",
+            "source": "attack-tool-instance",
+            "target": "attack-tool-instance",
+            "sourceLabel": "AttackToolInstance",
+            "targetLabel": "AttackToolInstance",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "AttackToolInstance 0..* — 0..* AttackToolInstance",
+            "description": "AttackToolInstance deploys AttackToolInstance.",
+            "core": true
+          },
+          {
+            "id": "attack-tool-instance-produces-indicator",
+            "name": "produces",
+            "label": "produces",
+            "kind": "relationship",
+            "source": "attack-tool-instance",
+            "target": "indicator",
+            "sourceLabel": "AttackToolInstance",
+            "targetLabel": "Indicator",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "AttackToolInstance 1..* — 1..* Indicator",
+            "description": "AttackToolInstance produces Indicator.",
+            "core": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "threat-step-employs-attack-tool-instance",
+            "name": "employs",
+            "label": "employs",
+            "kind": "relationship",
+            "source": "threat-step",
+            "target": "attack-tool-instance",
+            "sourceLabel": "ThreatStep",
+            "targetLabel": "AttackToolInstance",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+            "description": "ThreatStep employs AttackToolInstance.",
+            "core": true
+          },
+          {
+            "id": "attack-tool-instance-deploys-attack-tool-instance",
+            "name": "deploys",
+            "label": "deploys",
+            "kind": "relationship",
+            "source": "attack-tool-instance",
+            "target": "attack-tool-instance",
+            "sourceLabel": "AttackToolInstance",
+            "targetLabel": "AttackToolInstance",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "AttackToolInstance 0..* — 0..* AttackToolInstance",
+            "description": "AttackToolInstance deploys AttackToolInstance.",
+            "core": true
+          },
+          {
+            "id": "indicator-associatedTo-attack-tool-instance",
+            "name": "associatedTo",
+            "label": "associatedTo",
+            "kind": "relationship",
+            "source": "indicator",
+            "target": "attack-tool-instance",
+            "sourceLabel": "Indicator",
+            "targetLabel": "AttackToolInstance",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Indicator 1..* — 1..* AttackToolInstance",
+            "description": "Indicator associatedTo AttackToolInstance.",
+            "core": true
+          }
+        ],
+        "layoutWidth": 176,
+        "layoutHeight": 42,
+        "textMaxWidth": 166
+      },
+      "position": {
+        "x": 1314,
+        "y": 408
+      }
+    },
+    {
+      "data": {
+        "id": "attack-tool",
+        "name": "AttackTool",
+        "label": "AttackTool",
+        "kind": "entity",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
-        "submetamodel": "infrastructure",
-        "submetamodelLabel": "Infrastructure",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "core": true,
+        "description": "Generic attack tool or malware (e.g., EvilGinx, Cobalt Strike). It requires a configuration and some expertise.",
+        "attributes": [],
         "possibleSourcesOfInformation": [
-          "Vendor operating-system documentation",
-          "CPE dictionaries and software catalogues",
-          "NVD/CVE affected-platform records",
-          "Endpoint management inventory baselines"
+          "MITRE ATT&CK software entries",
+          "CTI tool or malware profiles",
+          "Malware repositories",
+          "Sandbox reports",
+          "CERT or vendor advisories"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "attack-tool-requires-attack-tool-configuration",
+            "name": "requires",
+            "label": "requires",
+            "kind": "relationship",
+            "source": "attack-tool",
+            "target": "attack-tool-configuration",
+            "sourceLabel": "AttackTool",
+            "targetLabel": "AttackToolConfiguration",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "AttackTool 1..* — 1 AttackToolConfiguration",
+            "description": "AttackTool requires AttackToolConfiguration.",
+            "core": true
+          },
+          {
+            "id": "attack-tool-requiresExpertise-expertise",
+            "name": "requiresExpertise",
+            "label": "requiresExpertise",
+            "kind": "relationship",
+            "source": "attack-tool",
+            "target": "expertise",
+            "sourceLabel": "AttackTool",
+            "targetLabel": "Expertise",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "AttackTool 1 — 0..* Expertise",
+            "description": "AttackTool requiresExpertise Expertise.",
+            "core": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "attack-tool-instance-instanceOf-attack-tool",
+            "name": "instanceOf",
+            "label": "instanceOf",
+            "kind": "relationship",
+            "source": "attack-tool-instance",
+            "target": "attack-tool",
+            "sourceLabel": "AttackToolInstance",
+            "targetLabel": "AttackTool",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+            "description": "AttackToolInstance instanceOf AttackTool.",
+            "core": true
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 1314,
+        "y": 578
+      }
+    },
+    {
+      "data": {
+        "id": "attack-tool-configuration",
+        "name": "AttackToolConfiguration",
+        "label": "AttackToolConfiguration",
+        "kind": "entity",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "core": true,
+        "description": "Configuration of an attack tool instance (e.g., the phishing domain and the targeted mailbox service).",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "Malware configuration extraction reports",
+          "Tool documentation",
+          "Public repositories",
+          "Forensic analysis",
+          "Incident-response reports"
         ],
         "outgoingRelations": [],
         "incomingRelations": [
           {
-            "id": "osinstance-instance-of-os",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "osinstance",
-            "sourceLabel": "OSInstance",
-            "sourceCardinality": "0..*",
-            "target": "os",
-            "targetLabel": "OS",
+            "id": "attack-tool-instance-hasConfig-attack-tool-configuration",
+            "name": "hasConfig",
+            "label": "hasConfig",
+            "kind": "relationship",
+            "source": "attack-tool-instance",
+            "target": "attack-tool-configuration",
+            "sourceLabel": "AttackToolInstance",
+            "targetLabel": "AttackToolConfiguration",
+            "sourceCardinality": "1..*",
             "targetCardinality": "1",
-            "cardinality": "OSInstance 0..* — 1 OS",
-            "description": "OSInstance instanceOf OS."
+            "cardinality": "AttackToolInstance 1..* — 1 AttackToolConfiguration",
+            "description": "AttackToolInstance hasConfig AttackToolConfiguration.",
+            "core": true
           },
           {
-            "id": "software-vulnerability-affects-os",
-            "name": "affects",
-            "label": "affects",
-            "source": "software-vulnerability",
-            "sourceLabel": "SoftwareVulnerability",
+            "id": "attack-tool-requires-attack-tool-configuration",
+            "name": "requires",
+            "label": "requires",
+            "kind": "relationship",
+            "source": "attack-tool",
+            "target": "attack-tool-configuration",
+            "sourceLabel": "AttackTool",
+            "targetLabel": "AttackToolConfiguration",
             "sourceCardinality": "1..*",
-            "target": "os",
-            "targetLabel": "OS",
             "targetCardinality": "1",
-            "cardinality": "SoftwareVulnerability 1..* — 1 OS",
-            "description": "SoftwareVulnerability affects OS."
+            "cardinality": "AttackTool 1..* — 1 AttackToolConfiguration",
+            "description": "AttackTool requires AttackToolConfiguration.",
+            "core": true
           }
         ],
-        "drawioPosition": {
-          "x": 810.0,
-          "y": 1630.0
-        },
-        "drawioGeometry": {
-          "x": 750.0,
-          "y": 1610.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40.0,
-        "textMaxWidth": 108.0,
-        "relativePosition": {
-          "x": 0.44406,
-          "y": 0.936842
-        }
+        "layoutWidth": 217,
+        "layoutHeight": 42,
+        "textMaxWidth": 207
+      },
+      "position": {
+        "x": 1548,
+        "y": 510
+      }
+    },
+    {
+      "data": {
+        "id": "indicator",
+        "name": "Indicator",
+        "label": "Indicator",
+        "kind": "entity",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "core": true,
+        "description": "Observable evidence produced by an attack tool instance, such as an IP address, a domain name, or a hash (determinant D6, pattern P5).",
+        "attributes": [],
+        "possibleSourcesOfInformation": [
+          "SIEM alerts",
+          "Detection rules",
+          "Threat intelligence feeds",
+          "Malware analysis reports",
+          "DNS, proxy, network, or endpoint logs"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "indicator-associatedTo-attack-tool-instance",
+            "name": "associatedTo",
+            "label": "associatedTo",
+            "kind": "relationship",
+            "source": "indicator",
+            "target": "attack-tool-instance",
+            "sourceLabel": "Indicator",
+            "targetLabel": "AttackToolInstance",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Indicator 1..* — 1..* AttackToolInstance",
+            "description": "Indicator associatedTo AttackToolInstance.",
+            "core": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "attack-tool-instance-produces-indicator",
+            "name": "produces",
+            "label": "produces",
+            "kind": "relationship",
+            "source": "attack-tool-instance",
+            "target": "indicator",
+            "sourceLabel": "AttackToolInstance",
+            "targetLabel": "Indicator",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "AttackToolInstance 1..* — 1..* Indicator",
+            "description": "AttackToolInstance produces Indicator.",
+            "core": true
+          }
+        ],
+        "layoutWidth": 120,
+        "layoutHeight": 42,
+        "textMaxWidth": 110
+      },
+      "position": {
+        "x": 1548,
+        "y": 340
       }
     }
   ],
   "edges": [
     {
       "data": {
-        "id": "organization-operates-in-sector",
+        "id": "organization-operatesIn-sector",
+        "name": "operatesIn",
         "label": "operatesIn",
         "kind": "relationship",
         "source": "organization",
         "target": "sector",
         "sourceLabel": "Organization",
         "targetLabel": "Sector",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1..*",
+        "cardinality": "Organization 0..* — 1..* Sector",
         "description": "Organization operatesIn Sector.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-2",
-        "name": "operatesIn",
-        "sourceCardinality": "1",
-        "targetCardinality": "1..*",
-        "cardinality": "Organization 1 — 1..* Sector"
+        "core": false
       }
     },
     {
       "data": {
-        "id": "organization-manages-infrastructure",
-        "label": "manages",
-        "kind": "relationship",
-        "source": "organization",
-        "target": "infrastructure",
-        "sourceLabel": "Organization",
-        "targetLabel": "Infrastructure",
-        "description": "Organization manages Infrastructure.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-4",
-        "name": "manages",
-        "sourceCardinality": "1",
-        "targetCardinality": "1..*",
-        "cardinality": "Organization 1 — 1..* Infrastructure"
-      }
-    },
-    {
-      "data": {
-        "id": "organization-based-in-home-country",
+        "id": "organization-basedIn-home-country",
+        "name": "basedIn",
         "label": "basedIn",
         "kind": "relationship",
         "source": "organization",
         "target": "home-country",
         "sourceLabel": "Organization",
         "targetLabel": "HomeCountry",
-        "description": "Organization basedIn HomeCountry.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-6",
-        "name": "basedIn",
-        "sourceCardinality": "1",
-        "targetCardinality": "",
-        "cardinality": "Organization 1 —  HomeCountry"
-      }
-    },
-    {
-      "data": {
-        "id": "infrastructure-made-by-node",
-        "label": "madeBy",
-        "kind": "relationship",
-        "source": "infrastructure",
-        "target": "node",
-        "sourceLabel": "Infrastructure",
-        "targetLabel": "Node",
-        "description": "Infrastructure madeBy Node.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-8",
-        "name": "madeBy",
-        "sourceCardinality": "1",
+        "sourceCardinality": "1..*",
         "targetCardinality": "1..*",
-        "cardinality": "Infrastructure 1 — 1..* Node"
+        "cardinality": "Organization 1..* — 1..* HomeCountry",
+        "description": "Organization basedIn HomeCountry.",
+        "core": false
       }
     },
     {
       "data": {
-        "id": "organization-has-business-requirement-business-requirement",
+        "id": "home-country-partsOf-international-body",
+        "name": "partsOf",
+        "label": "partsOf",
+        "kind": "relationship",
+        "source": "home-country",
+        "target": "international-body",
+        "sourceLabel": "HomeCountry",
+        "targetLabel": "InternationalBody",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "0..*",
+        "cardinality": "HomeCountry 1..* — 0..* InternationalBody",
+        "description": "HomeCountry partsOf InternationalBody.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "organization-hasBusinessRequirement-business-requirement",
+        "name": "hasBusinessRequirement",
         "label": "hasBusinessRequirement",
         "kind": "relationship",
         "source": "organization",
         "target": "business-requirement",
         "sourceLabel": "Organization",
         "targetLabel": "BusinessRequirement",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "Organization 1 — 1..* BusinessRequirement",
         "description": "Organization hasBusinessRequirement BusinessRequirement.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-10",
-        "name": "hasBusinessRequirement",
-        "sourceCardinality": "1",
-        "targetCardinality": "1..*",
-        "cardinality": "Organization 1 — 1..* BusinessRequirement"
+        "core": true
       }
     },
     {
       "data": {
-        "id": "node-has-node-type-node-type",
-        "label": "hasNodeType",
-        "kind": "relationship",
-        "source": "node",
-        "target": "node-type",
-        "sourceLabel": "Node",
-        "targetLabel": "NodeType",
-        "description": "Node hasNodeType NodeType.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-18",
-        "name": "hasNodeType",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "Node 1..* — 1 NodeType"
-      }
-    },
-    {
-      "data": {
-        "id": "node-hosts-resource-resource",
-        "label": "hostsResource",
-        "kind": "relationship",
-        "source": "node",
-        "target": "resource",
-        "sourceLabel": "Node",
-        "targetLabel": "Resource",
-        "description": "Node hostsResource Resource.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-20",
-        "name": "hostsResource",
-        "sourceCardinality": "1",
-        "targetCardinality": "1..*",
-        "cardinality": "Node 1 — 1..* Resource"
-      }
-    },
-    {
-      "data": {
-        "id": "node-exposes-port-port",
-        "label": "exposesPort",
-        "kind": "relationship",
-        "source": "node",
-        "target": "port",
-        "sourceLabel": "Node",
-        "targetLabel": "Port",
-        "description": "Node exposesPort Port.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-22",
-        "name": "exposesPort",
-        "sourceCardinality": "1",
-        "targetCardinality": "1..*",
-        "cardinality": "Node 1 — 1..* Port"
-      }
-    },
-    {
-      "data": {
-        "id": "node-is-destination-connection",
-        "label": "isDestination",
-        "kind": "relationship",
-        "source": "node",
-        "target": "connection",
-        "sourceLabel": "Node",
-        "targetLabel": "Connection",
-        "description": "Node isDestination Connection.",
-        "drawioId": "WFLJC8hL8nc4JAM74MDT-14",
-        "name": "isDestination",
-        "sourceCardinality": "1",
-        "targetCardinality": "0..*",
-        "cardinality": "Node 1 — 0..* Connection"
-      }
-    },
-    {
-      "data": {
-        "id": "node-runs-os-osinstance",
-        "label": "runsOS",
-        "kind": "relationship",
-        "source": "node",
-        "target": "osinstance",
-        "sourceLabel": "Node",
-        "targetLabel": "OSInstance",
-        "description": "Node runsOS OSInstance.",
-        "drawioId": "BASQ9MWghEwbMtnNXxMo-3",
-        "name": "runsOS",
-        "sourceCardinality": "1",
-        "targetCardinality": "1",
-        "cardinality": "Node 1 — 1 OSInstance"
-      }
-    },
-    {
-      "data": {
-        "id": "node-runs-app-application-instance",
-        "label": "runsApp",
-        "kind": "relationship",
-        "source": "node",
-        "target": "application-instance",
-        "sourceLabel": "Node",
-        "targetLabel": "ApplicationInstance",
-        "description": "Node runsApp ApplicationInstance.",
-        "drawioId": "O_TDg8Gssq8FO45yOkle-2",
-        "name": "runsApp",
-        "sourceCardinality": "1",
-        "targetCardinality": "0..*",
-        "cardinality": "Node 1 — 0..* ApplicationInstance"
-      }
-    },
-    {
-      "data": {
-        "id": "osinstance-instance-of-os",
-        "label": "instanceOf",
-        "kind": "relationship",
-        "source": "osinstance",
-        "target": "os",
-        "sourceLabel": "OSInstance",
-        "targetLabel": "OS",
-        "description": "OSInstance instanceOf OS.",
-        "drawioId": "c7kL2Rsf185yzwPImgeT-62",
-        "name": "instanceOf",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "1",
-        "cardinality": "OSInstance 0..* — 1 OS"
-      }
-    },
-    {
-      "data": {
-        "id": "application-instance-instance-of-application",
-        "label": "instanceOf",
-        "kind": "relationship",
-        "source": "application-instance",
-        "target": "application",
-        "sourceLabel": "ApplicationInstance",
-        "targetLabel": "Application",
-        "description": "ApplicationInstance instanceOf Application.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-28",
-        "name": "instanceOf",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "1",
-        "cardinality": "ApplicationInstance 0..* — 1 Application"
-      }
-    },
-    {
-      "data": {
-        "id": "threat-parts-of-campaign",
-        "label": "partsOf",
-        "kind": "relationship",
-        "source": "threat",
-        "target": "campaign",
-        "sourceLabel": "Threat",
-        "targetLabel": "Campaign",
-        "description": "Threat partsOf Campaign.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-33",
-        "name": "partsOf",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "Threat 1..* — 1 Campaign"
-      }
-    },
-    {
-      "data": {
-        "id": "threat-actor-related-to-adversary",
-        "label": "relatedTo",
-        "kind": "relationship",
-        "source": "threat-actor",
-        "target": "adversary",
-        "sourceLabel": "ThreatActor",
-        "targetLabel": "Adversary",
-        "description": "ThreatActor relatedTo Adversary.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-35",
-        "name": "relatedTo",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "0..*",
-        "cardinality": "ThreatActor 1..* — 0..* Adversary"
-      }
-    },
-    {
-      "data": {
-        "id": "threat-actor-initiates-threat",
-        "label": "initiates",
-        "kind": "relationship",
-        "source": "threat-actor",
-        "target": "threat",
-        "sourceLabel": "ThreatActor",
-        "targetLabel": "Threat",
-        "description": "ThreatActor initiates Threat.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-37",
-        "name": "initiates",
-        "sourceCardinality": "1",
-        "targetCardinality": "1",
-        "cardinality": "ThreatActor 1 — 1 Threat"
-      }
-    },
-    {
-      "data": {
-        "id": "threat-step-exploits-vulnerability",
-        "label": "exploits",
-        "kind": "relationship",
-        "source": "threat-step",
-        "target": "vulnerability",
-        "sourceLabel": "ThreatStep",
-        "targetLabel": "Vulnerability",
-        "description": "ThreatStep exploits Vulnerability.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-39",
-        "name": "exploits",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": ""
-      }
-    },
-    {
-      "data": {
-        "id": "threat-actor-has-expertise-expertise",
-        "label": "hasExpertise",
-        "kind": "relationship",
-        "source": "threat-actor",
-        "target": "expertise",
-        "sourceLabel": "ThreatActor",
-        "targetLabel": "Expertise",
-        "description": "ThreatActor hasExpertise Expertise.",
-        "drawioId": "-5rHft1h9aHdpQshA84F-3",
-        "name": "hasExpertise",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatActor 1..* — 1 Expertise"
-      }
-    },
-    {
-      "data": {
-        "id": "threat-step-implements-ttp",
-        "label": "implements",
-        "kind": "relationship",
-        "source": "threat-step",
-        "target": "ttp",
-        "sourceLabel": "ThreatStep",
-        "targetLabel": "TTP",
-        "description": "ThreatStep implements TTP.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-42",
-        "name": "implements",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP"
-      }
-    },
-    {
-      "data": {
-        "id": "attack-tool-instance-produces-indicator",
-        "label": "produces",
-        "kind": "relationship",
-        "source": "attack-tool-instance",
-        "target": "indicator",
-        "sourceLabel": "AttackToolInstance",
-        "targetLabel": "Indicator",
-        "description": "AttackToolInstance produces Indicator.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-44",
-        "name": "produces",
-        "sourceCardinality": "1",
-        "targetCardinality": "1..*",
-        "cardinality": "AttackToolInstance 1 — 1..* Indicator"
-      }
-    },
-    {
-      "data": {
-        "id": "attack-tool-instance-instance-of-attack-tool",
-        "label": "instanceOf",
-        "kind": "relationship",
-        "source": "attack-tool-instance",
-        "target": "attack-tool",
-        "sourceLabel": "AttackToolInstance",
-        "targetLabel": "AttackTool",
-        "description": "AttackToolInstance instanceOf AttackTool.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-46",
-        "name": "instanceOf",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool"
-      }
-    },
-    {
-      "data": {
-        "id": "attack-tool-instance-has-config-attack-tool-configuration",
-        "label": "hasConfig",
-        "kind": "relationship",
-        "source": "attack-tool-instance",
-        "target": "attack-tool-configuration",
-        "sourceLabel": "AttackToolInstance",
-        "targetLabel": "AttackToolConfiguration",
-        "description": "AttackToolInstance hasConfig AttackToolConfiguration.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-48",
-        "name": "hasConfig",
-        "sourceCardinality": "1",
-        "targetCardinality": "0..*",
-        "cardinality": "AttackToolInstance 1 — 0..* AttackToolConfiguration"
-      }
-    },
-    {
-      "data": {
-        "id": "attack-tool-instance-designed-for-osinstance",
-        "label": "designedFor",
-        "kind": "relationship",
-        "source": "attack-tool-instance",
-        "target": "osinstance",
-        "sourceLabel": "AttackToolInstance",
-        "targetLabel": "OSInstance",
-        "description": "AttackToolInstance designedFor OSInstance.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-51",
-        "name": "designedFor",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 OSInstance"
-      }
-    },
-    {
-      "data": {
-        "id": "campaign-targets-sector-sector",
-        "label": "targetsSector",
-        "kind": "relationship",
-        "source": "campaign",
-        "target": "sector",
-        "sourceLabel": "Campaign",
-        "targetLabel": "Sector",
-        "description": "Campaign targetsSector Sector.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-53",
-        "name": "targetsSector",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "0..*",
-        "cardinality": "Campaign 0..* — 0..* Sector"
-      }
-    },
-    {
-      "data": {
-        "id": "campaign-focus-on-home-country",
-        "label": "focusOn",
-        "kind": "relationship",
-        "source": "campaign",
-        "target": "home-country",
-        "sourceLabel": "Campaign",
-        "targetLabel": "HomeCountry",
-        "description": "Campaign focusOn HomeCountry.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-55",
-        "name": "focusOn",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "0..*",
-        "cardinality": "Campaign 0..* — 0..* HomeCountry"
-      }
-    },
-    {
-      "data": {
-        "id": "campaign-targets-international-body-international-body",
-        "label": "targetsInternationalBody",
-        "kind": "relationship",
-        "source": "campaign",
-        "target": "international-body",
-        "sourceLabel": "Campaign",
-        "targetLabel": "International Body",
-        "description": "Campaign targetsInternationalBody International Body.",
-        "drawioId": "0UovC9M0b2mUkjZTJ50l-2",
-        "name": "targetsInternationalBody",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "0..*",
-        "cardinality": "Campaign 0..* — 0..* International Body"
-      }
-    },
-    {
-      "data": {
-        "id": "indicator-associated-to-attack-tool-instance",
-        "label": "associatedTo",
-        "kind": "relationship",
-        "source": "indicator",
-        "target": "attack-tool-instance",
-        "sourceLabel": "Indicator",
-        "targetLabel": "AttackToolInstance",
-        "description": "Indicator associatedTo AttackToolInstance.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-58",
-        "name": "associatedTo",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "Indicator 1..* — 1 AttackToolInstance"
-      }
-    },
-    {
-      "data": {
-        "id": "ttp-exploits-vulnerability-vulnerability",
-        "label": "exploitsVulnerability",
-        "kind": "relationship",
-        "source": "ttp",
-        "target": "vulnerability",
-        "sourceLabel": "TTP",
-        "targetLabel": "Vulnerability",
-        "description": "TTP exploitsVulnerability Vulnerability.",
-        "drawioId": "pY2hJQMgUQGyS6tkFW3p-0",
-        "name": "exploitsVulnerability",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "TTP 1..* — 1 Vulnerability"
-      }
-    },
-    {
-      "data": {
-        "id": "attack-tool-instance-deploys-attack-tool-instance",
-        "label": "deploys",
-        "kind": "relationship",
-        "source": "attack-tool-instance",
-        "target": "attack-tool-instance",
-        "sourceLabel": "AttackToolInstance",
-        "targetLabel": "AttackToolInstance",
-        "description": "AttackToolInstance deploys AttackToolInstance.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-62",
-        "name": "deploys",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "",
-        "cardinality": "AttackToolInstance 0..* —  AttackToolInstance"
-      }
-    },
-    {
-      "data": {
-        "id": "software-vulnerability-relates-to-vulnerability",
-        "label": "relatesTo",
-        "kind": "relationship",
-        "source": "software-vulnerability",
-        "target": "vulnerability",
-        "sourceLabel": "SoftwareVulnerability",
-        "targetLabel": "Vulnerability",
-        "description": "SoftwareVulnerability relatesTo Vulnerability.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-64",
-        "name": "relatesTo",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": ""
-      }
-    },
-    {
-      "data": {
-        "id": "config-vulnerability-affects-code",
-        "label": "affects",
-        "kind": "relationship",
-        "source": "config-vulnerability",
-        "target": "code",
-        "sourceLabel": "ConfigVulnerability",
-        "targetLabel": "Code",
-        "description": "ConfigVulnerability affects Code.",
-        "drawioId": "O_TDg8Gssq8FO45yOkle-0",
-        "name": "affects",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "1..*",
-        "cardinality": "ConfigVulnerability 0..* — 1..* Code"
-      }
-    },
-    {
-      "data": {
-        "id": "threat-step-compromises-asset-security-requirement",
-        "label": "compromises",
-        "kind": "relationship",
-        "source": "threat-step",
-        "target": "asset-security-requirement",
-        "sourceLabel": "ThreatStep",
-        "targetLabel": "Asset\nSecurityRequirement",
-        "description": "ThreatStep compromises Asset\nSecurityRequirement.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-72",
-        "name": "compromises",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 Asset\nSecurityRequirement"
-      }
-    },
-    {
-      "data": {
-        "id": "home-country-parts-of-international-body",
-        "label": "partsOf",
-        "kind": "relationship",
-        "source": "home-country",
-        "target": "international-body",
-        "sourceLabel": "HomeCountry",
-        "targetLabel": "International Body",
-        "description": "HomeCountry partsOf International Body.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-75",
-        "name": "partsOf",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1..*",
-        "cardinality": "HomeCountry 1..* — 1..* International Body"
-      }
-    },
-    {
-      "data": {
-        "id": "information-has-information-type-information-type",
-        "label": "hasInformationType",
-        "kind": "relationship",
-        "source": "information",
-        "target": "information-type",
-        "sourceLabel": "Information",
-        "targetLabel": "InformationType",
-        "description": "Information hasInformationType InformationType.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-78",
-        "name": "hasInformationType",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "Information 1..* — 1 InformationType"
-      }
-    },
-    {
-      "data": {
-        "id": "resource-relates-to-code",
-        "label": "relatesTo",
-        "kind": "relationship",
-        "source": "resource",
-        "target": "code",
-        "sourceLabel": "Resource",
-        "targetLabel": "Code",
-        "description": "Resource relatesTo Code.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-80",
-        "name": "relatesTo",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": ""
-      }
-    },
-    {
-      "data": {
-        "id": "adversary-has-adversary-type-adversary-type",
-        "label": "hasAdversaryType",
-        "kind": "relationship",
-        "source": "adversary",
-        "target": "adversary-type",
-        "sourceLabel": "Adversary",
-        "targetLabel": "AdversaryType",
-        "description": "Adversary hasAdversaryType AdversaryType.",
-        "drawioId": "D0jO0kr4g-7j_zKJJSQx-1",
-        "name": "hasAdversaryType",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "Adversary 1..* — 1 AdversaryType"
-      }
-    },
-    {
-      "data": {
-        "id": "threat-actor-alias-threat-actor",
-        "label": "alias",
-        "kind": "relationship",
-        "source": "threat-actor",
-        "target": "threat-actor",
-        "sourceLabel": "ThreatActor",
-        "targetLabel": "ThreatActor",
-        "description": "ThreatActor alias ThreatActor.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-85",
-        "name": "alias",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "",
-        "cardinality": "ThreatActor 0..* —  ThreatActor"
-      }
-    },
-    {
-      "data": {
-        "id": "human-vulnerability-affects-user-user",
-        "label": "affectsUser",
-        "kind": "relationship",
-        "source": "human-vulnerability",
-        "target": "user",
-        "sourceLabel": "HumanVulnerability",
-        "targetLabel": "User",
-        "description": "HumanVulnerability affectsUser User.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-94",
-        "name": "affectsUser",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "0..*",
-        "cardinality": "HumanVulnerability 0..* — 0..* User"
-      }
-    },
-    {
-      "data": {
-        "id": "code-access-information",
-        "label": "access",
-        "kind": "relationship",
-        "source": "code",
-        "target": "information",
-        "sourceLabel": "Code",
-        "targetLabel": "Information",
-        "description": "Code access Information.",
-        "drawioId": "WFLJC8hL8nc4JAM74MDT-3",
-        "name": "access",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "0..*",
-        "cardinality": "Code 0..* — 0..* Information"
-      }
-    },
-    {
-      "data": {
-        "id": "code-listens-on-port",
-        "label": "listensOn",
-        "kind": "relationship",
-        "source": "code",
-        "target": "port",
-        "sourceLabel": "Code",
-        "targetLabel": "Port",
-        "description": "Code listensOn Port.",
-        "drawioId": "WFLJC8hL8nc4JAM74MDT-16",
-        "name": "listensOn",
-        "sourceCardinality": "1",
-        "targetCardinality": "0..*",
-        "cardinality": "Code 1 — 0..* Port"
-      }
-    },
-    {
-      "data": {
-        "id": "business-requirement-drives-security-requirement-asset-security-requirement",
+        "id": "business-requirement-drivesSecurityRequirement-asset-security-requirement",
+        "name": "drivesSecurityRequirement",
         "label": "drivesSecurityRequirement",
         "kind": "relationship",
         "source": "business-requirement",
         "target": "asset-security-requirement",
         "sourceLabel": "BusinessRequirement",
-        "targetLabel": "Asset\nSecurityRequirement",
-        "description": "BusinessRequirement drivesSecurityRequirement Asset\nSecurityRequirement.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-100",
-        "name": "drivesSecurityRequirement",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1..*",
-        "cardinality": "BusinessRequirement 1..* — 1..* Asset\nSecurityRequirement"
-      }
-    },
-    {
-      "data": {
-        "id": "user-has-access-to-node",
-        "label": "hasAccessTo",
-        "kind": "relationship",
-        "source": "user",
-        "target": "node",
-        "sourceLabel": "User",
-        "targetLabel": "Node",
-        "description": "User hasAccessTo Node.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-103",
-        "name": "hasAccessTo",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": ""
-      }
-    },
-    {
-      "data": {
-        "id": "user-launches-code",
-        "label": "launches",
-        "kind": "relationship",
-        "source": "user",
-        "target": "code",
-        "sourceLabel": "User",
-        "targetLabel": "Code",
-        "description": "User launches Code.",
-        "drawioId": "WFLJC8hL8nc4JAM74MDT-5",
-        "name": "launches",
+        "targetLabel": "AssetSecurityRequirement",
         "sourceCardinality": "1",
-        "targetCardinality": "0..*",
-        "cardinality": "User 1 — 0..* Code"
+        "targetCardinality": "1..*",
+        "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+        "description": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement.",
+        "core": true
       }
     },
     {
       "data": {
-        "id": "user-access-information-information",
-        "label": "accessInformation",
+        "id": "organization-manages-infrastructure",
+        "name": "manages",
+        "label": "manages",
         "kind": "relationship",
-        "source": "user",
-        "target": "information",
-        "sourceLabel": "User",
-        "targetLabel": "Information",
-        "description": "User accessInformation Information.",
-        "drawioId": "GkmxRLZZG02JlUlJrdg4-0",
-        "name": "accessInformation",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "0..*",
-        "cardinality": "User 1..* — 0..* Information"
+        "source": "organization",
+        "target": "infrastructure",
+        "sourceLabel": "Organization",
+        "targetLabel": "Infrastructure",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "Organization 1 — 1..* Infrastructure",
+        "description": "Organization manages Infrastructure.",
+        "core": true
       }
     },
     {
       "data": {
-        "id": "user-has-user-type-user-type",
-        "label": "hasUserType",
+        "id": "asset-security-requirement-implementationOf-security-requirement",
+        "name": "implementationOf",
+        "label": "implementationOf",
         "kind": "relationship",
-        "source": "user",
-        "target": "user-type",
-        "sourceLabel": "User",
-        "targetLabel": "UserType",
-        "description": "User hasUserType UserType.",
-        "drawioId": "rdsXt6uEBotSDfQAMUaa-1",
-        "name": "hasUserType",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "User 1..* — 1 UserType"
-      }
-    },
-    {
-      "data": {
-        "id": "application-instance-relates-to-code",
-        "label": "relatesTo",
-        "kind": "relationship",
-        "source": "application-instance",
-        "target": "code",
-        "sourceLabel": "ApplicationInstance",
-        "targetLabel": "Code",
-        "description": "ApplicationInstance relatesTo Code.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-106",
-        "name": "relatesTo",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": ""
-      }
-    },
-    {
-      "data": {
-        "id": "threat-step-employs-attack-tool-instance",
-        "label": "employs",
-        "kind": "relationship",
-        "source": "threat-step",
-        "target": "attack-tool-instance",
-        "sourceLabel": "ThreatStep",
-        "targetLabel": "AttackToolInstance",
-        "description": "ThreatStep employs AttackToolInstance.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-109",
-        "name": "employs",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance"
-      }
-    },
-    {
-      "data": {
-        "id": "threat-step-followed-by-threat-step",
-        "label": "followedBy",
-        "kind": "relationship",
-        "source": "threat-step",
-        "target": "threat-step",
-        "sourceLabel": "ThreatStep",
-        "targetLabel": "ThreatStep",
-        "description": "ThreatStep followedBy ThreatStep.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-111",
-        "name": "followedBy",
+        "source": "asset-security-requirement",
+        "target": "security-requirement",
+        "sourceLabel": "AssetSecurityRequirement",
+        "targetLabel": "SecurityRequirement",
         "sourceCardinality": "0..*",
-        "targetCardinality": "",
-        "cardinality": "ThreatStep 0..* —  ThreatStep"
+        "targetCardinality": "1",
+        "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+        "description": "AssetSecurityRequirement implementationOf SecurityRequirement.",
+        "core": true
       }
     },
     {
       "data": {
-        "id": "infrastructure-used-by-user",
+        "id": "infrastructure-madeBy-node",
+        "name": "madeBy",
+        "label": "madeBy",
+        "kind": "relationship",
+        "source": "infrastructure",
+        "target": "node",
+        "sourceLabel": "Infrastructure",
+        "targetLabel": "Node",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "Infrastructure 1 — 1..* Node",
+        "description": "Infrastructure madeBy Node.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "infrastructure-usedBy-user",
+        "name": "usedBy",
         "label": "usedBy",
         "kind": "relationship",
         "source": "infrastructure",
         "target": "user",
         "sourceLabel": "Infrastructure",
         "targetLabel": "User",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "Infrastructure 1 — 1..* User",
         "description": "Infrastructure usedBy User.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-114",
-        "name": "usedBy",
-        "sourceCardinality": "1",
-        "targetCardinality": "1..*",
-        "cardinality": "Infrastructure 1 — 1..* User"
+        "core": true
       }
     },
     {
       "data": {
-        "id": "attack-tool-requires-attack-tool-configuration",
-        "label": "requires",
+        "id": "node-hostsResource-resource",
+        "name": "hostsResource",
+        "label": "hostsResource",
         "kind": "relationship",
-        "source": "attack-tool",
-        "target": "attack-tool-configuration",
-        "sourceLabel": "AttackTool",
-        "targetLabel": "AttackToolConfiguration",
-        "description": "AttackTool requires AttackToolConfiguration.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-115",
-        "name": "requires",
-        "sourceCardinality": "1",
-        "targetCardinality": "0..*",
-        "cardinality": "AttackTool 1 — 0..* AttackToolConfiguration"
-      }
-    },
-    {
-      "data": {
-        "id": "attack-tool-requires-expertise-expertise",
-        "label": "requiresExpertise",
-        "kind": "relationship",
-        "source": "attack-tool",
-        "target": "expertise",
-        "sourceLabel": "AttackTool",
-        "targetLabel": "Expertise",
-        "description": "AttackTool requiresExpertise Expertise.",
-        "drawioId": "-5rHft1h9aHdpQshA84F-5",
-        "name": "requiresExpertise",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": ""
-      }
-    },
-    {
-      "data": {
-        "id": "asset-has-security-requirement-asset-security-requirement",
-        "label": "hasSecurityRequirement",
-        "kind": "relationship",
-        "source": "asset",
-        "target": "asset-security-requirement",
-        "sourceLabel": "Asset",
-        "targetLabel": "Asset\nSecurityRequirement",
-        "description": "Asset hasSecurityRequirement Asset\nSecurityRequirement.",
-        "drawioId": "uKdIYOyGbmZlVRN5kjks-121",
-        "name": "hasSecurityRequirement",
-        "sourceCardinality": "1",
-        "targetCardinality": "1..*",
-        "cardinality": "Asset 1 — 1..* Asset\nSecurityRequirement"
-      }
-    },
-    {
-      "data": {
-        "id": "asset-security-requirement-implementation-of-security-requirement",
-        "label": "implementationOf",
-        "kind": "relationship",
-        "source": "asset-security-requirement",
-        "target": "security-requirement",
-        "sourceLabel": "Asset\nSecurityRequirement",
-        "targetLabel": "SecurityRequirement",
-        "description": "Asset\nSecurityRequirement implementationOf SecurityRequirement.",
-        "drawioId": "D0jO0kr4g-7j_zKJJSQx-4",
-        "name": "implementationOf",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "Asset\nSecurityRequirement 1..* — 1 SecurityRequirement"
-      }
-    },
-    {
-      "data": {
-        "id": "resource-relates-to-asset",
-        "label": "relatesTo",
-        "kind": "relationship",
-        "source": "resource",
-        "target": "asset",
-        "sourceLabel": "Resource",
-        "targetLabel": "Asset",
-        "description": "Resource relatesTo Asset.",
-        "drawioId": "AFeN5JUjJK33a1JbX35I-1",
-        "name": "relatesTo",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": ""
-      }
-    },
-    {
-      "data": {
-        "id": "threat-step-targets-resource-resource",
-        "label": "targetsResource",
-        "kind": "relationship",
-        "source": "threat-step",
+        "source": "node",
         "target": "resource",
-        "sourceLabel": "ThreatStep",
+        "sourceLabel": "Node",
         "targetLabel": "Resource",
-        "description": "ThreatStep targetsResource Resource.",
-        "drawioId": "AFeN5JUjJK33a1JbX35I-16",
-        "name": "targetsResource",
         "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 Resource"
+        "targetCardinality": "1..*",
+        "cardinality": "Node 1..* — 1..* Resource",
+        "description": "Node hostsResource Resource.",
+        "core": true
       }
     },
     {
       "data": {
-        "id": "ttp-violates-security-requirement",
-        "label": "violates",
+        "id": "node-isSource-connection",
+        "name": "isSource",
+        "label": "isSource",
         "kind": "relationship",
-        "source": "ttp",
-        "target": "security-requirement",
-        "sourceLabel": "TTP",
-        "targetLabel": "SecurityRequirement",
-        "description": "TTP violates SecurityRequirement.",
-        "drawioId": "xTMQG-FE3YYiqCm4yd_D-0",
-        "name": "violates",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "TTP 1..* — 1 SecurityRequirement"
+        "source": "node",
+        "target": "connection",
+        "sourceLabel": "Node",
+        "targetLabel": "Connection",
+        "sourceCardinality": "0..1",
+        "targetCardinality": "0..*",
+        "cardinality": "Node 0..1 — 0..* Connection",
+        "description": "Node isSource Connection.",
+        "core": true
       }
     },
     {
       "data": {
-        "id": "connection-has-destination-port-port",
-        "label": "hasDestinationPort",
+        "id": "node-isDestination-connection",
+        "name": "isDestination",
+        "label": "isDestination",
         "kind": "relationship",
-        "source": "connection",
-        "target": "port",
-        "sourceLabel": "Connection",
-        "targetLabel": "Port",
-        "description": "Connection hasDestinationPort Port.",
-        "drawioId": "WFLJC8hL8nc4JAM74MDT-9",
-        "name": "hasDestinationPort",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "Connection 1..* — 1 Port"
+        "source": "node",
+        "target": "connection",
+        "sourceLabel": "Node",
+        "targetLabel": "Connection",
+        "sourceCardinality": "0..1",
+        "targetCardinality": "0..*",
+        "cardinality": "Node 0..1 — 0..* Connection",
+        "description": "Node isDestination Connection.",
+        "core": true
       }
     },
     {
       "data": {
-        "id": "software-vulnerability-affects-application",
-        "label": "affects",
+        "id": "node-connectsTo-node",
+        "name": "connectsTo",
+        "label": "connectsTo",
         "kind": "relationship",
-        "source": "software-vulnerability",
-        "target": "application",
-        "sourceLabel": "SoftwareVulnerability",
-        "targetLabel": "Application",
-        "description": "SoftwareVulnerability affects Application.",
-        "drawioId": "c7kL2Rsf185yzwPImgeT-53",
-        "name": "affects",
+        "source": "node",
+        "target": "node",
+        "sourceLabel": "Node",
+        "targetLabel": "Node",
         "sourceCardinality": "0..*",
-        "targetCardinality": "1",
-        "cardinality": "SoftwareVulnerability 0..* — 1 Application"
+        "targetCardinality": "0..*",
+        "cardinality": "Node 0..* — 0..* Node",
+        "description": "Node connectsTo Node.",
+        "core": true
       }
     },
     {
       "data": {
-        "id": "software-vulnerability-affects-os",
-        "label": "affects",
+        "id": "node-hasNodeType-node-type",
+        "name": "hasNodeType",
+        "label": "hasNodeType",
         "kind": "relationship",
-        "source": "software-vulnerability",
-        "target": "os",
-        "sourceLabel": "SoftwareVulnerability",
-        "targetLabel": "OS",
-        "description": "SoftwareVulnerability affects OS.",
-        "drawioId": "c7kL2Rsf185yzwPImgeT-58",
-        "name": "affects",
+        "source": "node",
+        "target": "node-type",
+        "sourceLabel": "Node",
+        "targetLabel": "NodeType",
         "sourceCardinality": "1..*",
         "targetCardinality": "1",
-        "cardinality": "SoftwareVulnerability 1..* — 1 OS"
+        "cardinality": "Node 1..* — 1 NodeType",
+        "description": "Node hasNodeType NodeType.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "node-runsOS-osinstance",
+        "name": "runsOS",
+        "label": "runsOS",
+        "kind": "relationship",
+        "source": "node",
+        "target": "osinstance",
+        "sourceLabel": "Node",
+        "targetLabel": "OSInstance",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "Node 1..* — 1 OSInstance",
+        "description": "Node runsOS OSInstance.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "node-exposesPort-port",
+        "name": "exposesPort",
+        "label": "exposesPort",
+        "kind": "relationship",
+        "source": "node",
+        "target": "port",
+        "sourceLabel": "Node",
+        "targetLabel": "Port",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "0..*",
+        "cardinality": "Node 1..* — 0..* Port",
+        "description": "Node exposesPort Port.",
+        "core": false
       }
     },
     {
       "data": {
         "id": "node-runs-node",
+        "name": "runs",
         "label": "runs",
         "kind": "relationship",
         "source": "node",
         "target": "node",
         "sourceLabel": "Node",
         "targetLabel": "Node",
-        "description": "Node runs Node.",
-        "drawioId": "O_TDg8Gssq8FO45yOkle-8",
-        "name": "runs",
         "sourceCardinality": "1",
         "targetCardinality": "1..*",
-        "cardinality": "Node 1 — 1..* Node"
+        "cardinality": "Node 1 — 1..* Node",
+        "description": "Node runs Node.",
+        "core": false
       }
     },
     {
       "data": {
-        "id": "attack-tool-instance-deployed-to-node",
-        "label": "deployedTo",
+        "id": "connection-hasDestinationPort-port",
+        "name": "hasDestinationPort",
+        "label": "hasDestinationPort",
+        "kind": "relationship",
+        "source": "connection",
+        "target": "port",
+        "sourceLabel": "Connection",
+        "targetLabel": "Port",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "Connection 1..* — 1 Port",
+        "description": "Connection hasDestinationPort Port.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "asset-hasSecurityRequirement-asset-security-requirement",
+        "name": "hasSecurityRequirement",
+        "label": "hasSecurityRequirement",
+        "kind": "relationship",
+        "source": "asset",
+        "target": "asset-security-requirement",
+        "sourceLabel": "Asset",
+        "targetLabel": "AssetSecurityRequirement",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
+        "description": "Asset hasSecurityRequirement AssetSecurityRequirement.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "user-hasUserType-user-type",
+        "name": "hasUserType",
+        "label": "hasUserType",
+        "kind": "relationship",
+        "source": "user",
+        "target": "user-type",
+        "sourceLabel": "User",
+        "targetLabel": "UserType",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "User 1..* — 1 UserType",
+        "description": "User hasUserType UserType.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "user-accessInformation-information",
+        "name": "accessInformation",
+        "label": "accessInformation",
+        "kind": "relationship",
+        "source": "user",
+        "target": "information",
+        "sourceLabel": "User",
+        "targetLabel": "Information",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "0..*",
+        "cardinality": "User 1..* — 0..* Information",
+        "description": "User accessInformation Information.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "user-hasAccessTo-node",
+        "name": "hasAccessTo",
+        "label": "hasAccessTo",
+        "kind": "relationship",
+        "source": "user",
+        "target": "node",
+        "sourceLabel": "User",
+        "targetLabel": "Node",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1..*",
+        "cardinality": "User 1..* — 1..* Node",
+        "description": "User hasAccessTo Node.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "information-hasInformationType-information-type",
+        "name": "hasInformationType",
+        "label": "hasInformationType",
+        "kind": "relationship",
+        "source": "information",
+        "target": "information-type",
+        "sourceLabel": "Information",
+        "targetLabel": "InformationType",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "Information 1..* — 1 InformationType",
+        "description": "Information hasInformationType InformationType.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "osinstance-instanceOf-os",
+        "name": "instanceOf",
+        "label": "instanceOf",
+        "kind": "relationship",
+        "source": "osinstance",
+        "target": "os",
+        "sourceLabel": "OSInstance",
+        "targetLabel": "OS",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "OSInstance 1..* — 1 OS",
+        "description": "OSInstance instanceOf OS.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "application-instance-instanceOf-application",
+        "name": "instanceOf",
+        "label": "instanceOf",
+        "kind": "relationship",
+        "source": "application-instance",
+        "target": "application",
+        "sourceLabel": "ApplicationInstance",
+        "targetLabel": "Application",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "ApplicationInstance 1..* — 1 Application",
+        "description": "ApplicationInstance instanceOf Application.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "user-hasAccount-account",
+        "name": "hasAccount",
+        "label": "hasAccount",
+        "kind": "relationship",
+        "source": "user",
+        "target": "account",
+        "sourceLabel": "User",
+        "targetLabel": "Account",
+        "sourceCardinality": "1",
+        "targetCardinality": "0..*",
+        "cardinality": "User 1 — 0..* Account",
+        "description": "User hasAccount Account.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "account-hasAccountType-account-type",
+        "name": "hasAccountType",
+        "label": "hasAccountType",
+        "kind": "relationship",
+        "source": "account",
+        "target": "account-type",
+        "sourceLabel": "Account",
+        "targetLabel": "AccountType",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "Account 1..* — 1 AccountType",
+        "description": "Account hasAccountType AccountType.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "account-grantsAccessTo-resource",
+        "name": "grantsAccessTo",
+        "label": "grantsAccessTo",
+        "kind": "relationship",
+        "source": "account",
+        "target": "resource",
+        "sourceLabel": "Account",
+        "targetLabel": "Resource",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1..*",
+        "cardinality": "Account 0..* — 1..* Resource",
+        "description": "Account grantsAccessTo Resource.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "account-grantsAccessTo-node",
+        "name": "grantsAccessTo",
+        "label": "grantsAccessTo",
+        "kind": "relationship",
+        "source": "account",
+        "target": "node",
+        "sourceLabel": "Account",
+        "targetLabel": "Node",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "Account 0..* — 0..* Node",
+        "description": "Account grantsAccessTo Node.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "security-control-instanceOf-security-control-type",
+        "name": "instanceOf",
+        "label": "instanceOf",
+        "kind": "relationship",
+        "source": "security-control",
+        "target": "security-control-type",
+        "sourceLabel": "SecurityControl",
+        "targetLabel": "SecurityControlType",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "SecurityControl 1..* — 1 SecurityControlType",
+        "description": "SecurityControl instanceOf SecurityControlType.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "security-control-type-counters-ttp",
+        "name": "counters",
+        "label": "counters",
+        "kind": "relationship",
+        "source": "security-control-type",
+        "target": "ttp",
+        "sourceLabel": "SecurityControlType",
+        "targetLabel": "TTP",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "SecurityControlType 0..* — 0..* TTP",
+        "description": "SecurityControlType counters TTP.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "security-control-mitigates-vulnerability",
+        "name": "mitigates",
+        "label": "mitigates",
+        "kind": "relationship",
+        "source": "security-control",
+        "target": "vulnerability",
+        "sourceLabel": "SecurityControl",
+        "targetLabel": "Vulnerability",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "SecurityControl 0..* — 0..* Vulnerability",
+        "description": "SecurityControl mitigates Vulnerability.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "security-control-protects-node",
+        "name": "protects",
+        "label": "protects",
+        "kind": "relationship",
+        "source": "security-control",
+        "target": "node",
+        "sourceLabel": "SecurityControl",
+        "targetLabel": "Node",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "SecurityControl 0..* — 0..* Node",
+        "description": "SecurityControl protects Node.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "security-control-protects-user",
+        "name": "protects",
+        "label": "protects",
+        "kind": "relationship",
+        "source": "security-control",
+        "target": "user",
+        "sourceLabel": "SecurityControl",
+        "targetLabel": "User",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "SecurityControl 0..* — 0..* User",
+        "description": "SecurityControl protects User.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "security-control-protects-account",
+        "name": "protects",
+        "label": "protects",
+        "kind": "relationship",
+        "source": "security-control",
+        "target": "account",
+        "sourceLabel": "SecurityControl",
+        "targetLabel": "Account",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "SecurityControl 0..* — 0..* Account",
+        "description": "SecurityControl protects Account.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "security-control-protects-resource",
+        "name": "protects",
+        "label": "protects",
+        "kind": "relationship",
+        "source": "security-control",
+        "target": "resource",
+        "sourceLabel": "SecurityControl",
+        "targetLabel": "Resource",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "SecurityControl 0..* — 0..* Resource",
+        "description": "SecurityControl protects Resource.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "threat-actor-initiates-threat",
+        "name": "initiates",
+        "label": "initiates",
+        "kind": "relationship",
+        "source": "threat-actor",
+        "target": "threat",
+        "sourceLabel": "ThreatActor",
+        "targetLabel": "Threat",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "ThreatActor 1 — 1..* Threat",
+        "description": "ThreatActor initiates Threat.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "threat-actor-hasExpertise-expertise",
+        "name": "hasExpertise",
+        "label": "hasExpertise",
+        "kind": "relationship",
+        "source": "threat-actor",
+        "target": "expertise",
+        "sourceLabel": "ThreatActor",
+        "targetLabel": "Expertise",
+        "sourceCardinality": "1",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatActor 1 — 0..* Expertise",
+        "description": "ThreatActor hasExpertise Expertise.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "threat-actor-relatedTo-adversary",
+        "name": "relatedTo",
+        "label": "relatedTo",
+        "kind": "relationship",
+        "source": "threat-actor",
+        "target": "adversary",
+        "sourceLabel": "ThreatActor",
+        "targetLabel": "Adversary",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatActor 1..* — 0..* Adversary",
+        "description": "ThreatActor relatedTo Adversary.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "threat-actor-alias-threat-actor",
+        "name": "alias",
+        "label": "alias",
+        "kind": "relationship",
+        "source": "threat-actor",
+        "target": "threat-actor",
+        "sourceLabel": "ThreatActor",
+        "targetLabel": "ThreatActor",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatActor 0..* — 0..* ThreatActor",
+        "description": "ThreatActor alias ThreatActor.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "adversary-hasAdversaryType-adversary-type",
+        "name": "hasAdversaryType",
+        "label": "hasAdversaryType",
+        "kind": "relationship",
+        "source": "adversary",
+        "target": "adversary-type",
+        "sourceLabel": "Adversary",
+        "targetLabel": "AdversaryType",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "Adversary 1..* — 1 AdversaryType",
+        "description": "Adversary hasAdversaryType AdversaryType.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "threat-startsWith-threat-step",
+        "name": "startsWith",
+        "label": "startsWith",
+        "kind": "relationship",
+        "source": "threat",
+        "target": "threat-step",
+        "sourceLabel": "Threat",
+        "targetLabel": "ThreatStep",
+        "sourceCardinality": "1",
+        "targetCardinality": "1",
+        "cardinality": "Threat 1 — 1 ThreatStep",
+        "description": "Threat startsWith ThreatStep.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "threat-partsOf-campaign",
+        "name": "partsOf",
+        "label": "partsOf",
+        "kind": "relationship",
+        "source": "threat",
+        "target": "campaign",
+        "sourceLabel": "Threat",
+        "targetLabel": "Campaign",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "Threat 1..* — 1 Campaign",
+        "description": "Threat partsOf Campaign.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "campaign-focusesOn-sector",
+        "name": "focusesOn",
+        "label": "focusesOn",
+        "kind": "relationship",
+        "source": "campaign",
+        "target": "sector",
+        "sourceLabel": "Campaign",
+        "targetLabel": "Sector",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "Campaign 0..* — 0..* Sector",
+        "description": "Campaign focusesOn Sector.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "campaign-targets-home-country",
+        "name": "targets",
+        "label": "targets",
+        "kind": "relationship",
+        "source": "campaign",
+        "target": "home-country",
+        "sourceLabel": "Campaign",
+        "targetLabel": "HomeCountry",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "Campaign 0..* — 0..* HomeCountry",
+        "description": "Campaign targets HomeCountry.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "campaign-targets-international-body",
+        "name": "targets",
+        "label": "targets",
+        "kind": "relationship",
+        "source": "campaign",
+        "target": "international-body",
+        "sourceLabel": "Campaign",
+        "targetLabel": "InternationalBody",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "Campaign 0..* — 0..* InternationalBody",
+        "description": "Campaign targets InternationalBody.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "threat-step-followedBy-threat-step",
+        "name": "followedBy",
+        "label": "followedBy",
+        "kind": "relationship",
+        "source": "threat-step",
+        "target": "threat-step",
+        "sourceLabel": "ThreatStep",
+        "targetLabel": "ThreatStep",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
+        "description": "ThreatStep followedBy ThreatStep.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "threat-step-implements-ttp",
+        "name": "implements",
+        "label": "implements",
+        "kind": "relationship",
+        "source": "threat-step",
+        "target": "ttp",
+        "sourceLabel": "ThreatStep",
+        "targetLabel": "TTP",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "ThreatStep 1..* — 1 TTP",
+        "description": "ThreatStep implements TTP.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "threat-step-targetsResource-resource",
+        "name": "targetsResource",
+        "label": "targetsResource",
+        "kind": "relationship",
+        "source": "threat-step",
+        "target": "resource",
+        "sourceLabel": "ThreatStep",
+        "targetLabel": "Resource",
+        "sourceCardinality": "1",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 1 — 0..* Resource",
+        "description": "ThreatStep targetsResource Resource.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "threat-step-exploits-vulnerability",
+        "name": "exploits",
+        "label": "exploits",
+        "kind": "relationship",
+        "source": "threat-step",
+        "target": "vulnerability",
+        "sourceLabel": "ThreatStep",
+        "targetLabel": "Vulnerability",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 1..* — 0..* Vulnerability",
+        "description": "ThreatStep exploits Vulnerability.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "threat-step-compromises-asset-security-requirement",
+        "name": "compromises",
+        "label": "compromises",
+        "kind": "relationship",
+        "source": "threat-step",
+        "target": "asset-security-requirement",
+        "sourceLabel": "ThreatStep",
+        "targetLabel": "AssetSecurityRequirement",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
+        "description": "ThreatStep compromises AssetSecurityRequirement.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "threat-step-employs-attack-tool-instance",
+        "name": "employs",
+        "label": "employs",
+        "kind": "relationship",
+        "source": "threat-step",
+        "target": "attack-tool-instance",
+        "sourceLabel": "ThreatStep",
+        "targetLabel": "AttackToolInstance",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+        "description": "ThreatStep employs AttackToolInstance.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "ttp-violates-security-requirement",
+        "name": "violates",
+        "label": "violates",
+        "kind": "relationship",
+        "source": "ttp",
+        "target": "security-requirement",
+        "sourceLabel": "TTP",
+        "targetLabel": "SecurityRequirement",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "TTP 1..* — 1 SecurityRequirement",
+        "description": "TTP violates SecurityRequirement.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "ttp-exploitsVulnerability-vulnerability",
+        "name": "exploitsVulnerability",
+        "label": "exploitsVulnerability",
+        "kind": "relationship",
+        "source": "ttp",
+        "target": "vulnerability",
+        "sourceLabel": "TTP",
+        "targetLabel": "Vulnerability",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "0..1",
+        "cardinality": "TTP 1..* — 0..1 Vulnerability",
+        "description": "TTP exploitsVulnerability Vulnerability.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "attack-tool-instance-instanceOf-attack-tool",
+        "name": "instanceOf",
+        "label": "instanceOf",
         "kind": "relationship",
         "source": "attack-tool-instance",
-        "target": "node",
+        "target": "attack-tool",
         "sourceLabel": "AttackToolInstance",
-        "targetLabel": "Node",
-        "description": "AttackToolInstance deployedTo Node.",
-        "drawioId": "0UovC9M0b2mUkjZTJ50l-0",
-        "name": "deployedTo",
+        "targetLabel": "AttackTool",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+        "description": "AttackToolInstance instanceOf AttackTool.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "attack-tool-instance-hasConfig-attack-tool-configuration",
+        "name": "hasConfig",
+        "label": "hasConfig",
+        "kind": "relationship",
+        "source": "attack-tool-instance",
+        "target": "attack-tool-configuration",
+        "sourceLabel": "AttackToolInstance",
+        "targetLabel": "AttackToolConfiguration",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "AttackToolInstance 1..* — 1 AttackToolConfiguration",
+        "description": "AttackToolInstance hasConfig AttackToolConfiguration.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "attack-tool-instance-deploys-attack-tool-instance",
+        "name": "deploys",
+        "label": "deploys",
+        "kind": "relationship",
+        "source": "attack-tool-instance",
+        "target": "attack-tool-instance",
+        "sourceLabel": "AttackToolInstance",
+        "targetLabel": "AttackToolInstance",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "AttackToolInstance 0..* — 0..* AttackToolInstance",
+        "description": "AttackToolInstance deploys AttackToolInstance.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "attack-tool-instance-produces-indicator",
+        "name": "produces",
+        "label": "produces",
+        "kind": "relationship",
+        "source": "attack-tool-instance",
+        "target": "indicator",
+        "sourceLabel": "AttackToolInstance",
+        "targetLabel": "Indicator",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1..*",
+        "cardinality": "AttackToolInstance 1..* — 1..* Indicator",
+        "description": "AttackToolInstance produces Indicator.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "indicator-associatedTo-attack-tool-instance",
+        "name": "associatedTo",
+        "label": "associatedTo",
+        "kind": "relationship",
+        "source": "indicator",
+        "target": "attack-tool-instance",
+        "sourceLabel": "Indicator",
+        "targetLabel": "AttackToolInstance",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1..*",
+        "cardinality": "Indicator 1..* — 1..* AttackToolInstance",
+        "description": "Indicator associatedTo AttackToolInstance.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "attack-tool-requires-attack-tool-configuration",
+        "name": "requires",
+        "label": "requires",
+        "kind": "relationship",
+        "source": "attack-tool",
+        "target": "attack-tool-configuration",
+        "sourceLabel": "AttackTool",
+        "targetLabel": "AttackToolConfiguration",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "AttackTool 1..* — 1 AttackToolConfiguration",
+        "description": "AttackTool requires AttackToolConfiguration.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "attack-tool-requiresExpertise-expertise",
+        "name": "requiresExpertise",
+        "label": "requiresExpertise",
+        "kind": "relationship",
+        "source": "attack-tool",
+        "target": "expertise",
+        "sourceLabel": "AttackTool",
+        "targetLabel": "Expertise",
+        "sourceCardinality": "1",
+        "targetCardinality": "0..*",
+        "cardinality": "AttackTool 1 — 0..* Expertise",
+        "description": "AttackTool requiresExpertise Expertise.",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "software-vulnerability-affects-os",
+        "name": "affects",
+        "label": "affects",
+        "kind": "relationship",
+        "source": "software-vulnerability",
+        "target": "os",
+        "sourceLabel": "SoftwareVulnerability",
+        "targetLabel": "OS",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1..*",
+        "cardinality": "SoftwareVulnerability 0..* — 1..* OS",
+        "description": "SoftwareVulnerability affects OS.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "software-vulnerability-affects-application",
+        "name": "affects",
+        "label": "affects",
+        "kind": "relationship",
+        "source": "software-vulnerability",
+        "target": "application",
+        "sourceLabel": "SoftwareVulnerability",
+        "targetLabel": "Application",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1..*",
+        "cardinality": "SoftwareVulnerability 0..* — 1..* Application",
+        "description": "SoftwareVulnerability affects Application.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "config-vulnerability-affects-code",
+        "name": "affects",
+        "label": "affects",
+        "kind": "relationship",
+        "source": "config-vulnerability",
+        "target": "code",
+        "sourceLabel": "ConfigVulnerability",
+        "targetLabel": "Code",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1..*",
+        "cardinality": "ConfigVulnerability 0..* — 1..* Code",
+        "description": "ConfigVulnerability affects Code.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "human-vulnerability-affects-user",
+        "name": "affects",
+        "label": "affects",
+        "kind": "relationship",
+        "source": "human-vulnerability",
+        "target": "user",
+        "sourceLabel": "HumanVulnerability",
+        "targetLabel": "User",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1..*",
+        "cardinality": "HumanVulnerability 0..* — 1..* User",
+        "description": "HumanVulnerability affects User.",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "asset-specializes-resource",
+        "name": "specializes",
+        "label": "",
+        "kind": "generalization",
+        "source": "asset",
+        "target": "resource",
+        "sourceLabel": "Asset",
+        "targetLabel": "Resource",
         "sourceCardinality": "",
         "targetCardinality": "",
-        "cardinality": ""
+        "cardinality": "",
+        "description": "Asset is a specialization of Resource (UML generalization).",
+        "core": true
+      }
+    },
+    {
+      "data": {
+        "id": "code-specializes-resource",
+        "name": "specializes",
+        "label": "",
+        "kind": "generalization",
+        "source": "code",
+        "target": "resource",
+        "sourceLabel": "Code",
+        "targetLabel": "Resource",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "description": "Code is a specialization of Resource (UML generalization).",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "information-specializes-resource",
+        "name": "specializes",
+        "label": "",
+        "kind": "generalization",
+        "source": "information",
+        "target": "resource",
+        "sourceLabel": "Information",
+        "targetLabel": "Resource",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "description": "Information is a specialization of Resource (UML generalization).",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "osinstance-specializes-code",
+        "name": "specializes",
+        "label": "",
+        "kind": "generalization",
+        "source": "osinstance",
+        "target": "code",
+        "sourceLabel": "OSInstance",
+        "targetLabel": "Code",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "description": "OSInstance is a specialization of Code (UML generalization).",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "application-instance-specializes-code",
+        "name": "specializes",
+        "label": "",
+        "kind": "generalization",
+        "source": "application-instance",
+        "target": "code",
+        "sourceLabel": "ApplicationInstance",
+        "targetLabel": "Code",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "description": "ApplicationInstance is a specialization of Code (UML generalization).",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "software-vulnerability-specializes-vulnerability",
+        "name": "specializes",
+        "label": "",
+        "kind": "generalization",
+        "source": "software-vulnerability",
+        "target": "vulnerability",
+        "sourceLabel": "SoftwareVulnerability",
+        "targetLabel": "Vulnerability",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "description": "SoftwareVulnerability is a specialization of Vulnerability (UML generalization).",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "config-vulnerability-specializes-vulnerability",
+        "name": "specializes",
+        "label": "",
+        "kind": "generalization",
+        "source": "config-vulnerability",
+        "target": "vulnerability",
+        "sourceLabel": "ConfigVulnerability",
+        "targetLabel": "Vulnerability",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "description": "ConfigVulnerability is a specialization of Vulnerability (UML generalization).",
+        "core": false
+      }
+    },
+    {
+      "data": {
+        "id": "human-vulnerability-specializes-vulnerability",
+        "name": "specializes",
+        "label": "",
+        "kind": "generalization",
+        "source": "human-vulnerability",
+        "target": "vulnerability",
+        "sourceLabel": "HumanVulnerability",
+        "targetLabel": "Vulnerability",
+        "sourceCardinality": "",
+        "targetCardinality": "",
+        "cardinality": "",
+        "description": "HumanVulnerability is a specialization of Vulnerability (UML generalization).",
+        "core": false
       }
     }
   ]

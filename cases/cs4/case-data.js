@@ -1,5060 +1,4591 @@
 const caseData = {
   "metadata": {
     "id": "cs4",
-    "title": "CS4 — Case study 4 implementation",
-    "shortTitle": "Case study 4 implementation",
-    "description": "Interactive case-study implementation generated from the updated Draw.io model.",
-    "source": "metamodel_v2-case4.drawio.xml",
-    "layout": {
-      "minX": -660.0,
-      "minY": 30.0,
-      "maxX": 1480.0,
-      "maxY": 1270.0,
-      "width": 2380.0,
-      "height": 1480.0,
-      "padding": 120
-    }
+    "title": "CS4 — Attack against government data and services",
+    "shortTitle": "Attack against government data and services",
+    "description": "Inspired by MITRE ATT&CK Campaign C0038, attributed to the Iranian state-sponsored group HomeLand Justice, this case study models an attack against a government organization. The actor exploits a vulnerability of a public-facing SharePoint instance on N1 (TS1), installs a web shell (TS2), reaches the mail server (N2) to exfiltrate sensitive emails (TS3), and deploys ransomware on N1 (TS4). Hence, the attack compromises both confidentiality (BR1 and ASR1) and availability (BR2 and ASR3), exercising threat steps that target multiple security requirements.",
+    "references": [
+      "https://attack.mitre.org/campaigns/C0038/"
+    ],
+    "subtitle": "Instance of the metamodel (Supplementary Material, Section S4). Click a threat step to inspect its precondition and feasibility outcome.",
+    "source": "Supplementary Material, Section S4 (Figure and Table for CS4)",
+    "determinants": [
+      "D1",
+      "D2",
+      "D4",
+      "D6",
+      "D7"
+    ],
+    "patterns": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+    ],
+    "variant": {
+      "description": "The external exposure of N1 is not inventoried",
+      "affectedStep": "TS1 (T1190)",
+      "outcome": "Undetermined",
+      "explanation": "The inbound connection is missing within an incomplete part of the instance"
+    },
+    "steps": [
+      {
+        "step": "TS1",
+        "technique": "T1190",
+        "precondition": "An application instance whose version is in the range affected by a software vulnerability runs on a node targeted by an inbound connection on the application port",
+        "satisfyingEntities": "SharePoint instance, CVE-2019-0604, N1, inbound connection",
+        "original": "feasible",
+        "variant": "undetermined"
+      },
+      {
+        "step": "TS2",
+        "technique": "T1505.003",
+        "precondition": "Foothold on a node running a web server application instance",
+        "satisfyingEntities": "N1, SharePoint instance",
+        "original": "feasible",
+        "variant": "undetermined"
+      },
+      {
+        "step": "TS3",
+        "technique": "T1048.003",
+        "precondition": "Foothold on a node with an internal connection to the node hosting the targeted information, which has an outbound connection to the Internet",
+        "satisfyingEntities": "N1, connection N1→N2, N2, emails, outbound connection",
+        "original": "feasible",
+        "variant": "undetermined"
+      },
+      {
+        "step": "TS4",
+        "technique": "T1486",
+        "precondition": "Foothold on a node hosting the targeted information; no control countering the technique protects the node",
+        "satisfyingEntities": "N1, Data",
+        "original": "feasible",
+        "variant": "undetermined"
+      }
+    ]
   },
   "nodes": [
     {
       "data": {
-        "id": "Wo6s_1948o2_fHKdvt1y-1",
-        "name": "USA",
-        "label": "USA",
-        "metamodelEntity": "HomeCountry",
-        "originalMetamodelEntity": "HomeCountry",
-        "description": "USA is a case-study instance of the HomeCountry entity in the feasibility-oriented metamodel. It specializes the metamodel concept: HomeCountry is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "organization",
-        "submetamodelLabel": "Organization",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "5_aewu5AFsPlSYAPBgC2-1",
-            "name": "basedIn",
-            "label": "basedIn",
-            "source": "HZHTnUwxUhuAmBVm-COV-1",
-            "sourceLabel": "FourOrg",
-            "sourceCardinality": "1",
-            "target": "Wo6s_1948o2_fHKdvt1y-1",
-            "targetLabel": "USA",
-            "targetCardinality": "",
-            "cardinality": "Organization 1 —  HomeCountry",
-            "description": "FourOrg basedIn USA."
-          }
-        ],
-        "drawioId": "Wo6s_1948o2_fHKdvt1y-1",
-        "drawioPosition": {
-          "x": -190.0,
-          "y": 210.0
-        },
-        "drawioGeometry": {
-          "x": -250.0,
-          "y": 190.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 590.0,
-        "y": 300.0
-      }
-    },
-    {
-      "data": {
-        "id": "HZHTnUwxUhuAmBVm-COV-1",
-        "name": "FourOrg",
-        "label": "FourOrg",
+        "id": "cs4-org",
+        "name": "Government of Albania",
+        "label": "Government of Albania",
         "metamodelEntity": "Organization",
-        "originalMetamodelEntity": "Organization",
-        "description": "FourOrg is a case-study instance of the Organization entity in the feasibility-oriented metamodel. It specializes the metamodel concept: Organization is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
+        "description": "Government of Albania is an instance of the Organization entity. The administrative domain under analysis. It manages one or more infrastructures, defines the business requirements that must be guaranteed, operates in one or more economic sectors, and is based in at least one country.",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "organization",
         "submetamodelLabel": "Organization",
         "possibleSourcesOfInformation": [
-          "Organization registry and official website",
-          "Internal governance documents and organizational charts",
-          "CMDB or asset ownership records",
-          "Security interviews with business and IT owners"
+          "Organization registry",
+          "Internal governance documents",
+          "Organizational charts",
+          "Asset ownership records",
+          "Interviews with business and IT owners"
         ],
+        "attributes": [],
         "outgoingRelations": [
           {
-            "id": "5_aewu5AFsPlSYAPBgC2-1",
-            "name": "basedIn",
+            "id": "cs4-org-basedIn-al",
             "label": "basedIn",
-            "source": "HZHTnUwxUhuAmBVm-COV-1",
-            "sourceLabel": "FourOrg",
-            "sourceCardinality": "1",
-            "target": "Wo6s_1948o2_fHKdvt1y-1",
-            "targetLabel": "USA",
-            "targetCardinality": "",
-            "cardinality": "Organization 1 —  HomeCountry",
-            "description": "FourOrg basedIn USA."
-          },
-          {
-            "id": "5_aewu5AFsPlSYAPBgC2-4",
-            "name": "operatesIn",
-            "label": "operatesIn",
-            "source": "HZHTnUwxUhuAmBVm-COV-1",
-            "sourceLabel": "FourOrg",
-            "sourceCardinality": "",
-            "target": "5_aewu5AFsPlSYAPBgC2-3",
-            "targetLabel": "USA",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "FourOrg operatesIn USA."
-          },
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-39",
-            "name": "manages",
-            "label": "manages",
-            "source": "HZHTnUwxUhuAmBVm-COV-1",
-            "sourceLabel": "FourOrg",
-            "sourceCardinality": "1",
-            "target": "qzW-ANQ4cShhyDxj2iRk-38",
-            "targetLabel": "Prod-Infra",
+            "name": "basedIn",
+            "kind": "relationship",
+            "source": "cs4-org",
+            "target": "cs4-al",
+            "sourceLabel": "Government of Albania",
+            "targetLabel": "Albania",
+            "sourceMetamodelEntity": "Organization",
+            "targetMetamodelEntity": "HomeCountry",
+            "description": "Government of Albania basedIn Albania.",
+            "sourceCardinality": "1..*",
             "targetCardinality": "1..*",
-            "cardinality": "Organization 1 — 1..* Infrastructure",
-            "description": "FourOrg manages Prod-Infra."
+            "cardinality": "Organization 1..* — 1..* HomeCountry",
+            "metamodelRelationship": "Organization basedIn HomeCountry",
+            "matchedMetamodelRelationship": true
           },
           {
-            "id": "qVrTcyufrUnFQZm5Z7Rl-6",
-            "name": "hasBusinessRequirement",
+            "id": "cs4-org-operatesIn-gov",
+            "label": "operatesIn",
+            "name": "operatesIn",
+            "kind": "relationship",
+            "source": "cs4-org",
+            "target": "cs4-gov",
+            "sourceLabel": "Government of Albania",
+            "targetLabel": "Government",
+            "sourceMetamodelEntity": "Organization",
+            "targetMetamodelEntity": "Sector",
+            "description": "Government of Albania operatesIn Government.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Organization 0..* — 1..* Sector",
+            "metamodelRelationship": "Organization operatesIn Sector",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-org-hasBusinessRequirement-br1",
             "label": "hasBusinessRequirement",
-            "source": "HZHTnUwxUhuAmBVm-COV-1",
-            "sourceLabel": "FourOrg",
+            "name": "hasBusinessRequirement",
+            "kind": "relationship",
+            "source": "cs4-org",
+            "target": "cs4-br1",
+            "sourceLabel": "Government of Albania",
+            "targetLabel": "BR1: Sensitive data must remain secure",
+            "sourceMetamodelEntity": "Organization",
+            "targetMetamodelEntity": "BusinessRequirement",
+            "description": "Government of Albania hasBusinessRequirement BR1: Sensitive data must remain secure.",
             "sourceCardinality": "1",
-            "target": "qVrTcyufrUnFQZm5Z7Rl-5",
-            "targetLabel": "BR1: Organization's data must remain confidential",
             "targetCardinality": "1..*",
             "cardinality": "Organization 1 — 1..* BusinessRequirement",
-            "description": "FourOrg hasBusinessRequirement BR1: Organization's data must remain confidential."
+            "metamodelRelationship": "Organization hasBusinessRequirement BusinessRequirement",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-org-hasBusinessRequirement-br2",
+            "label": "hasBusinessRequirement",
+            "name": "hasBusinessRequirement",
+            "kind": "relationship",
+            "source": "cs4-org",
+            "target": "cs4-br2",
+            "sourceLabel": "Government of Albania",
+            "targetLabel": "BR2: Services and data must remain available 24/7",
+            "sourceMetamodelEntity": "Organization",
+            "targetMetamodelEntity": "BusinessRequirement",
+            "description": "Government of Albania hasBusinessRequirement BR2: Services and data must remain available 24/7.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Organization 1 — 1..* BusinessRequirement",
+            "metamodelRelationship": "Organization hasBusinessRequirement BusinessRequirement",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-org-manages-infra",
+            "label": "manages",
+            "name": "manages",
+            "kind": "relationship",
+            "source": "cs4-org",
+            "target": "cs4-infra",
+            "sourceLabel": "Government of Albania",
+            "targetLabel": "Service Infra",
+            "sourceMetamodelEntity": "Organization",
+            "targetMetamodelEntity": "Infrastructure",
+            "description": "Government of Albania manages Service Infra.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Organization 1 — 1..* Infrastructure",
+            "metamodelRelationship": "Organization manages Infrastructure",
+            "matchedMetamodelRelationship": true
           }
         ],
-        "incomingRelations": [],
-        "drawioId": "HZHTnUwxUhuAmBVm-COV-1",
-        "drawioPosition": {
-          "x": -70.0,
-          "y": 80.0
-        },
-        "drawioGeometry": {
-          "x": -130.0,
-          "y": 60.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40,
-        "textMaxWidth": 108.0
+        "incomingRelations": []
       },
       "position": {
-        "x": 710.0,
-        "y": 170.0
+        "x": 848.8,
+        "y": -1122.2
       }
     },
     {
       "data": {
-        "id": "5_aewu5AFsPlSYAPBgC2-3",
-        "name": "USA",
-        "label": "USA",
+        "id": "cs4-al",
+        "name": "Albania",
+        "label": "Albania",
         "metamodelEntity": "HomeCountry",
-        "originalMetamodelEntity": "HomeCountry",
-        "description": "USA is a case-study instance of the HomeCountry entity in the feasibility-oriented metamodel. It specializes the metamodel concept: HomeCountry is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
+        "description": "Albania is an instance of the HomeCountry entity. Country in which the organization is based (e.g., the UK). Matched against the countries targeted by a campaign to assess campaign relevance.",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
         "submetamodel": "organization",
         "submetamodelLabel": "Organization",
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
+          "ISO 3166 country codes",
+          "Official institutional sources. The basedIn relation of the organization is instance-specific and can be derived from official company records and regulatory filings"
         ],
+        "attributes": [],
         "outgoingRelations": [],
         "incomingRelations": [
           {
-            "id": "5_aewu5AFsPlSYAPBgC2-4",
-            "name": "operatesIn",
+            "id": "cs4-org-basedIn-al",
+            "label": "basedIn",
+            "name": "basedIn",
+            "kind": "relationship",
+            "source": "cs4-org",
+            "target": "cs4-al",
+            "sourceLabel": "Government of Albania",
+            "targetLabel": "Albania",
+            "sourceMetamodelEntity": "Organization",
+            "targetMetamodelEntity": "HomeCountry",
+            "description": "Government of Albania basedIn Albania.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Organization 1..* — 1..* HomeCountry",
+            "metamodelRelationship": "Organization basedIn HomeCountry",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-camp-targets-al",
+            "label": "targets",
+            "name": "targets",
+            "kind": "relationship",
+            "source": "cs4-camp",
+            "target": "cs4-al",
+            "sourceLabel": "Campaign against the Albanian government",
+            "targetLabel": "Albania",
+            "sourceMetamodelEntity": "Campaign",
+            "targetMetamodelEntity": "HomeCountry",
+            "description": "Campaign against the Albanian government targets Albania.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "Campaign 0..* — 0..* HomeCountry",
+            "metamodelRelationship": "Campaign targets HomeCountry",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 663.4,
+        "y": -959.1
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-gov",
+        "name": "Government",
+        "label": "Government",
+        "metamodelEntity": "Sector",
+        "description": "Government is an instance of the Sector entity. Economic sector in which the organization operates (e.g., defense, finance). Matched against the sectors on which a campaign focuses to assess campaign relevance (determinant D1).",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "possibleSourcesOfInformation": [
+          "NACE, NAICS, or SIC taxonomies",
+          "Sector reports",
+          "Regulatory guidance",
+          "CTI reports about sector targeting",
+          "ISAC or CERT advisories"
+        ],
+        "attributes": [],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "cs4-org-operatesIn-gov",
             "label": "operatesIn",
-            "source": "HZHTnUwxUhuAmBVm-COV-1",
-            "sourceLabel": "FourOrg",
-            "sourceCardinality": "",
-            "target": "5_aewu5AFsPlSYAPBgC2-3",
-            "targetLabel": "USA",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "FourOrg operatesIn USA."
-          }
-        ],
-        "drawioId": "5_aewu5AFsPlSYAPBgC2-3",
-        "drawioPosition": {
-          "x": 90.0,
-          "y": 160.0
-        },
-        "drawioGeometry": {
-          "x": 30.0,
-          "y": 140.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 870.0,
-        "y": 250.0
-      }
-    },
-    {
-      "data": {
-        "id": "LVuWc9dPByfjlFdt02Zd-1",
-        "name": "APT29",
-        "label": "APT29",
-        "metamodelEntity": "ThreatActor",
-        "originalMetamodelEntity": "Threat Source",
-        "description": "APT29 is a case-study instance of the Threat Source entity in the feasibility-oriented metamodel. It specializes the metamodel concept: ThreatSource is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "-MfVsttqaDO7kn--14NE-2",
-            "name": "alias",
-            "label": "alias",
-            "source": "LVuWc9dPByfjlFdt02Zd-1",
-            "sourceLabel": "APT29",
+            "name": "operatesIn",
+            "kind": "relationship",
+            "source": "cs4-org",
+            "target": "cs4-gov",
+            "sourceLabel": "Government of Albania",
+            "targetLabel": "Government",
+            "sourceMetamodelEntity": "Organization",
+            "targetMetamodelEntity": "Sector",
+            "description": "Government of Albania operatesIn Government.",
             "sourceCardinality": "0..*",
-            "target": "-MfVsttqaDO7kn--14NE-1",
-            "targetLabel": "CozyBear",
-            "targetCardinality": "",
-            "cardinality": "ThreatActor 0..* —  ThreatActor",
-            "description": "APT29 alias CozyBear."
-          },
-          {
-            "id": "-MfVsttqaDO7kn--14NE-5",
-            "name": "alias",
-            "label": "alias",
-            "source": "LVuWc9dPByfjlFdt02Zd-1",
-            "sourceLabel": "APT29",
-            "sourceCardinality": "0..*",
-            "target": "-MfVsttqaDO7kn--14NE-4",
-            "targetLabel": "YTTRIUM",
-            "targetCardinality": "",
-            "cardinality": "ThreatActor 0..* —  ThreatActor",
-            "description": "APT29 alias YTTRIUM."
-          },
-          {
-            "id": "dCjMzqmgwiT5h25rW3wv-1",
-            "name": "relatedTo",
-            "label": "relatedTo",
-            "source": "LVuWc9dPByfjlFdt02Zd-1",
-            "sourceLabel": "APT29",
-            "sourceCardinality": "1..*",
-            "target": "-MfVsttqaDO7kn--14NE-9",
-            "targetLabel": "Russia's SVR",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatActor 1..* — 0..* Adversary",
-            "description": "APT29 relatedTo Russia's SVR."
-          },
-          {
-            "id": "xuD4CoUZLWJXzUS_sh0j-3",
-            "name": "initiates",
-            "label": "initiates",
-            "source": "LVuWc9dPByfjlFdt02Zd-1",
-            "sourceLabel": "APT29",
-            "sourceCardinality": "1",
-            "target": "xuD4CoUZLWJXzUS_sh0j-2",
-            "targetLabel": "Spearphishing Attack",
-            "targetCardinality": "1",
-            "cardinality": "ThreatActor 1 — 1 Threat",
-            "description": "APT29 initiates Spearphishing Attack."
-          }
-        ],
-        "incomingRelations": [],
-        "drawioId": "LVuWc9dPByfjlFdt02Zd-1",
-        "drawioPosition": {
-          "x": 950.0,
-          "y": 90.0
-        },
-        "drawioGeometry": {
-          "x": 890.0,
-          "y": 70.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1730.0,
-        "y": 180.0
-      }
-    },
-    {
-      "data": {
-        "id": "-MfVsttqaDO7kn--14NE-1",
-        "name": "CozyBear",
-        "label": "CozyBear",
-        "metamodelEntity": "ThreatActor",
-        "originalMetamodelEntity": "Threat Source",
-        "description": "CozyBear is a case-study instance of the Threat Source entity in the feasibility-oriented metamodel. It specializes the metamodel concept: ThreatSource is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "-MfVsttqaDO7kn--14NE-2",
-            "name": "alias",
-            "label": "alias",
-            "source": "LVuWc9dPByfjlFdt02Zd-1",
-            "sourceLabel": "APT29",
-            "sourceCardinality": "0..*",
-            "target": "-MfVsttqaDO7kn--14NE-1",
-            "targetLabel": "CozyBear",
-            "targetCardinality": "",
-            "cardinality": "ThreatActor 0..* —  ThreatActor",
-            "description": "APT29 alias CozyBear."
-          },
-          {
-            "id": "-MfVsttqaDO7kn--14NE-7",
-            "name": "alias",
-            "label": "alias",
-            "source": "-MfVsttqaDO7kn--14NE-4",
-            "sourceLabel": "YTTRIUM",
-            "sourceCardinality": "0..*",
-            "target": "-MfVsttqaDO7kn--14NE-1",
-            "targetLabel": "CozyBear",
-            "targetCardinality": "",
-            "cardinality": "ThreatActor 0..* —  ThreatActor",
-            "description": "YTTRIUM alias CozyBear."
-          }
-        ],
-        "drawioId": "-MfVsttqaDO7kn--14NE-1",
-        "drawioPosition": {
-          "x": 770.0,
-          "y": 50.0
-        },
-        "drawioGeometry": {
-          "x": 710.0,
-          "y": 30.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1550.0,
-        "y": 140.0
-      }
-    },
-    {
-      "data": {
-        "id": "-MfVsttqaDO7kn--14NE-4",
-        "name": "YTTRIUM",
-        "label": "YTTRIUM",
-        "metamodelEntity": "ThreatActor",
-        "originalMetamodelEntity": "Threat Source",
-        "description": "YTTRIUM is a case-study instance of the Threat Source entity in the feasibility-oriented metamodel. It specializes the metamodel concept: ThreatSource is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "-MfVsttqaDO7kn--14NE-7",
-            "name": "alias",
-            "label": "alias",
-            "source": "-MfVsttqaDO7kn--14NE-4",
-            "sourceLabel": "YTTRIUM",
-            "sourceCardinality": "0..*",
-            "target": "-MfVsttqaDO7kn--14NE-1",
-            "targetLabel": "CozyBear",
-            "targetCardinality": "",
-            "cardinality": "ThreatActor 0..* —  ThreatActor",
-            "description": "YTTRIUM alias CozyBear."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "-MfVsttqaDO7kn--14NE-5",
-            "name": "alias",
-            "label": "alias",
-            "source": "LVuWc9dPByfjlFdt02Zd-1",
-            "sourceLabel": "APT29",
-            "sourceCardinality": "0..*",
-            "target": "-MfVsttqaDO7kn--14NE-4",
-            "targetLabel": "YTTRIUM",
-            "targetCardinality": "",
-            "cardinality": "ThreatActor 0..* —  ThreatActor",
-            "description": "APT29 alias YTTRIUM."
-          }
-        ],
-        "drawioId": "-MfVsttqaDO7kn--14NE-4",
-        "drawioPosition": {
-          "x": 780.0,
-          "y": 170.0
-        },
-        "drawioGeometry": {
-          "x": 720.0,
-          "y": 150.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1560.0,
-        "y": 260.0
-      }
-    },
-    {
-      "data": {
-        "id": "-MfVsttqaDO7kn--14NE-9",
-        "name": "Russia's SVR",
-        "label": "Russia's SVR",
-        "metamodelEntity": "Adversary",
-        "originalMetamodelEntity": "Adversary",
-        "description": "Russia's SVR is a case-study instance of the Adversary entity in the feasibility-oriented metamodel. It specializes the metamodel concept: Adversary is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "dCjMzqmgwiT5h25rW3wv-4",
-            "name": "hasAdversaryType",
-            "label": "hasAdversaryType",
-            "source": "-MfVsttqaDO7kn--14NE-9",
-            "sourceLabel": "Russia's SVR",
-            "sourceCardinality": "1..*",
-            "target": "dCjMzqmgwiT5h25rW3wv-3",
-            "targetLabel": "Nation State",
-            "targetCardinality": "1",
-            "cardinality": "Adversary 1..* — 1 AdversaryType",
-            "description": "Russia's SVR hasAdversaryType Nation State."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "dCjMzqmgwiT5h25rW3wv-1",
-            "name": "relatedTo",
-            "label": "relatedTo",
-            "source": "LVuWc9dPByfjlFdt02Zd-1",
-            "sourceLabel": "APT29",
-            "sourceCardinality": "1..*",
-            "target": "-MfVsttqaDO7kn--14NE-9",
-            "targetLabel": "Russia's SVR",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatActor 1..* — 0..* Adversary",
-            "description": "APT29 relatedTo Russia's SVR."
-          }
-        ],
-        "drawioId": "-MfVsttqaDO7kn--14NE-9",
-        "drawioPosition": {
-          "x": 1160.0,
-          "y": 90.0
-        },
-        "drawioGeometry": {
-          "x": 1100.0,
-          "y": 70.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1940.0,
-        "y": 180.0
-      }
-    },
-    {
-      "data": {
-        "id": "dCjMzqmgwiT5h25rW3wv-3",
-        "name": "Nation State",
-        "label": "Nation State",
-        "metamodelEntity": "AdversaryType",
-        "originalMetamodelEntity": "AdversaryType",
-        "description": "Nation State is a case-study instance of the AdversaryType entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AdversaryType is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "dCjMzqmgwiT5h25rW3wv-4",
-            "name": "hasAdversaryType",
-            "label": "hasAdversaryType",
-            "source": "-MfVsttqaDO7kn--14NE-9",
-            "sourceLabel": "Russia's SVR",
-            "sourceCardinality": "1..*",
-            "target": "dCjMzqmgwiT5h25rW3wv-3",
-            "targetLabel": "Nation State",
-            "targetCardinality": "1",
-            "cardinality": "Adversary 1..* — 1 AdversaryType",
-            "description": "Russia's SVR hasAdversaryType Nation State."
-          }
-        ],
-        "drawioId": "dCjMzqmgwiT5h25rW3wv-3",
-        "drawioPosition": {
-          "x": 1160.0,
-          "y": 170.0
-        },
-        "drawioGeometry": {
-          "x": 1100.0,
-          "y": 150.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1940.0,
-        "y": 260.0
-      }
-    },
-    {
-      "data": {
-        "id": "xuD4CoUZLWJXzUS_sh0j-2",
-        "name": "Spearphishing Attack",
-        "label": "Spearphishing Attack",
-        "metamodelEntity": "Threat",
-        "originalMetamodelEntity": "Threat Event",
-        "description": "Spearphishing Attack is a case-study instance of the Threat Event entity in the feasibility-oriented metamodel. It specializes the metamodel concept: ThreatEvent is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Incident timelines and case-management systems",
-          "SIEM and EDR event records",
-          "CTI reports describing observed activity",
-          "Forensic investigation notes"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "5p-efhzWygpeI9_lYFaW-3",
-            "name": "startsWith",
-            "label": "startsWith",
-            "source": "xuD4CoUZLWJXzUS_sh0j-2",
-            "sourceLabel": "Spearphishing Attack",
-            "sourceCardinality": "",
-            "target": "5p-efhzWygpeI9_lYFaW-2",
-            "targetLabel": "AS1: Spearphishing mimicking Onedrive",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "Spearphishing Attack startsWith AS1: Spearphishing mimicking Onedrive."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "xuD4CoUZLWJXzUS_sh0j-3",
-            "name": "initiates",
-            "label": "initiates",
-            "source": "LVuWc9dPByfjlFdt02Zd-1",
-            "sourceLabel": "APT29",
-            "sourceCardinality": "1",
-            "target": "xuD4CoUZLWJXzUS_sh0j-2",
-            "targetLabel": "Spearphishing Attack",
-            "targetCardinality": "1",
-            "cardinality": "ThreatActor 1 — 1 Threat",
-            "description": "APT29 initiates Spearphishing Attack."
-          }
-        ],
-        "drawioId": "xuD4CoUZLWJXzUS_sh0j-2",
-        "drawioPosition": {
-          "x": 950.0,
-          "y": 215.0
-        },
-        "drawioGeometry": {
-          "x": 890.0,
-          "y": 190.0,
-          "width": 120.0,
-          "height": 50.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1730.0,
-        "y": 305.0
-      }
-    },
-    {
-      "data": {
-        "id": "5p-efhzWygpeI9_lYFaW-2",
-        "name": "AS1: Spearphishing mimicking Onedrive",
-        "label": "AS1: Spearphishing mimicking Onedrive",
-        "metamodelEntity": "ThreatStep",
-        "originalMetamodelEntity": "AttackStepItem",
-        "description": "AS1: Spearphishing mimicking Onedrive is a case-study instance of the AttackStepItem entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "MH3u3nxTp3A76fCaIXuf-2",
-            "name": "refersTo",
-            "label": "refersTo",
-            "source": "5p-efhzWygpeI9_lYFaW-2",
-            "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
-            "sourceCardinality": "",
-            "target": "MH3u3nxTp3A76fCaIXuf-1",
-            "targetLabel": "Spearphishing",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS1: Spearphishing mimicking Onedrive refersTo Spearphishing."
-          },
-          {
-            "id": "QWGctnTdT4-Q2VtuhLHI-3",
-            "name": "implements",
-            "label": "implements",
-            "source": "5p-efhzWygpeI9_lYFaW-2",
-            "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
-            "sourceCardinality": "1..*",
-            "target": "QWGctnTdT4-Q2VtuhLHI-2",
-            "targetLabel": "T1566.003",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "AS1: Spearphishing mimicking Onedrive implements T1566.003."
-          },
-          {
-            "id": "P7PCyI3RzNPrK-RiMjAq-3",
-            "name": "followedBy",
-            "label": "followedBy",
-            "source": "5p-efhzWygpeI9_lYFaW-2",
-            "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
-            "sourceCardinality": "0..*",
-            "target": "P7PCyI3RzNPrK-RiMjAq-2",
-            "targetLabel": "AS2: Redirect to compromised website",
-            "targetCardinality": "",
-            "cardinality": "ThreatStep 0..* —  ThreatStep",
-            "description": "AS1: Spearphishing mimicking Onedrive followedBy AS2: Redirect to compromised website."
-          },
-          {
-            "id": "lRILMvQgxyY53MFmug6h-3",
-            "name": "exploits",
-            "label": "exploits",
-            "source": "5p-efhzWygpeI9_lYFaW-2",
-            "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
-            "sourceCardinality": "",
-            "target": "lRILMvQgxyY53MFmug6h-7",
-            "targetLabel": "Prone to Phishing",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS1: Spearphishing mimicking Onedrive exploits Prone to Phishing."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "5p-efhzWygpeI9_lYFaW-3",
-            "name": "startsWith",
-            "label": "startsWith",
-            "source": "xuD4CoUZLWJXzUS_sh0j-2",
-            "sourceLabel": "Spearphishing Attack",
-            "sourceCardinality": "",
-            "target": "5p-efhzWygpeI9_lYFaW-2",
-            "targetLabel": "AS1: Spearphishing mimicking Onedrive",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "Spearphishing Attack startsWith AS1: Spearphishing mimicking Onedrive."
-          }
-        ],
-        "drawioId": "5p-efhzWygpeI9_lYFaW-2",
-        "drawioPosition": {
-          "x": 950.0,
-          "y": 310.0
-        },
-        "drawioGeometry": {
-          "x": 890.0,
-          "y": 280.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1730.0,
-        "y": 400.0
-      }
-    },
-    {
-      "data": {
-        "id": "MH3u3nxTp3A76fCaIXuf-1",
-        "name": "Spearphishing",
-        "label": "Spearphishing",
-        "metamodelEntity": "AttackStep",
-        "originalMetamodelEntity": "AttackStep",
-        "description": "Spearphishing is a case-study instance of the AttackStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStep is represented in the case-study implementation.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "Internal inventories and authoritative repositories",
-          "Interviews with system, asset, or process owners"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "MH3u3nxTp3A76fCaIXuf-2",
-            "name": "refersTo",
-            "label": "refersTo",
-            "source": "5p-efhzWygpeI9_lYFaW-2",
-            "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
-            "sourceCardinality": "",
-            "target": "MH3u3nxTp3A76fCaIXuf-1",
-            "targetLabel": "Spearphishing",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS1: Spearphishing mimicking Onedrive refersTo Spearphishing."
-          }
-        ],
-        "drawioId": "MH3u3nxTp3A76fCaIXuf-1",
-        "drawioPosition": {
-          "x": 720.0,
-          "y": 310.0
-        },
-        "drawioGeometry": {
-          "x": 660.0,
-          "y": 285.0,
-          "width": 120.0,
-          "height": 50.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1500.0,
-        "y": 400.0
-      }
-    },
-    {
-      "data": {
-        "id": "QWGctnTdT4-Q2VtuhLHI-2",
-        "name": "T1566.003",
-        "label": "T1566.003",
-        "metamodelEntity": "TTP",
-        "originalMetamodelEntity": "TTP",
-        "description": "T1566.003 is a case-study instance of the TTP entity in the feasibility-oriented metamodel. It specializes the metamodel concept: TTP is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "lRILMvQgxyY53MFmug6h-1",
-            "name": "exploitsVulnerability",
-            "label": "exploitsVulnerability",
-            "source": "QWGctnTdT4-Q2VtuhLHI-2",
-            "sourceLabel": "T1566.003",
-            "sourceCardinality": "",
-            "target": "lRILMvQgxyY53MFmug6h-7",
-            "targetLabel": "Prone to Phishing",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "T1566.003 exploitsVulnerability Prone to Phishing."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "QWGctnTdT4-Q2VtuhLHI-3",
-            "name": "implements",
-            "label": "implements",
-            "source": "5p-efhzWygpeI9_lYFaW-2",
-            "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
-            "sourceCardinality": "1..*",
-            "target": "QWGctnTdT4-Q2VtuhLHI-2",
-            "targetLabel": "T1566.003",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "AS1: Spearphishing mimicking Onedrive implements T1566.003."
-          }
-        ],
-        "drawioId": "QWGctnTdT4-Q2VtuhLHI-2",
-        "drawioPosition": {
-          "x": 1125.0,
-          "y": 310.0
-        },
-        "drawioGeometry": {
-          "x": 1090.0,
-          "y": 285.0,
-          "width": 70.0,
-          "height": 50.0
-        },
-        "layoutWidth": 110,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 98
-      },
-      "position": {
-        "x": 1905.0,
-        "y": 400.0
-      }
-    },
-    {
-      "data": {
-        "id": "P7PCyI3RzNPrK-RiMjAq-2",
-        "name": "AS2: Redirect to compromised website",
-        "label": "AS2: Redirect to compromised website",
-        "metamodelEntity": "ThreatStep",
-        "originalMetamodelEntity": "AttackStepItem",
-        "description": "AS2: Redirect to compromised website is a case-study instance of the AttackStepItem entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "P7PCyI3RzNPrK-RiMjAq-10",
-            "name": "refersTo",
-            "label": "refersTo",
-            "source": "P7PCyI3RzNPrK-RiMjAq-2",
-            "sourceLabel": "AS2: Redirect to compromised website",
-            "sourceCardinality": "",
-            "target": "P7PCyI3RzNPrK-RiMjAq-9",
-            "targetLabel": "Use of compromised website",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS2: Redirect to compromised website refersTo Use of compromised website."
-          },
-          {
-            "id": "gcXcCobT5xsXrkAcETY5-1",
-            "name": "exploits",
-            "label": "exploits",
-            "source": "P7PCyI3RzNPrK-RiMjAq-2",
-            "sourceLabel": "AS2: Redirect to compromised website",
-            "sourceCardinality": "",
-            "target": "lRILMvQgxyY53MFmug6h-7",
-            "targetLabel": "Prone to Phishing",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS2: Redirect to compromised website exploits Prone to Phishing."
-          },
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-4",
-            "name": "followedBy",
-            "label": "followedBy",
-            "source": "P7PCyI3RzNPrK-RiMjAq-2",
-            "sourceLabel": "AS2: Redirect to compromised website",
-            "sourceCardinality": "0..*",
-            "target": "Hs5jixxFsbNwWR-Au2Cb-3",
-            "targetLabel": "AS3: Download and Execute Malicious ZIP",
-            "targetCardinality": "",
-            "cardinality": "ThreatStep 0..* —  ThreatStep",
-            "description": "AS2: Redirect to compromised website followedBy AS3: Download and Execute Malicious ZIP."
-          },
-          {
-            "id": "P7PCyI3RzNPrK-RiMjAq-6",
-            "name": "implements",
-            "label": "implements",
-            "source": "P7PCyI3RzNPrK-RiMjAq-2",
-            "sourceLabel": "AS2: Redirect to compromised website",
-            "sourceCardinality": "1..*",
-            "target": "P7PCyI3RzNPrK-RiMjAq-8",
-            "targetLabel": "T1584.001",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "AS2: Redirect to compromised website implements T1584.001."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "P7PCyI3RzNPrK-RiMjAq-3",
-            "name": "followedBy",
-            "label": "followedBy",
-            "source": "5p-efhzWygpeI9_lYFaW-2",
-            "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
-            "sourceCardinality": "0..*",
-            "target": "P7PCyI3RzNPrK-RiMjAq-2",
-            "targetLabel": "AS2: Redirect to compromised website",
-            "targetCardinality": "",
-            "cardinality": "ThreatStep 0..* —  ThreatStep",
-            "description": "AS1: Spearphishing mimicking Onedrive followedBy AS2: Redirect to compromised website."
-          }
-        ],
-        "drawioId": "P7PCyI3RzNPrK-RiMjAq-2",
-        "drawioPosition": {
-          "x": 950.0,
-          "y": 450.0
-        },
-        "drawioGeometry": {
-          "x": 890.0,
-          "y": 420.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1730.0,
-        "y": 540.0
-      }
-    },
-    {
-      "data": {
-        "id": "P7PCyI3RzNPrK-RiMjAq-8",
-        "name": "T1584.001",
-        "label": "T1584.001",
-        "metamodelEntity": "TTP",
-        "originalMetamodelEntity": "TTP",
-        "description": "T1584.001 is a case-study instance of the TTP entity in the feasibility-oriented metamodel. It specializes the metamodel concept: TTP is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-1",
-            "name": "exploitsVulnerability",
-            "label": "exploitsVulnerability",
-            "source": "P7PCyI3RzNPrK-RiMjAq-8",
-            "sourceLabel": "T1584.001",
-            "sourceCardinality": "",
-            "target": "lRILMvQgxyY53MFmug6h-7",
-            "targetLabel": "Prone to Phishing",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "T1584.001 exploitsVulnerability Prone to Phishing."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "P7PCyI3RzNPrK-RiMjAq-6",
-            "name": "implements",
-            "label": "implements",
-            "source": "P7PCyI3RzNPrK-RiMjAq-2",
-            "sourceLabel": "AS2: Redirect to compromised website",
-            "sourceCardinality": "1..*",
-            "target": "P7PCyI3RzNPrK-RiMjAq-8",
-            "targetLabel": "T1584.001",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "AS2: Redirect to compromised website implements T1584.001."
-          }
-        ],
-        "drawioId": "P7PCyI3RzNPrK-RiMjAq-8",
-        "drawioPosition": {
-          "x": 1135.0,
-          "y": 450.0
-        },
-        "drawioGeometry": {
-          "x": 1100.0,
-          "y": 425.0,
-          "width": 70.0,
-          "height": 50.0
-        },
-        "layoutWidth": 110,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 98
-      },
-      "position": {
-        "x": 1915.0,
-        "y": 540.0
-      }
-    },
-    {
-      "data": {
-        "id": "P7PCyI3RzNPrK-RiMjAq-9",
-        "name": "Use of compromised website",
-        "label": "Use of compromised website",
-        "metamodelEntity": "AttackStep",
-        "originalMetamodelEntity": "AttackStep",
-        "description": "Use of compromised website is a case-study instance of the AttackStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStep is represented in the case-study implementation.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "Internal inventories and authoritative repositories",
-          "Interviews with system, asset, or process owners"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "P7PCyI3RzNPrK-RiMjAq-10",
-            "name": "refersTo",
-            "label": "refersTo",
-            "source": "P7PCyI3RzNPrK-RiMjAq-2",
-            "sourceLabel": "AS2: Redirect to compromised website",
-            "sourceCardinality": "",
-            "target": "P7PCyI3RzNPrK-RiMjAq-9",
-            "targetLabel": "Use of compromised website",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS2: Redirect to compromised website refersTo Use of compromised website."
-          }
-        ],
-        "drawioId": "P7PCyI3RzNPrK-RiMjAq-9",
-        "drawioPosition": {
-          "x": 715.0,
-          "y": 445.0
-        },
-        "drawioGeometry": {
-          "x": 650.0,
-          "y": 420.0,
-          "width": 130.0,
-          "height": 50.0
-        },
-        "layoutWidth": 130.0,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 118.0
-      },
-      "position": {
-        "x": 1495.0,
-        "y": 535.0
-      }
-    },
-    {
-      "data": {
-        "id": "1cakm77nuum5QVv6bJuu-3",
-        "name": "U1: Employee 1",
-        "label": "U1: Employee 1",
-        "metamodelEntity": "User",
-        "originalMetamodelEntity": "User",
-        "description": "U1: Employee 1 is a case-study instance of the User entity in the feasibility-oriented metamodel. It specializes the metamodel concept: User is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
-        "informationClass": "instance-specific",
-        "informationClassLabel": "Instance specific",
-        "submetamodel": "infrastructure",
-        "submetamodelLabel": "Infrastructure",
-        "possibleSourcesOfInformation": [
-          "Organizational documentation, policies, and business requirement catalogues",
-          "Asset inventory, CMDB, IAM directory, network inventory, and architecture diagrams",
-          "Configuration management, vulnerability scanning, EDR/SIEM inventory, and cloud-management exports",
-          "Interviews, questionnaires, and manual assessment of the target organization"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "1cakm77nuum5QVv6bJuu-1",
-            "name": "hasAccessTo",
-            "label": "hasAccessTo",
-            "source": "1cakm77nuum5QVv6bJuu-3",
-            "sourceLabel": "U1: Employee 1",
-            "sourceCardinality": "",
-            "target": "1cakm77nuum5QVv6bJuu-6",
-            "targetLabel": "N1: Workstation",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "U1: Employee 1 hasAccessTo N1: Workstation."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "lRILMvQgxyY53MFmug6h-5",
-            "name": "affectsUser",
-            "label": "affectsUser",
-            "source": "lRILMvQgxyY53MFmug6h-7",
-            "sourceLabel": "Prone to Phishing",
-            "sourceCardinality": "0..*",
-            "target": "1cakm77nuum5QVv6bJuu-3",
-            "targetLabel": "U1: Employee 1",
-            "targetCardinality": "0..*",
-            "cardinality": "HumanVulnerability 0..* — 0..* User",
-            "description": "Prone to Phishing affectsUser U1: Employee 1."
-          },
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-41",
-            "name": "usedBy",
-            "label": "usedBy",
-            "source": "qzW-ANQ4cShhyDxj2iRk-38",
-            "sourceLabel": "Prod-Infra",
-            "sourceCardinality": "1",
-            "target": "1cakm77nuum5QVv6bJuu-3",
-            "targetLabel": "U1: Employee 1",
             "targetCardinality": "1..*",
-            "cardinality": "Infrastructure 1 — 1..* User",
-            "description": "Prod-Infra usedBy U1: Employee 1."
-          }
-        ],
-        "drawioId": "1cakm77nuum5QVv6bJuu-3",
-        "drawioPosition": {
-          "x": 390.0,
-          "y": 317.5
-        },
-        "drawioGeometry": {
-          "x": 320.0,
-          "y": 295.0,
-          "width": 140.0,
-          "height": 45.0
-        },
-        "layoutWidth": 140.0,
-        "layoutHeight": 45.0,
-        "textMaxWidth": 128.0
-      },
-      "position": {
-        "x": 1170.0,
-        "y": 407.5
-      }
-    },
-    {
-      "data": {
-        "id": "1cakm77nuum5QVv6bJuu-6",
-        "name": "N1: Workstation",
-        "label": "N1: Workstation",
-        "metamodelEntity": "Node",
-        "originalMetamodelEntity": "Node",
-        "description": "N1: Workstation is a case-study instance of the Node entity in the feasibility-oriented metamodel. It specializes the metamodel concept: Node is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
-        "informationClass": "instance-specific",
-        "informationClassLabel": "Instance specific",
-        "submetamodel": "infrastructure",
-        "submetamodelLabel": "Infrastructure",
-        "possibleSourcesOfInformation": [
-          "CMDB and asset inventory",
-          "Network discovery scans",
-          "Endpoint management or EDR inventory",
-          "Infrastructure-as-code and cloud asset exports"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "1cakm77nuum5QVv6bJuu-4",
-            "name": "hasNodeType",
-            "label": "hasNodeType",
-            "source": "1cakm77nuum5QVv6bJuu-6",
-            "sourceLabel": "N1: Workstation",
-            "sourceCardinality": "1..*",
-            "target": "1cakm77nuum5QVv6bJuu-7",
-            "targetLabel": "Desktop Computer",
-            "targetCardinality": "1",
-            "cardinality": "Node 1..* — 1 NodeType",
-            "description": "N1: Workstation hasNodeType Desktop Computer."
+            "cardinality": "Organization 0..* — 1..* Sector",
+            "metamodelRelationship": "Organization operatesIn Sector",
+            "matchedMetamodelRelationship": true
           },
           {
-            "id": "WG_jXR4R0mnxslE-pLWJ-2",
-            "name": "hostsResource",
-            "label": "hostsResource",
-            "source": "1cakm77nuum5QVv6bJuu-6",
-            "sourceLabel": "N1: Workstation",
-            "sourceCardinality": "",
-            "target": "QCLqYGuow9h_xnNMhb7T-2",
-            "targetLabel": "Project Data",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "N1: Workstation hostsResource Project Data."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "1cakm77nuum5QVv6bJuu-1",
-            "name": "hasAccessTo",
-            "label": "hasAccessTo",
-            "source": "1cakm77nuum5QVv6bJuu-3",
-            "sourceLabel": "U1: Employee 1",
-            "sourceCardinality": "",
-            "target": "1cakm77nuum5QVv6bJuu-6",
-            "targetLabel": "N1: Workstation",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "U1: Employee 1 hasAccessTo N1: Workstation."
-          },
-          {
-            "id": "qVrTcyufrUnFQZm5Z7Rl-3",
-            "name": "madeBy",
-            "label": "madeBy",
-            "source": "qzW-ANQ4cShhyDxj2iRk-38",
-            "sourceLabel": "Prod-Infra",
-            "sourceCardinality": "1",
-            "target": "1cakm77nuum5QVv6bJuu-6",
-            "targetLabel": "N1: Workstation",
-            "targetCardinality": "1..*",
-            "cardinality": "Infrastructure 1 — 1..* Node",
-            "description": "Prod-Infra madeBy N1: Workstation."
-          }
-        ],
-        "drawioId": "1cakm77nuum5QVv6bJuu-6",
-        "drawioPosition": {
-          "x": 290.0,
-          "y": 467.5
-        },
-        "drawioGeometry": {
-          "x": 220.0,
-          "y": 445.0,
-          "width": 140.0,
-          "height": 45.0
-        },
-        "layoutWidth": 140.0,
-        "layoutHeight": 45.0,
-        "textMaxWidth": 128.0
-      },
-      "position": {
-        "x": 1070.0,
-        "y": 557.5
-      }
-    },
-    {
-      "data": {
-        "id": "1cakm77nuum5QVv6bJuu-7",
-        "name": "Desktop Computer",
-        "label": "Desktop Computer",
-        "metamodelEntity": "NodeType",
-        "originalMetamodelEntity": "NodeType",
-        "description": "Desktop Computer is a case-study instance of the NodeType entity in the feasibility-oriented metamodel. It specializes the metamodel concept: NodeType is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "infrastructure",
-        "submetamodelLabel": "Infrastructure",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "1cakm77nuum5QVv6bJuu-4",
-            "name": "hasNodeType",
-            "label": "hasNodeType",
-            "source": "1cakm77nuum5QVv6bJuu-6",
-            "sourceLabel": "N1: Workstation",
-            "sourceCardinality": "1..*",
-            "target": "1cakm77nuum5QVv6bJuu-7",
-            "targetLabel": "Desktop Computer",
-            "targetCardinality": "1",
-            "cardinality": "Node 1..* — 1 NodeType",
-            "description": "N1: Workstation hasNodeType Desktop Computer."
-          }
-        ],
-        "drawioId": "1cakm77nuum5QVv6bJuu-7",
-        "drawioPosition": {
-          "x": 290.0,
-          "y": 567.5
-        },
-        "drawioGeometry": {
-          "x": 220.0,
-          "y": 545.0,
-          "width": 140.0,
-          "height": 45.0
-        },
-        "layoutWidth": 140.0,
-        "layoutHeight": 45.0,
-        "textMaxWidth": 128.0
-      },
-      "position": {
-        "x": 1070.0,
-        "y": 657.5
-      }
-    },
-    {
-      "data": {
-        "id": "lRILMvQgxyY53MFmug6h-7",
-        "name": "Prone to Phishing",
-        "label": "Prone to Phishing",
-        "metamodelEntity": "HumanVulnerability",
-        "originalMetamodelEntity": "HumanVulnerability",
-        "description": "Prone to Phishing is a case-study instance of the HumanVulnerability entity in the feasibility-oriented metamodel. It specializes the metamodel concept: HumanVulnerability is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "lRILMvQgxyY53MFmug6h-5",
-            "name": "affectsUser",
-            "label": "affectsUser",
-            "source": "lRILMvQgxyY53MFmug6h-7",
-            "sourceLabel": "Prone to Phishing",
+            "id": "cs4-camp-focusesOn-gov",
+            "label": "focusesOn",
+            "name": "focusesOn",
+            "kind": "relationship",
+            "source": "cs4-camp",
+            "target": "cs4-gov",
+            "sourceLabel": "Campaign against the Albanian government",
+            "targetLabel": "Government",
+            "sourceMetamodelEntity": "Campaign",
+            "targetMetamodelEntity": "Sector",
+            "description": "Campaign against the Albanian government focusesOn Government.",
             "sourceCardinality": "0..*",
-            "target": "1cakm77nuum5QVv6bJuu-3",
-            "targetLabel": "U1: Employee 1",
             "targetCardinality": "0..*",
-            "cardinality": "HumanVulnerability 0..* — 0..* User",
-            "description": "Prone to Phishing affectsUser U1: Employee 1."
+            "cardinality": "Campaign 0..* — 0..* Sector",
+            "metamodelRelationship": "Campaign focusesOn Sector",
+            "matchedMetamodelRelationship": true
           }
-        ],
-        "incomingRelations": [
-          {
-            "id": "gcXcCobT5xsXrkAcETY5-1",
-            "name": "exploits",
-            "label": "exploits",
-            "source": "P7PCyI3RzNPrK-RiMjAq-2",
-            "sourceLabel": "AS2: Redirect to compromised website",
-            "sourceCardinality": "",
-            "target": "lRILMvQgxyY53MFmug6h-7",
-            "targetLabel": "Prone to Phishing",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS2: Redirect to compromised website exploits Prone to Phishing."
-          },
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-1",
-            "name": "exploitsVulnerability",
-            "label": "exploitsVulnerability",
-            "source": "P7PCyI3RzNPrK-RiMjAq-8",
-            "sourceLabel": "T1584.001",
-            "sourceCardinality": "",
-            "target": "lRILMvQgxyY53MFmug6h-7",
-            "targetLabel": "Prone to Phishing",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "T1584.001 exploitsVulnerability Prone to Phishing."
-          },
-          {
-            "id": "lRILMvQgxyY53MFmug6h-1",
-            "name": "exploitsVulnerability",
-            "label": "exploitsVulnerability",
-            "source": "QWGctnTdT4-Q2VtuhLHI-2",
-            "sourceLabel": "T1566.003",
-            "sourceCardinality": "",
-            "target": "lRILMvQgxyY53MFmug6h-7",
-            "targetLabel": "Prone to Phishing",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "T1566.003 exploitsVulnerability Prone to Phishing."
-          },
-          {
-            "id": "lRILMvQgxyY53MFmug6h-3",
-            "name": "exploits",
-            "label": "exploits",
-            "source": "5p-efhzWygpeI9_lYFaW-2",
-            "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
-            "sourceCardinality": "",
-            "target": "lRILMvQgxyY53MFmug6h-7",
-            "targetLabel": "Prone to Phishing",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS1: Spearphishing mimicking Onedrive exploits Prone to Phishing."
-          },
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-9",
-            "name": "exploits",
-            "label": "exploits",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-6",
-            "sourceLabel": "User Execution of Malicious Files",
-            "sourceCardinality": "",
-            "target": "lRILMvQgxyY53MFmug6h-7",
-            "targetLabel": "Prone to Phishing",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "User Execution of Malicious Files exploits Prone to Phishing."
-          },
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-14",
-            "name": "exploitsVulnerability",
-            "label": "exploitsVulnerability",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-11",
-            "sourceLabel": "T1204.002",
-            "sourceCardinality": "",
-            "target": "lRILMvQgxyY53MFmug6h-7",
-            "targetLabel": "Prone to Phishing",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "T1204.002 exploitsVulnerability Prone to Phishing."
-          }
-        ],
-        "drawioId": "lRILMvQgxyY53MFmug6h-7",
-        "drawioPosition": {
-          "x": 540.0,
-          "y": 217.5
-        },
-        "drawioGeometry": {
-          "x": 470.0,
-          "y": 195.0,
-          "width": 140.0,
-          "height": 45.0
-        },
-        "layoutWidth": 140.0,
-        "layoutHeight": 45.0,
-        "textMaxWidth": 128.0
+        ]
       },
       "position": {
-        "x": 1320.0,
-        "y": 307.5
+        "x": 479.3,
+        "y": -959.1
       }
     },
     {
       "data": {
-        "id": "Hs5jixxFsbNwWR-Au2Cb-3",
-        "name": "AS3: Download and Execute Malicious ZIP",
-        "label": "AS3: Download and Execute Malicious ZIP",
-        "metamodelEntity": "ThreatStep",
-        "originalMetamodelEntity": "AttackStepItem",
-        "description": "AS3: Download and Execute Malicious ZIP is a case-study instance of the AttackStepItem entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-7",
-            "name": "refersTo",
-            "label": "refersTo",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-3",
-            "sourceLabel": "AS3: Download and Execute Malicious ZIP",
-            "sourceCardinality": "",
-            "target": "Hs5jixxFsbNwWR-Au2Cb-6",
-            "targetLabel": "User Execution of Malicious Files",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS3: Download and Execute Malicious ZIP refersTo User Execution of Malicious Files."
-          },
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-12",
-            "name": "implements",
-            "label": "implements",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-3",
-            "sourceLabel": "AS3: Download and Execute Malicious ZIP",
-            "sourceCardinality": "1..*",
-            "target": "Hs5jixxFsbNwWR-Au2Cb-11",
-            "targetLabel": "T1204.002",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "AS3: Download and Execute Malicious ZIP implements T1204.002."
-          },
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-17",
-            "name": "followedBy",
-            "label": "followedBy",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-3",
-            "sourceLabel": "AS3: Download and Execute Malicious ZIP",
-            "sourceCardinality": "0..*",
-            "target": "Hs5jixxFsbNwWR-Au2Cb-16",
-            "targetLabel": "AS4: DLL Implant with Powershell",
-            "targetCardinality": "",
-            "cardinality": "ThreatStep 0..* —  ThreatStep",
-            "description": "AS3: Download and Execute Malicious ZIP followedBy AS4: DLL Implant with Powershell."
-          },
-          {
-            "id": "kntNElvYiTp8xnw6UYOk-2",
-            "name": "employs",
-            "label": "employs",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-3",
-            "sourceLabel": "AS3: Download and Execute Malicious ZIP",
-            "sourceCardinality": "1..*",
-            "target": "kntNElvYiTp8xnw6UYOk-1",
-            "targetLabel": "ds7002.zip",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-            "description": "AS3: Download and Execute Malicious ZIP employs ds7002.zip."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-4",
-            "name": "followedBy",
-            "label": "followedBy",
-            "source": "P7PCyI3RzNPrK-RiMjAq-2",
-            "sourceLabel": "AS2: Redirect to compromised website",
-            "sourceCardinality": "0..*",
-            "target": "Hs5jixxFsbNwWR-Au2Cb-3",
-            "targetLabel": "AS3: Download and Execute Malicious ZIP",
-            "targetCardinality": "",
-            "cardinality": "ThreatStep 0..* —  ThreatStep",
-            "description": "AS2: Redirect to compromised website followedBy AS3: Download and Execute Malicious ZIP."
-          }
-        ],
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-3",
-        "drawioPosition": {
-          "x": 950.0,
-          "y": 590.0
-        },
-        "drawioGeometry": {
-          "x": 890.0,
-          "y": 560.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1730.0,
-        "y": 680.0
-      }
-    },
-    {
-      "data": {
-        "id": "Hs5jixxFsbNwWR-Au2Cb-6",
-        "name": "User Execution of Malicious Files",
-        "label": "User Execution of Malicious Files",
-        "metamodelEntity": "AttackStep",
-        "originalMetamodelEntity": "AttackStep",
-        "description": "User Execution of Malicious Files is a case-study instance of the AttackStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStep is represented in the case-study implementation.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "Internal inventories and authoritative repositories",
-          "Interviews with system, asset, or process owners"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-9",
-            "name": "exploits",
-            "label": "exploits",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-6",
-            "sourceLabel": "User Execution of Malicious Files",
-            "sourceCardinality": "",
-            "target": "lRILMvQgxyY53MFmug6h-7",
-            "targetLabel": "Prone to Phishing",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "User Execution of Malicious Files exploits Prone to Phishing."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-7",
-            "name": "refersTo",
-            "label": "refersTo",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-3",
-            "sourceLabel": "AS3: Download and Execute Malicious ZIP",
-            "sourceCardinality": "",
-            "target": "Hs5jixxFsbNwWR-Au2Cb-6",
-            "targetLabel": "User Execution of Malicious Files",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS3: Download and Execute Malicious ZIP refersTo User Execution of Malicious Files."
-          }
-        ],
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-6",
-        "drawioPosition": {
-          "x": 715.0,
-          "y": 590.0
-        },
-        "drawioGeometry": {
-          "x": 650.0,
-          "y": 565.0,
-          "width": 130.0,
-          "height": 50.0
-        },
-        "layoutWidth": 130.0,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 118.0
-      },
-      "position": {
-        "x": 1495.0,
-        "y": 680.0
-      }
-    },
-    {
-      "data": {
-        "id": "Hs5jixxFsbNwWR-Au2Cb-11",
-        "name": "T1204.002",
-        "label": "T1204.002",
-        "metamodelEntity": "TTP",
-        "originalMetamodelEntity": "TTP",
-        "description": "T1204.002 is a case-study instance of the TTP entity in the feasibility-oriented metamodel. It specializes the metamodel concept: TTP is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-14",
-            "name": "exploitsVulnerability",
-            "label": "exploitsVulnerability",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-11",
-            "sourceLabel": "T1204.002",
-            "sourceCardinality": "",
-            "target": "lRILMvQgxyY53MFmug6h-7",
-            "targetLabel": "Prone to Phishing",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "T1204.002 exploitsVulnerability Prone to Phishing."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-12",
-            "name": "implements",
-            "label": "implements",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-3",
-            "sourceLabel": "AS3: Download and Execute Malicious ZIP",
-            "sourceCardinality": "1..*",
-            "target": "Hs5jixxFsbNwWR-Au2Cb-11",
-            "targetLabel": "T1204.002",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "AS3: Download and Execute Malicious ZIP implements T1204.002."
-          }
-        ],
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-11",
-        "drawioPosition": {
-          "x": 1135.0,
-          "y": 590.0
-        },
-        "drawioGeometry": {
-          "x": 1100.0,
-          "y": 565.0,
-          "width": 70.0,
-          "height": 50.0
-        },
-        "layoutWidth": 110,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 98
-      },
-      "position": {
-        "x": 1915.0,
-        "y": 680.0
-      }
-    },
-    {
-      "data": {
-        "id": "Hs5jixxFsbNwWR-Au2Cb-16",
-        "name": "AS4: DLL Implant with Powershell",
-        "label": "AS4: DLL Implant with Powershell",
-        "metamodelEntity": "ThreatStep",
-        "originalMetamodelEntity": "AttackStepItem",
-        "description": "AS4: DLL Implant with Powershell is a case-study instance of the AttackStepItem entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-23",
-            "name": "refersTo",
-            "label": "refersTo",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-16",
-            "sourceLabel": "AS4: DLL Implant with Powershell",
-            "sourceCardinality": "",
-            "target": "Hs5jixxFsbNwWR-Au2Cb-22",
-            "targetLabel": "Inject of Malicious Files",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS4: DLL Implant with Powershell refersTo Inject of Malicious Files."
-          },
-          {
-            "id": "i68WAE7NELcuDDsLpOV2-3",
-            "name": "followedBy",
-            "label": "followedBy",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-16",
-            "sourceLabel": "AS4: DLL Implant with Powershell",
-            "sourceCardinality": "0..*",
-            "target": "i68WAE7NELcuDDsLpOV2-2",
-            "targetLabel": "AS5: Malicious File Execution",
-            "targetCardinality": "",
-            "cardinality": "ThreatStep 0..* —  ThreatStep",
-            "description": "AS4: DLL Implant with Powershell followedBy AS5: Malicious File Execution."
-          },
-          {
-            "id": "i68WAE7NELcuDDsLpOV2-11",
-            "name": "employs",
-            "label": "employs",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-16",
-            "sourceLabel": "AS4: DLL Implant with Powershell",
-            "sourceCardinality": "1..*",
-            "target": "i68WAE7NELcuDDsLpOV2-6",
-            "targetLabel": "Powershell Instance",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-            "description": "AS4: DLL Implant with Powershell employs Powershell Instance."
-          },
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-19",
-            "name": "implements",
-            "label": "implements",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-16",
-            "sourceLabel": "AS4: DLL Implant with Powershell",
-            "sourceCardinality": "1..*",
-            "target": "Hs5jixxFsbNwWR-Au2Cb-21",
-            "targetLabel": "T1059.001",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "AS4: DLL Implant with Powershell implements T1059.001."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-17",
-            "name": "followedBy",
-            "label": "followedBy",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-3",
-            "sourceLabel": "AS3: Download and Execute Malicious ZIP",
-            "sourceCardinality": "0..*",
-            "target": "Hs5jixxFsbNwWR-Au2Cb-16",
-            "targetLabel": "AS4: DLL Implant with Powershell",
-            "targetCardinality": "",
-            "cardinality": "ThreatStep 0..* —  ThreatStep",
-            "description": "AS3: Download and Execute Malicious ZIP followedBy AS4: DLL Implant with Powershell."
-          }
-        ],
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-16",
-        "drawioPosition": {
-          "x": 950.0,
-          "y": 710.0
-        },
-        "drawioGeometry": {
-          "x": 890.0,
-          "y": 680.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1730.0,
-        "y": 800.0
-      }
-    },
-    {
-      "data": {
-        "id": "Hs5jixxFsbNwWR-Au2Cb-21",
-        "name": "T1059.001",
-        "label": "T1059.001",
-        "metamodelEntity": "TTP",
-        "originalMetamodelEntity": "TTP",
-        "description": "T1059.001 is a case-study instance of the TTP entity in the feasibility-oriented metamodel. It specializes the metamodel concept: TTP is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-19",
-            "name": "implements",
-            "label": "implements",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-16",
-            "sourceLabel": "AS4: DLL Implant with Powershell",
-            "sourceCardinality": "1..*",
-            "target": "Hs5jixxFsbNwWR-Au2Cb-21",
-            "targetLabel": "T1059.001",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "AS4: DLL Implant with Powershell implements T1059.001."
-          }
-        ],
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-21",
-        "drawioPosition": {
-          "x": 1135.0,
-          "y": 710.0
-        },
-        "drawioGeometry": {
-          "x": 1100.0,
-          "y": 685.0,
-          "width": 70.0,
-          "height": 50.0
-        },
-        "layoutWidth": 110,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 98
-      },
-      "position": {
-        "x": 1915.0,
-        "y": 800.0
-      }
-    },
-    {
-      "data": {
-        "id": "Hs5jixxFsbNwWR-Au2Cb-22",
-        "name": "Inject of Malicious Files",
-        "label": "Inject of Malicious Files",
-        "metamodelEntity": "AttackStep",
-        "originalMetamodelEntity": "AttackStep",
-        "description": "Inject of Malicious Files is a case-study instance of the AttackStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStep is represented in the case-study implementation.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "Internal inventories and authoritative repositories",
-          "Interviews with system, asset, or process owners"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "Hs5jixxFsbNwWR-Au2Cb-23",
-            "name": "refersTo",
-            "label": "refersTo",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-16",
-            "sourceLabel": "AS4: DLL Implant with Powershell",
-            "sourceCardinality": "",
-            "target": "Hs5jixxFsbNwWR-Au2Cb-22",
-            "targetLabel": "Inject of Malicious Files",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS4: DLL Implant with Powershell refersTo Inject of Malicious Files."
-          },
-          {
-            "id": "JgCm936JxhOEmBgDc_UP-4",
-            "name": "refersTo",
-            "label": "refersTo",
-            "source": "qzW-ANQ4cShhyDxj2iRk-26",
-            "sourceLabel": "AS6: Deploy Cobalt Strike",
-            "sourceCardinality": "",
-            "target": "Hs5jixxFsbNwWR-Au2Cb-22",
-            "targetLabel": "Inject of Malicious Files",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS6: Deploy Cobalt Strike refersTo Inject of Malicious Files."
-          }
-        ],
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-22",
-        "drawioPosition": {
-          "x": 720.0,
-          "y": 710.0
-        },
-        "drawioGeometry": {
-          "x": 655.0,
-          "y": 685.0,
-          "width": 130.0,
-          "height": 50.0
-        },
-        "layoutWidth": 130.0,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 118.0
-      },
-      "position": {
-        "x": 1500.0,
-        "y": 800.0
-      }
-    },
-    {
-      "data": {
-        "id": "kntNElvYiTp8xnw6UYOk-1",
-        "name": "ds7002.zip",
-        "label": "ds7002.zip",
-        "metamodelEntity": "AttackToolInstance",
-        "originalMetamodelEntity": "AttackToolInstance",
-        "description": "ds7002.zip is a case-study instance of the AttackToolInstance entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackToolInstance is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "7ORuww9_r7kVZ126CwW4-3",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "kntNElvYiTp8xnw6UYOk-1",
-            "sourceLabel": "ds7002.zip",
-            "sourceCardinality": "1..*",
-            "target": "7ORuww9_r7kVZ126CwW4-2",
-            "targetLabel": "ZIP File",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-            "description": "ds7002.zip instanceOf ZIP File."
-          },
-          {
-            "id": "i68WAE7NELcuDDsLpOV2-16",
-            "name": "deploys",
-            "label": "deploys",
-            "source": "kntNElvYiTp8xnw6UYOk-1",
-            "sourceLabel": "ds7002.zip",
-            "sourceCardinality": "0..*",
-            "target": "i68WAE7NELcuDDsLpOV2-15",
-            "targetLabel": "ds7002.lnk",
-            "targetCardinality": "",
-            "cardinality": "AttackToolInstance 0..* —  AttackToolInstance",
-            "description": "ds7002.zip deploys ds7002.lnk."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "kntNElvYiTp8xnw6UYOk-2",
-            "name": "employs",
-            "label": "employs",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-3",
-            "sourceLabel": "AS3: Download and Execute Malicious ZIP",
-            "sourceCardinality": "1..*",
-            "target": "kntNElvYiTp8xnw6UYOk-1",
-            "targetLabel": "ds7002.zip",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-            "description": "AS3: Download and Execute Malicious ZIP employs ds7002.zip."
-          },
-          {
-            "id": "afhzImNPabiAoD0HF1qV-2",
-            "name": "associatedTo",
-            "label": "associatedTo",
-            "source": "afhzImNPabiAoD0HF1qV-1",
-            "sourceLabel": "cd92f19d3ad4ec50f6d19652af010fe07dca55e1",
-            "sourceCardinality": "1..*",
-            "target": "kntNElvYiTp8xnw6UYOk-1",
-            "targetLabel": "ds7002.zip",
-            "targetCardinality": "1",
-            "cardinality": "Indicator 1..* — 1 AttackToolInstance",
-            "description": "cd92f19d3ad4ec50f6d19652af010fe07dca55e1 associatedTo ds7002.zip."
-          }
-        ],
-        "drawioId": "kntNElvYiTp8xnw6UYOk-1",
-        "drawioPosition": {
-          "x": 474.0,
-          "y": 680.0
-        },
-        "drawioGeometry": {
-          "x": 414.0,
-          "y": 650.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1254.0,
-        "y": 770.0
-      }
-    },
-    {
-      "data": {
-        "id": "afhzImNPabiAoD0HF1qV-1",
-        "name": "cd92f19d3ad4ec50f6d19652af010fe07dca55e1",
-        "label": "cd92f19d3ad4ec50f6d19652af010fe07dca55e1",
-        "metamodelEntity": "Indicator",
-        "originalMetamodelEntity": "Indicator",
-        "description": "cd92f19d3ad4ec50f6d19652af010fe07dca55e1 is a case-study instance of the Indicator entity in the feasibility-oriented metamodel. It specializes the metamodel concept: Indicator is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "afhzImNPabiAoD0HF1qV-2",
-            "name": "associatedTo",
-            "label": "associatedTo",
-            "source": "afhzImNPabiAoD0HF1qV-1",
-            "sourceLabel": "cd92f19d3ad4ec50f6d19652af010fe07dca55e1",
-            "sourceCardinality": "1..*",
-            "target": "kntNElvYiTp8xnw6UYOk-1",
-            "targetLabel": "ds7002.zip",
-            "targetCardinality": "1",
-            "cardinality": "Indicator 1..* — 1 AttackToolInstance",
-            "description": "cd92f19d3ad4ec50f6d19652af010fe07dca55e1 associatedTo ds7002.zip."
-          }
-        ],
-        "incomingRelations": [],
-        "drawioId": "afhzImNPabiAoD0HF1qV-1",
-        "drawioPosition": {
-          "x": 540.0,
-          "y": 870.0
-        },
-        "drawioGeometry": {
-          "x": 405.0,
-          "y": 840.0,
-          "width": 270.0,
-          "height": 60.0
-        },
-        "layoutWidth": 270.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 258.0
-      },
-      "position": {
-        "x": 1320.0,
-        "y": 960.0
-      }
-    },
-    {
-      "data": {
-        "id": "7ORuww9_r7kVZ126CwW4-2",
-        "name": "ZIP File",
-        "label": "ZIP File",
-        "metamodelEntity": "AttackTool",
-        "originalMetamodelEntity": "AttackTool",
-        "description": "ZIP File is a case-study instance of the AttackTool entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackTool is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "7ORuww9_r7kVZ126CwW4-3",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "kntNElvYiTp8xnw6UYOk-1",
-            "sourceLabel": "ds7002.zip",
-            "sourceCardinality": "1..*",
-            "target": "7ORuww9_r7kVZ126CwW4-2",
-            "targetLabel": "ZIP File",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-            "description": "ds7002.zip instanceOf ZIP File."
-          }
-        ],
-        "drawioId": "7ORuww9_r7kVZ126CwW4-2",
-        "drawioPosition": {
-          "x": 595.0,
-          "y": 790.0
-        },
-        "drawioGeometry": {
-          "x": 535.0,
-          "y": 760.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1375.0,
-        "y": 880.0
-      }
-    },
-    {
-      "data": {
-        "id": "i68WAE7NELcuDDsLpOV2-2",
-        "name": "AS5: Malicious File Execution",
-        "label": "AS5: Malicious File Execution",
-        "metamodelEntity": "ThreatStep",
-        "originalMetamodelEntity": "AttackStepItem",
-        "description": "AS5: Malicious File Execution is a case-study instance of the AttackStepItem entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-20",
-            "name": "implements",
-            "label": "implements",
-            "source": "i68WAE7NELcuDDsLpOV2-2",
-            "sourceLabel": "AS5: Malicious File Execution",
-            "sourceCardinality": "1..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-19",
-            "targetLabel": "T1218.011",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "AS5: Malicious File Execution implements T1218.011."
-          },
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-22",
-            "name": "employs",
-            "label": "employs",
-            "source": "i68WAE7NELcuDDsLpOV2-2",
-            "sourceLabel": "AS5: Malicious File Execution",
-            "sourceCardinality": "1..*",
-            "target": "i68WAE7NELcuDDsLpOV2-6",
-            "targetLabel": "Powershell Instance",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-            "description": "AS5: Malicious File Execution employs Powershell Instance."
-          },
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-24",
-            "name": "employs",
-            "label": "employs",
-            "source": "i68WAE7NELcuDDsLpOV2-2",
-            "sourceLabel": "AS5: Malicious File Execution",
-            "sourceCardinality": "1..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-3",
-            "targetLabel": "cyzfc.dat",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-            "description": "AS5: Malicious File Execution employs cyzfc.dat."
-          },
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-27",
-            "name": "followedBy",
-            "label": "followedBy",
-            "source": "i68WAE7NELcuDDsLpOV2-2",
-            "sourceLabel": "AS5: Malicious File Execution",
-            "sourceCardinality": "0..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-26",
-            "targetLabel": "AS6: Deploy Cobalt Strike",
-            "targetCardinality": "",
-            "cardinality": "ThreatStep 0..* —  ThreatStep",
-            "description": "AS5: Malicious File Execution followedBy AS6: Deploy Cobalt Strike."
-          },
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-16",
-            "name": "refersTo",
-            "label": "refersTo",
-            "source": "i68WAE7NELcuDDsLpOV2-2",
-            "sourceLabel": "AS5: Malicious File Execution",
-            "sourceCardinality": "",
-            "target": "qzW-ANQ4cShhyDxj2iRk-18",
-            "targetLabel": "Execute DLL",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS5: Malicious File Execution refersTo Execute DLL."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "i68WAE7NELcuDDsLpOV2-3",
-            "name": "followedBy",
-            "label": "followedBy",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-16",
-            "sourceLabel": "AS4: DLL Implant with Powershell",
-            "sourceCardinality": "0..*",
-            "target": "i68WAE7NELcuDDsLpOV2-2",
-            "targetLabel": "AS5: Malicious File Execution",
-            "targetCardinality": "",
-            "cardinality": "ThreatStep 0..* —  ThreatStep",
-            "description": "AS4: DLL Implant with Powershell followedBy AS5: Malicious File Execution."
-          }
-        ],
-        "drawioId": "i68WAE7NELcuDDsLpOV2-2",
-        "drawioPosition": {
-          "x": 1240.0,
-          "y": 930.0
-        },
-        "drawioGeometry": {
-          "x": 1180.0,
-          "y": 900.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 2020.0,
-        "y": 1020.0
-      }
-    },
-    {
-      "data": {
-        "id": "i68WAE7NELcuDDsLpOV2-6",
-        "name": "Powershell Instance",
-        "label": "Powershell Instance",
-        "metamodelEntity": "AttackToolInstance",
-        "originalMetamodelEntity": "AttackToolInstance",
-        "description": "Powershell Instance is a case-study instance of the AttackToolInstance entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackToolInstance is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "i68WAE7NELcuDDsLpOV2-13",
-            "name": "deploys",
-            "label": "deploys",
-            "source": "i68WAE7NELcuDDsLpOV2-6",
-            "sourceLabel": "Powershell Instance",
-            "sourceCardinality": "0..*",
-            "target": "i68WAE7NELcuDDsLpOV2-12",
-            "targetLabel": "ds7002.PDF",
-            "targetCardinality": "",
-            "cardinality": "AttackToolInstance 0..* —  AttackToolInstance",
-            "description": "Powershell Instance deploys ds7002.PDF."
-          },
-          {
-            "id": "i68WAE7NELcuDDsLpOV2-4",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "i68WAE7NELcuDDsLpOV2-6",
-            "sourceLabel": "Powershell Instance",
-            "sourceCardinality": "1..*",
-            "target": "i68WAE7NELcuDDsLpOV2-10",
-            "targetLabel": "Powershell",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-            "description": "Powershell Instance instanceOf Powershell."
-          },
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-4",
-            "name": "deploys",
-            "label": "deploys",
-            "source": "i68WAE7NELcuDDsLpOV2-6",
-            "sourceLabel": "Powershell Instance",
-            "sourceCardinality": "0..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-3",
-            "targetLabel": "cyzfc.dat",
-            "targetCardinality": "",
-            "cardinality": "AttackToolInstance 0..* —  AttackToolInstance",
-            "description": "Powershell Instance deploys cyzfc.dat."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "i68WAE7NELcuDDsLpOV2-11",
-            "name": "employs",
-            "label": "employs",
-            "source": "Hs5jixxFsbNwWR-Au2Cb-16",
-            "sourceLabel": "AS4: DLL Implant with Powershell",
-            "sourceCardinality": "1..*",
-            "target": "i68WAE7NELcuDDsLpOV2-6",
-            "targetLabel": "Powershell Instance",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-            "description": "AS4: DLL Implant with Powershell employs Powershell Instance."
-          },
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-22",
-            "name": "employs",
-            "label": "employs",
-            "source": "i68WAE7NELcuDDsLpOV2-2",
-            "sourceLabel": "AS5: Malicious File Execution",
-            "sourceCardinality": "1..*",
-            "target": "i68WAE7NELcuDDsLpOV2-6",
-            "targetLabel": "Powershell Instance",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-            "description": "AS5: Malicious File Execution employs Powershell Instance."
-          }
-        ],
-        "drawioId": "i68WAE7NELcuDDsLpOV2-6",
-        "drawioPosition": {
-          "x": 724.0,
-          "y": 1000.0
-        },
-        "drawioGeometry": {
-          "x": 664.0,
-          "y": 970.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1504.0,
-        "y": 1090.0
-      }
-    },
-    {
-      "data": {
-        "id": "i68WAE7NELcuDDsLpOV2-10",
-        "name": "Powershell",
-        "label": "Powershell",
-        "metamodelEntity": "AttackTool",
-        "originalMetamodelEntity": "AttackTool",
-        "description": "Powershell is a case-study instance of the AttackTool entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackTool is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "i68WAE7NELcuDDsLpOV2-4",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "i68WAE7NELcuDDsLpOV2-6",
-            "sourceLabel": "Powershell Instance",
-            "sourceCardinality": "1..*",
-            "target": "i68WAE7NELcuDDsLpOV2-10",
-            "targetLabel": "Powershell",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-            "description": "Powershell Instance instanceOf Powershell."
-          }
-        ],
-        "drawioId": "i68WAE7NELcuDDsLpOV2-10",
-        "drawioPosition": {
-          "x": 725.0,
-          "y": 1110.0
-        },
-        "drawioGeometry": {
-          "x": 665.0,
-          "y": 1080.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1505.0,
-        "y": 1200.0
-      }
-    },
-    {
-      "data": {
-        "id": "i68WAE7NELcuDDsLpOV2-12",
-        "name": "ds7002.PDF",
-        "label": "ds7002.PDF",
-        "metamodelEntity": "AttackToolInstance",
-        "originalMetamodelEntity": "AttackToolInstance",
-        "description": "ds7002.PDF is a case-study instance of the AttackToolInstance entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackToolInstance is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-10",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "i68WAE7NELcuDDsLpOV2-12",
-            "sourceLabel": "ds7002.PDF",
-            "sourceCardinality": "1..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-9",
-            "targetLabel": "PDF File",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-            "description": "ds7002.PDF instanceOf PDF File."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "i68WAE7NELcuDDsLpOV2-13",
-            "name": "deploys",
-            "label": "deploys",
-            "source": "i68WAE7NELcuDDsLpOV2-6",
-            "sourceLabel": "Powershell Instance",
-            "sourceCardinality": "0..*",
-            "target": "i68WAE7NELcuDDsLpOV2-12",
-            "targetLabel": "ds7002.PDF",
-            "targetCardinality": "",
-            "cardinality": "AttackToolInstance 0..* —  AttackToolInstance",
-            "description": "Powershell Instance deploys ds7002.PDF."
-          }
-        ],
-        "drawioId": "i68WAE7NELcuDDsLpOV2-12",
-        "drawioPosition": {
-          "x": 345.0,
-          "y": 970.0
-        },
-        "drawioGeometry": {
-          "x": 285.0,
-          "y": 940.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1125.0,
-        "y": 1060.0
-      }
-    },
-    {
-      "data": {
-        "id": "i68WAE7NELcuDDsLpOV2-15",
-        "name": "ds7002.lnk",
-        "label": "ds7002.lnk",
-        "metamodelEntity": "AttackToolInstance",
-        "originalMetamodelEntity": "AttackToolInstance",
-        "description": "ds7002.lnk is a case-study instance of the AttackToolInstance entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackToolInstance is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-7",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "i68WAE7NELcuDDsLpOV2-15",
-            "sourceLabel": "ds7002.lnk",
-            "sourceCardinality": "1..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-6",
-            "targetLabel": "LNK File",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-            "description": "ds7002.lnk instanceOf LNK File."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "i68WAE7NELcuDDsLpOV2-16",
-            "name": "deploys",
-            "label": "deploys",
-            "source": "kntNElvYiTp8xnw6UYOk-1",
-            "sourceLabel": "ds7002.zip",
-            "sourceCardinality": "0..*",
-            "target": "i68WAE7NELcuDDsLpOV2-15",
-            "targetLabel": "ds7002.lnk",
-            "targetCardinality": "",
-            "cardinality": "AttackToolInstance 0..* —  AttackToolInstance",
-            "description": "ds7002.zip deploys ds7002.lnk."
-          }
-        ],
-        "drawioId": "i68WAE7NELcuDDsLpOV2-15",
-        "drawioPosition": {
-          "x": 200.0,
-          "y": 790.0
-        },
-        "drawioGeometry": {
-          "x": 140.0,
-          "y": 760.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 980.0,
-        "y": 880.0
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-3",
-        "name": "cyzfc.dat",
-        "label": "cyzfc.dat",
-        "metamodelEntity": "AttackToolInstance",
-        "originalMetamodelEntity": "AttackToolInstance",
-        "description": "cyzfc.dat is a case-study instance of the AttackToolInstance entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackToolInstance is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-13",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "qzW-ANQ4cShhyDxj2iRk-3",
-            "sourceLabel": "cyzfc.dat",
-            "sourceCardinality": "1..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-12",
-            "targetLabel": "DAT File",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-            "description": "cyzfc.dat instanceOf DAT File."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-24",
-            "name": "employs",
-            "label": "employs",
-            "source": "i68WAE7NELcuDDsLpOV2-2",
-            "sourceLabel": "AS5: Malicious File Execution",
-            "sourceCardinality": "1..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-3",
-            "targetLabel": "cyzfc.dat",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-            "description": "AS5: Malicious File Execution employs cyzfc.dat."
-          },
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-4",
-            "name": "deploys",
-            "label": "deploys",
-            "source": "i68WAE7NELcuDDsLpOV2-6",
-            "sourceLabel": "Powershell Instance",
-            "sourceCardinality": "0..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-3",
-            "targetLabel": "cyzfc.dat",
-            "targetCardinality": "",
-            "cardinality": "AttackToolInstance 0..* —  AttackToolInstance",
-            "description": "Powershell Instance deploys cyzfc.dat."
-          }
-        ],
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-3",
-        "drawioPosition": {
-          "x": 345.0,
-          "y": 1060.0
-        },
-        "drawioGeometry": {
-          "x": 285.0,
-          "y": 1030.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1125.0,
-        "y": 1150.0
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-6",
-        "name": "LNK File",
-        "label": "LNK File",
-        "metamodelEntity": "AttackTool",
-        "originalMetamodelEntity": "AttackTool",
-        "description": "LNK File is a case-study instance of the AttackTool entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackTool is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-7",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "i68WAE7NELcuDDsLpOV2-15",
-            "sourceLabel": "ds7002.lnk",
-            "sourceCardinality": "1..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-6",
-            "targetLabel": "LNK File",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-            "description": "ds7002.lnk instanceOf LNK File."
-          }
-        ],
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-6",
-        "drawioPosition": {
-          "x": 40.0,
-          "y": 870.0
-        },
-        "drawioGeometry": {
-          "x": -20.0,
-          "y": 840.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 820.0,
-        "y": 960.0
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-9",
-        "name": "PDF File",
-        "label": "PDF File",
-        "metamodelEntity": "AttackTool",
-        "originalMetamodelEntity": "AttackTool",
-        "description": "PDF File is a case-study instance of the AttackTool entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackTool is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-10",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "i68WAE7NELcuDDsLpOV2-12",
-            "sourceLabel": "ds7002.PDF",
-            "sourceCardinality": "1..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-9",
-            "targetLabel": "PDF File",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-            "description": "ds7002.PDF instanceOf PDF File."
-          }
-        ],
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-9",
-        "drawioPosition": {
-          "x": 40.0,
-          "y": 960.0
-        },
-        "drawioGeometry": {
-          "x": -20.0,
-          "y": 930.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 820.0,
-        "y": 1050.0
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-12",
-        "name": "DAT File",
-        "label": "DAT File",
-        "metamodelEntity": "AttackTool",
-        "originalMetamodelEntity": "AttackTool",
-        "description": "DAT File is a case-study instance of the AttackTool entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackTool is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-13",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "qzW-ANQ4cShhyDxj2iRk-3",
-            "sourceLabel": "cyzfc.dat",
-            "sourceCardinality": "1..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-12",
-            "targetLabel": "DAT File",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-            "description": "cyzfc.dat instanceOf DAT File."
-          }
-        ],
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-12",
-        "drawioPosition": {
-          "x": 40.0,
-          "y": 1060.0
-        },
-        "drawioGeometry": {
-          "x": -20.0,
-          "y": 1030.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 820.0,
-        "y": 1150.0
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-18",
-        "name": "Execute DLL",
-        "label": "Execute DLL",
-        "metamodelEntity": "AttackStep",
-        "originalMetamodelEntity": "AttackStep",
-        "description": "Execute DLL is a case-study instance of the AttackStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStep is represented in the case-study implementation.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "Internal inventories and authoritative repositories",
-          "Interviews with system, asset, or process owners"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-16",
-            "name": "refersTo",
-            "label": "refersTo",
-            "source": "i68WAE7NELcuDDsLpOV2-2",
-            "sourceLabel": "AS5: Malicious File Execution",
-            "sourceCardinality": "",
-            "target": "qzW-ANQ4cShhyDxj2iRk-18",
-            "targetLabel": "Execute DLL",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS5: Malicious File Execution refersTo Execute DLL."
-          }
-        ],
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-18",
-        "drawioPosition": {
-          "x": 955.0,
-          "y": 885.0
-        },
-        "drawioGeometry": {
-          "x": 890.0,
-          "y": 860.0,
-          "width": 130.0,
-          "height": 50.0
-        },
-        "layoutWidth": 130.0,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 118.0
-      },
-      "position": {
-        "x": 1735.0,
-        "y": 975.0
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-19",
-        "name": "T1218.011",
-        "label": "T1218.011",
-        "metamodelEntity": "TTP",
-        "originalMetamodelEntity": "TTP",
-        "description": "T1218.011 is a case-study instance of the TTP entity in the feasibility-oriented metamodel. It specializes the metamodel concept: TTP is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-20",
-            "name": "implements",
-            "label": "implements",
-            "source": "i68WAE7NELcuDDsLpOV2-2",
-            "sourceLabel": "AS5: Malicious File Execution",
-            "sourceCardinality": "1..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-19",
-            "targetLabel": "T1218.011",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "AS5: Malicious File Execution implements T1218.011."
-          }
-        ],
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-19",
-        "drawioPosition": {
-          "x": 1385.0,
-          "y": 835.0
-        },
-        "drawioGeometry": {
-          "x": 1350.0,
-          "y": 810.0,
-          "width": 70.0,
-          "height": 50.0
-        },
-        "layoutWidth": 110,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 98
-      },
-      "position": {
-        "x": 2165.0,
-        "y": 925.0
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-26",
-        "name": "AS6: Deploy Cobalt Strike",
-        "label": "AS6: Deploy Cobalt Strike",
-        "metamodelEntity": "ThreatStep",
-        "originalMetamodelEntity": "AttackStepItem",
-        "description": "AS6: Deploy Cobalt Strike is a case-study instance of the AttackStepItem entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "JgCm936JxhOEmBgDc_UP-7",
-            "name": "implements",
-            "label": "implements",
-            "source": "qzW-ANQ4cShhyDxj2iRk-26",
-            "sourceLabel": "AS6: Deploy Cobalt Strike",
-            "sourceCardinality": "1..*",
-            "target": "JgCm936JxhOEmBgDc_UP-6",
-            "targetLabel": "T1588.002",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "AS6: Deploy Cobalt Strike implements T1588.002."
-          },
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-30",
-            "name": "followedBy",
-            "label": "followedBy",
-            "source": "qzW-ANQ4cShhyDxj2iRk-26",
-            "sourceLabel": "AS6: Deploy Cobalt Strike",
-            "sourceCardinality": "0..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-29",
-            "targetLabel": "AS7: Backdoor Implementation",
-            "targetCardinality": "",
-            "cardinality": "ThreatStep 0..* —  ThreatStep",
-            "description": "AS6: Deploy Cobalt Strike followedBy AS7: Backdoor Implementation."
-          },
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-33",
-            "name": "employs",
-            "label": "employs",
-            "source": "qzW-ANQ4cShhyDxj2iRk-26",
-            "sourceLabel": "AS6: Deploy Cobalt Strike",
-            "sourceCardinality": "1..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-32",
-            "targetLabel": "Cobalt Strike Instance",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-            "description": "AS6: Deploy Cobalt Strike employs Cobalt Strike Instance."
-          },
-          {
-            "id": "JgCm936JxhOEmBgDc_UP-4",
-            "name": "refersTo",
-            "label": "refersTo",
-            "source": "qzW-ANQ4cShhyDxj2iRk-26",
-            "sourceLabel": "AS6: Deploy Cobalt Strike",
-            "sourceCardinality": "",
-            "target": "Hs5jixxFsbNwWR-Au2Cb-22",
-            "targetLabel": "Inject of Malicious Files",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS6: Deploy Cobalt Strike refersTo Inject of Malicious Files."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-27",
-            "name": "followedBy",
-            "label": "followedBy",
-            "source": "i68WAE7NELcuDDsLpOV2-2",
-            "sourceLabel": "AS5: Malicious File Execution",
-            "sourceCardinality": "0..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-26",
-            "targetLabel": "AS6: Deploy Cobalt Strike",
-            "targetCardinality": "",
-            "cardinality": "ThreatStep 0..* —  ThreatStep",
-            "description": "AS5: Malicious File Execution followedBy AS6: Deploy Cobalt Strike."
-          }
-        ],
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-26",
-        "drawioPosition": {
-          "x": 1240.0,
-          "y": 1060.0
-        },
-        "drawioGeometry": {
-          "x": 1180.0,
-          "y": 1030.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 2020.0,
-        "y": 1150.0
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-29",
-        "name": "AS7: Backdoor Implementation",
-        "label": "AS7: Backdoor Implementation",
-        "metamodelEntity": "ThreatStep",
-        "originalMetamodelEntity": "AttackStepItem",
-        "description": "AS7: Backdoor Implementation is a case-study instance of the AttackStepItem entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStepItem is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "JgCm936JxhOEmBgDc_UP-11",
-            "name": "implements",
-            "label": "implements",
-            "source": "qzW-ANQ4cShhyDxj2iRk-29",
-            "sourceLabel": "AS7: Backdoor Implementation",
-            "sourceCardinality": "1..*",
-            "target": "JgCm936JxhOEmBgDc_UP-10",
-            "targetLabel": "T1005",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "AS7: Backdoor Implementation implements T1005."
-          },
-          {
-            "id": "JgCm936JxhOEmBgDc_UP-14",
-            "name": "refersTo",
-            "label": "refersTo",
-            "source": "qzW-ANQ4cShhyDxj2iRk-29",
-            "sourceLabel": "AS7: Backdoor Implementation",
-            "sourceCardinality": "",
-            "target": "JgCm936JxhOEmBgDc_UP-13",
-            "targetLabel": "Backdoor",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS7: Backdoor Implementation refersTo Backdoor."
-          },
-          {
-            "id": "xL1UhOB1JyQPO_Ga4dQB-1",
-            "name": "compromises",
-            "label": "compromises",
-            "source": "qzW-ANQ4cShhyDxj2iRk-29",
-            "sourceLabel": "AS7: Backdoor Implementation",
-            "sourceCardinality": "1..*",
-            "target": "qSmbUWHLwFiRWG7dhJGA-1",
-            "targetLabel": "ASR1: Confidentiality of organization's data",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 Asset\nSecurityRequirement",
-            "description": "AS7: Backdoor Implementation compromises ASR1: Confidentiality of organization's data."
-          },
-          {
-            "id": "sm1cul3d3wHS5KGZIJT--1",
-            "name": "targetsResource",
-            "label": "targetsResource",
-            "source": "qzW-ANQ4cShhyDxj2iRk-29",
-            "sourceLabel": "AS7: Backdoor Implementation",
-            "sourceCardinality": "",
-            "target": "QCLqYGuow9h_xnNMhb7T-2",
-            "targetLabel": "Project Data",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS7: Backdoor Implementation targetsResource Project Data."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-30",
-            "name": "followedBy",
-            "label": "followedBy",
-            "source": "qzW-ANQ4cShhyDxj2iRk-26",
-            "sourceLabel": "AS6: Deploy Cobalt Strike",
-            "sourceCardinality": "0..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-29",
-            "targetLabel": "AS7: Backdoor Implementation",
-            "targetCardinality": "",
-            "cardinality": "ThreatStep 0..* —  ThreatStep",
-            "description": "AS6: Deploy Cobalt Strike followedBy AS7: Backdoor Implementation."
-          }
-        ],
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-29",
-        "drawioPosition": {
-          "x": 1240.0,
-          "y": 1190.0
-        },
-        "drawioGeometry": {
-          "x": 1180.0,
-          "y": 1160.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 2020.0,
-        "y": 1280.0
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-32",
-        "name": "Cobalt Strike Instance",
-        "label": "Cobalt Strike Instance",
-        "metamodelEntity": "AttackToolInstance",
-        "originalMetamodelEntity": "AttackToolInstance",
-        "description": "Cobalt Strike Instance is a case-study instance of the AttackToolInstance entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackToolInstance is an entity in the feasibility-oriented metamodel. It is classified as a posteriori information.",
-        "informationClass": "a-posteriori",
-        "informationClassLabel": "A posteriori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "MITRE ATT&CK and related threat knowledge bases",
-          "Incident response reports",
-          "SIEM, EDR, network, and forensic telemetry"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-36",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "qzW-ANQ4cShhyDxj2iRk-32",
-            "sourceLabel": "Cobalt Strike Instance",
-            "sourceCardinality": "1..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-35",
-            "targetLabel": "Cobalt Strike",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-            "description": "Cobalt Strike Instance instanceOf Cobalt Strike."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-33",
-            "name": "employs",
-            "label": "employs",
-            "source": "qzW-ANQ4cShhyDxj2iRk-26",
-            "sourceLabel": "AS6: Deploy Cobalt Strike",
-            "sourceCardinality": "1..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-32",
-            "targetLabel": "Cobalt Strike Instance",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-            "description": "AS6: Deploy Cobalt Strike employs Cobalt Strike Instance."
-          }
-        ],
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-32",
-        "drawioPosition": {
-          "x": 724.0,
-          "y": 1230.0
-        },
-        "drawioGeometry": {
-          "x": 664.0,
-          "y": 1200.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1504.0,
-        "y": 1320.0
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-35",
-        "name": "Cobalt Strike",
-        "label": "Cobalt Strike",
-        "metamodelEntity": "AttackTool",
-        "originalMetamodelEntity": "AttackTool",
-        "description": "Cobalt Strike is a case-study instance of the AttackTool entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackTool is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
-        "informationClass": "generic-a-priori",
-        "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
-        "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
-        ],
-        "outgoingRelations": [],
-        "incomingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-36",
-            "name": "instanceOf",
-            "label": "instanceOf",
-            "source": "qzW-ANQ4cShhyDxj2iRk-32",
-            "sourceLabel": "Cobalt Strike Instance",
-            "sourceCardinality": "1..*",
-            "target": "qzW-ANQ4cShhyDxj2iRk-35",
-            "targetLabel": "Cobalt Strike",
-            "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-            "description": "Cobalt Strike Instance instanceOf Cobalt Strike."
-          }
-        ],
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-35",
-        "drawioPosition": {
-          "x": 420.0,
-          "y": 1230.0
-        },
-        "drawioGeometry": {
-          "x": 360.0,
-          "y": 1200.0,
-          "width": 120.0,
-          "height": 60.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 60.0,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 1200.0,
-        "y": 1320.0
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-38",
-        "name": "Prod-Infra",
-        "label": "Prod-Infra",
-        "metamodelEntity": "Infrastructure",
-        "originalMetamodelEntity": "Infrastructure",
-        "description": "Prod-Infra is a case-study instance of the Infrastructure entity in the feasibility-oriented metamodel. It specializes the metamodel concept: Infrastructure is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
-        "informationClass": "instance-specific",
-        "informationClassLabel": "Instance specific",
-        "submetamodel": "infrastructure",
-        "submetamodelLabel": "Infrastructure",
-        "possibleSourcesOfInformation": [
-          "Organizational documentation, policies, and business requirement catalogues",
-          "Asset inventory, CMDB, IAM directory, network inventory, and architecture diagrams",
-          "Configuration management, vulnerability scanning, EDR/SIEM inventory, and cloud-management exports",
-          "Interviews, questionnaires, and manual assessment of the target organization"
-        ],
-        "outgoingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-41",
-            "name": "usedBy",
-            "label": "usedBy",
-            "source": "qzW-ANQ4cShhyDxj2iRk-38",
-            "sourceLabel": "Prod-Infra",
-            "sourceCardinality": "1",
-            "target": "1cakm77nuum5QVv6bJuu-3",
-            "targetLabel": "U1: Employee 1",
-            "targetCardinality": "1..*",
-            "cardinality": "Infrastructure 1 — 1..* User",
-            "description": "Prod-Infra usedBy U1: Employee 1."
-          },
-          {
-            "id": "qVrTcyufrUnFQZm5Z7Rl-3",
-            "name": "madeBy",
-            "label": "madeBy",
-            "source": "qzW-ANQ4cShhyDxj2iRk-38",
-            "sourceLabel": "Prod-Infra",
-            "sourceCardinality": "1",
-            "target": "1cakm77nuum5QVv6bJuu-6",
-            "targetLabel": "N1: Workstation",
-            "targetCardinality": "1..*",
-            "cardinality": "Infrastructure 1 — 1..* Node",
-            "description": "Prod-Infra madeBy N1: Workstation."
-          }
-        ],
-        "incomingRelations": [
-          {
-            "id": "qzW-ANQ4cShhyDxj2iRk-39",
-            "name": "manages",
-            "label": "manages",
-            "source": "HZHTnUwxUhuAmBVm-COV-1",
-            "sourceLabel": "FourOrg",
-            "sourceCardinality": "1",
-            "target": "qzW-ANQ4cShhyDxj2iRk-38",
-            "targetLabel": "Prod-Infra",
-            "targetCardinality": "1..*",
-            "cardinality": "Organization 1 — 1..* Infrastructure",
-            "description": "FourOrg manages Prod-Infra."
-          }
-        ],
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-38",
-        "drawioPosition": {
-          "x": -70.0,
-          "y": 260.0
-        },
-        "drawioGeometry": {
-          "x": -130.0,
-          "y": 240.0,
-          "width": 120.0,
-          "height": 40.0
-        },
-        "layoutWidth": 120.0,
-        "layoutHeight": 40,
-        "textMaxWidth": 108.0
-      },
-      "position": {
-        "x": 710.0,
-        "y": 350.0
-      }
-    },
-    {
-      "data": {
-        "id": "qVrTcyufrUnFQZm5Z7Rl-5",
-        "name": "BR1: Organization's data must remain confidential",
-        "label": "BR1: Organization's data must remain confidential",
+        "id": "cs4-br1",
+        "name": "BR1: Sensitive data must remain secure",
+        "label": "BR1: Sensitive data must remain secure",
         "metamodelEntity": "BusinessRequirement",
-        "originalMetamodelEntity": "BusinessRequirement",
-        "description": "BR1: Organization's data must remain confidential is a case-study instance of the BusinessRequirement entity in the feasibility-oriented metamodel. It specializes the metamodel concept: BusinessRequirement is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
+        "description": "BR1: Sensitive data must remain secure is an instance of the BusinessRequirement entity. Mission-critical requirement that the organization must guarantee (e.g., the confidentiality of the attachments and emails stored in users' inboxes). It drives one or more asset security requirements.",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "organization",
         "submetamodelLabel": "Organization",
         "possibleSourcesOfInformation": [
-          "Organizational documentation, policies, and business requirement catalogues",
-          "Asset inventory, CMDB, IAM directory, network inventory, and architecture diagrams",
-          "Configuration management, vulnerability scanning, EDR/SIEM inventory, and cloud-management exports",
-          "Interviews, questionnaires, and manual assessment of the target organization"
+          "Business requirement catalogues",
+          "Governance documents",
+          "Risk registers",
+          "Compliance obligations",
+          "Interviews with business stakeholders"
         ],
+        "attributes": [],
         "outgoingRelations": [
           {
-            "id": "qSmbUWHLwFiRWG7dhJGA-2",
-            "name": "drivesSecurityRequirement",
+            "id": "cs4-br1-drivesSecurityRequirement-asr1",
             "label": "drivesSecurityRequirement",
-            "source": "qVrTcyufrUnFQZm5Z7Rl-5",
-            "sourceLabel": "BR1: Organization's data must remain confidential",
-            "sourceCardinality": "1..*",
-            "target": "qSmbUWHLwFiRWG7dhJGA-1",
-            "targetLabel": "ASR1: Confidentiality of organization's data",
+            "name": "drivesSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs4-br1",
+            "target": "cs4-asr1",
+            "sourceLabel": "BR1: Sensitive data must remain secure",
+            "targetLabel": "ASR1: Data confidentiality",
+            "sourceMetamodelEntity": "BusinessRequirement",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "BR1: Sensitive data must remain secure drivesSecurityRequirement ASR1: Data confidentiality.",
+            "sourceCardinality": "1",
             "targetCardinality": "1..*",
-            "cardinality": "BusinessRequirement 1..* — 1..* Asset\nSecurityRequirement",
-            "description": "BR1: Organization's data must remain confidential drivesSecurityRequirement ASR1: Confidentiality of organization's data."
+            "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true
           }
         ],
         "incomingRelations": [
           {
-            "id": "qVrTcyufrUnFQZm5Z7Rl-6",
-            "name": "hasBusinessRequirement",
+            "id": "cs4-org-hasBusinessRequirement-br1",
             "label": "hasBusinessRequirement",
-            "source": "HZHTnUwxUhuAmBVm-COV-1",
-            "sourceLabel": "FourOrg",
+            "name": "hasBusinessRequirement",
+            "kind": "relationship",
+            "source": "cs4-org",
+            "target": "cs4-br1",
+            "sourceLabel": "Government of Albania",
+            "targetLabel": "BR1: Sensitive data must remain secure",
+            "sourceMetamodelEntity": "Organization",
+            "targetMetamodelEntity": "BusinessRequirement",
+            "description": "Government of Albania hasBusinessRequirement BR1: Sensitive data must remain secure.",
             "sourceCardinality": "1",
-            "target": "qVrTcyufrUnFQZm5Z7Rl-5",
-            "targetLabel": "BR1: Organization's data must remain confidential",
             "targetCardinality": "1..*",
             "cardinality": "Organization 1 — 1..* BusinessRequirement",
-            "description": "FourOrg hasBusinessRequirement BR1: Organization's data must remain confidential."
+            "metamodelRelationship": "Organization hasBusinessRequirement BusinessRequirement",
+            "matchedMetamodelRelationship": true
           }
-        ],
-        "drawioId": "qVrTcyufrUnFQZm5Z7Rl-5",
-        "drawioPosition": {
-          "x": -340.0,
-          "y": 305.0
-        },
-        "drawioGeometry": {
-          "x": -430.0,
-          "y": 280.0,
-          "width": 180.0,
-          "height": 50.0
-        },
-        "layoutWidth": 180.0,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 168.0
+        ]
       },
       "position": {
-        "x": 440.0,
-        "y": 395.0
+        "x": 954.2,
+        "y": -850.0
       }
     },
     {
       "data": {
-        "id": "qSmbUWHLwFiRWG7dhJGA-1",
-        "name": "ASR1: Confidentiality of organization's data",
-        "label": "ASR1: Confidentiality of organization's data",
-        "metamodelEntity": "Asset\nSecurityRequirement",
-        "originalMetamodelEntity": "AssetSecurityRequirement",
-        "description": "ASR1: Confidentiality of organization's data is a case-study instance of the AssetSecurityRequirement entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AssetSecurityRequirement is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
+        "id": "cs4-br2",
+        "name": "BR2: Services and data must remain available 24/7",
+        "label": "BR2: Services and data must remain available 24/7",
+        "metamodelEntity": "BusinessRequirement",
+        "description": "BR2: Services and data must remain available 24/7 is an instance of the BusinessRequirement entity. Mission-critical requirement that the organization must guarantee (e.g., the confidentiality of the attachments and emails stored in users' inboxes). It drives one or more asset security requirements.",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "organization",
         "submetamodelLabel": "Organization",
         "possibleSourcesOfInformation": [
-          "Security requirement catalogues",
-          "Risk assessment and treatment plans",
-          "Data classification policy and asset criticality analysis",
-          "Compliance controls linked to specific assets"
+          "Business requirement catalogues",
+          "Governance documents",
+          "Risk registers",
+          "Compliance obligations",
+          "Interviews with business stakeholders"
         ],
+        "attributes": [],
         "outgoingRelations": [
           {
-            "id": "9SliPCzggZYN6JWVdhkB-3",
-            "name": "implementationOf",
-            "label": "implementationOf",
-            "source": "qSmbUWHLwFiRWG7dhJGA-1",
-            "sourceLabel": "ASR1: Confidentiality of organization's data",
-            "sourceCardinality": "1..*",
-            "target": "9SliPCzggZYN6JWVdhkB-2",
-            "targetLabel": "Confidentiality",
-            "targetCardinality": "1",
-            "cardinality": "Asset\nSecurityRequirement 1..* — 1 SecurityRequirement",
-            "description": "ASR1: Confidentiality of organization's data implementationOf Confidentiality."
+            "id": "cs4-br2-drivesSecurityRequirement-asr2",
+            "label": "drivesSecurityRequirement",
+            "name": "drivesSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs4-br2",
+            "target": "cs4-asr2",
+            "sourceLabel": "BR2: Services and data must remain available 24/7",
+            "targetLabel": "ASR2: Availability of services",
+            "sourceMetamodelEntity": "BusinessRequirement",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "BR2: Services and data must remain available 24/7 drivesSecurityRequirement ASR2: Availability of services.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-br2-drivesSecurityRequirement-asr3",
+            "label": "drivesSecurityRequirement",
+            "name": "drivesSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs4-br2",
+            "target": "cs4-asr3",
+            "sourceLabel": "BR2: Services and data must remain available 24/7",
+            "targetLabel": "ASR3: Availability of data",
+            "sourceMetamodelEntity": "BusinessRequirement",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "BR2: Services and data must remain available 24/7 drivesSecurityRequirement ASR3: Availability of data.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true
           }
         ],
         "incomingRelations": [
           {
-            "id": "xL1UhOB1JyQPO_Ga4dQB-1",
-            "name": "compromises",
-            "label": "compromises",
-            "source": "qzW-ANQ4cShhyDxj2iRk-29",
-            "sourceLabel": "AS7: Backdoor Implementation",
-            "sourceCardinality": "1..*",
-            "target": "qSmbUWHLwFiRWG7dhJGA-1",
-            "targetLabel": "ASR1: Confidentiality of organization's data",
-            "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 Asset\nSecurityRequirement",
-            "description": "AS7: Backdoor Implementation compromises ASR1: Confidentiality of organization's data."
-          },
-          {
-            "id": "qSmbUWHLwFiRWG7dhJGA-2",
-            "name": "drivesSecurityRequirement",
-            "label": "drivesSecurityRequirement",
-            "source": "qVrTcyufrUnFQZm5Z7Rl-5",
-            "sourceLabel": "BR1: Organization's data must remain confidential",
-            "sourceCardinality": "1..*",
-            "target": "qSmbUWHLwFiRWG7dhJGA-1",
-            "targetLabel": "ASR1: Confidentiality of organization's data",
-            "targetCardinality": "1..*",
-            "cardinality": "BusinessRequirement 1..* — 1..* Asset\nSecurityRequirement",
-            "description": "BR1: Organization's data must remain confidential drivesSecurityRequirement ASR1: Confidentiality of organization's data."
-          },
-          {
-            "id": "QCLqYGuow9h_xnNMhb7T-4",
-            "name": "hasSecurityRequirement",
-            "label": "hasSecurityRequirement",
-            "source": "QCLqYGuow9h_xnNMhb7T-2",
-            "sourceLabel": "Project Data",
+            "id": "cs4-org-hasBusinessRequirement-br2",
+            "label": "hasBusinessRequirement",
+            "name": "hasBusinessRequirement",
+            "kind": "relationship",
+            "source": "cs4-org",
+            "target": "cs4-br2",
+            "sourceLabel": "Government of Albania",
+            "targetLabel": "BR2: Services and data must remain available 24/7",
+            "sourceMetamodelEntity": "Organization",
+            "targetMetamodelEntity": "BusinessRequirement",
+            "description": "Government of Albania hasBusinessRequirement BR2: Services and data must remain available 24/7.",
             "sourceCardinality": "1",
-            "target": "qSmbUWHLwFiRWG7dhJGA-1",
-            "targetLabel": "ASR1: Confidentiality of organization's data",
             "targetCardinality": "1..*",
-            "cardinality": "Asset 1 — 1..* Asset\nSecurityRequirement",
-            "description": "Project Data hasSecurityRequirement ASR1: Confidentiality of organization's data."
-          },
-          {
-            "id": "PxmGDmhAHKnVwSBL0HCw-1",
-            "name": "impacts",
-            "label": "impacts",
-            "source": "JgCm936JxhOEmBgDc_UP-10",
-            "sourceLabel": "T1005",
-            "sourceCardinality": "",
-            "target": "qSmbUWHLwFiRWG7dhJGA-1",
-            "targetLabel": "ASR1: Confidentiality of organization's data",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "T1005 impacts ASR1: Confidentiality of organization's data."
+            "cardinality": "Organization 1 — 1..* BusinessRequirement",
+            "metamodelRelationship": "Organization hasBusinessRequirement BusinessRequirement",
+            "matchedMetamodelRelationship": true
           }
-        ],
-        "drawioId": "qSmbUWHLwFiRWG7dhJGA-1",
-        "drawioPosition": {
-          "x": -340.0,
-          "y": 415.0
-        },
-        "drawioGeometry": {
-          "x": -430.0,
-          "y": 390.0,
-          "width": 180.0,
-          "height": 50.0
-        },
-        "layoutWidth": 180.0,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 168.0
+        ]
       },
       "position": {
-        "x": 440.0,
-        "y": 505.0
+        "x": 1203.4,
+        "y": -380.7
       }
     },
     {
       "data": {
-        "id": "9SliPCzggZYN6JWVdhkB-2",
+        "id": "cs4-asr1",
+        "name": "ASR1: Data confidentiality",
+        "label": "ASR1: Data confidentiality",
+        "metamodelEntity": "AssetSecurityRequirement",
+        "description": "ASR1: Data confidentiality is an instance of the AssetSecurityRequirement entity. Application of a security requirement (confidentiality, integrity, or availability) to a mission-critical resource, i.e., an asset. Threat steps may compromise it, which links feasible steps to the business requirements they threaten (determinant D7, pattern P4).",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "possibleSourcesOfInformation": [
+          "Risk assessment reports",
+          "Security requirement catalogue",
+          "Data classification policy",
+          "Compliance control mapping",
+          "Asset criticality analysis"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-asr1-implementationOf-conf",
+            "label": "implementationOf",
+            "name": "implementationOf",
+            "kind": "relationship",
+            "source": "cs4-asr1",
+            "target": "cs4-conf",
+            "sourceLabel": "ASR1: Data confidentiality",
+            "targetLabel": "Confidentiality",
+            "sourceMetamodelEntity": "AssetSecurityRequirement",
+            "targetMetamodelEntity": "SecurityRequirement",
+            "description": "ASR1: Data confidentiality implementationOf Confidentiality.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+            "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-br1-drivesSecurityRequirement-asr1",
+            "label": "drivesSecurityRequirement",
+            "name": "drivesSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs4-br1",
+            "target": "cs4-asr1",
+            "sourceLabel": "BR1: Sensitive data must remain secure",
+            "targetLabel": "ASR1: Data confidentiality",
+            "sourceMetamodelEntity": "BusinessRequirement",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "BR1: Sensitive data must remain secure drivesSecurityRequirement ASR1: Data confidentiality.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-emails-hasSecurityRequirement-asr1",
+            "label": "hasSecurityRequirement",
+            "name": "hasSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs4-emails",
+            "target": "cs4-asr1",
+            "sourceLabel": "Emails",
+            "targetLabel": "ASR1: Data confidentiality",
+            "sourceMetamodelEntity": "Asset",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "Emails hasSecurityRequirement ASR1: Data confidentiality.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts3-compromises-asr1",
+            "label": "compromises",
+            "name": "compromises",
+            "kind": "relationship",
+            "source": "cs4-ts3",
+            "target": "cs4-asr1",
+            "sourceLabel": "TS3: Email exfiltration",
+            "targetLabel": "ASR1: Data confidentiality",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "TS3: Email exfiltration compromises ASR1: Data confidentiality.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
+            "metamodelRelationship": "ThreatStep compromises AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 951.7,
+        "y": -380.7
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-asr2",
+        "name": "ASR2: Availability of services",
+        "label": "ASR2: Availability of services",
+        "metamodelEntity": "AssetSecurityRequirement",
+        "description": "ASR2: Availability of services is an instance of the AssetSecurityRequirement entity. Application of a security requirement (confidentiality, integrity, or availability) to a mission-critical resource, i.e., an asset. Threat steps may compromise it, which links feasible steps to the business requirements they threaten (determinant D7, pattern P4).",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "possibleSourcesOfInformation": [
+          "Risk assessment reports",
+          "Security requirement catalogue",
+          "Data classification policy",
+          "Compliance control mapping",
+          "Asset criticality analysis"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-asr2-implementationOf-avail",
+            "label": "implementationOf",
+            "name": "implementationOf",
+            "kind": "relationship",
+            "source": "cs4-asr2",
+            "target": "cs4-avail",
+            "sourceLabel": "ASR2: Availability of services",
+            "targetLabel": "Availability",
+            "sourceMetamodelEntity": "AssetSecurityRequirement",
+            "targetMetamodelEntity": "SecurityRequirement",
+            "description": "ASR2: Availability of services implementationOf Availability.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+            "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-br2-drivesSecurityRequirement-asr2",
+            "label": "drivesSecurityRequirement",
+            "name": "drivesSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs4-br2",
+            "target": "cs4-asr2",
+            "sourceLabel": "BR2: Services and data must remain available 24/7",
+            "targetLabel": "ASR2: Availability of services",
+            "sourceMetamodelEntity": "BusinessRequirement",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "BR2: Services and data must remain available 24/7 drivesSecurityRequirement ASR2: Availability of services.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 1124.7,
+        "y": -171.7
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-asr3",
+        "name": "ASR3: Availability of data",
+        "label": "ASR3: Availability of data",
+        "metamodelEntity": "AssetSecurityRequirement",
+        "description": "ASR3: Availability of data is an instance of the AssetSecurityRequirement entity. Application of a security requirement (confidentiality, integrity, or availability) to a mission-critical resource, i.e., an asset. Threat steps may compromise it, which links feasible steps to the business requirements they threaten (determinant D7, pattern P4).",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "possibleSourcesOfInformation": [
+          "Risk assessment reports",
+          "Security requirement catalogue",
+          "Data classification policy",
+          "Compliance control mapping",
+          "Asset criticality analysis"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-asr3-implementationOf-avail",
+            "label": "implementationOf",
+            "name": "implementationOf",
+            "kind": "relationship",
+            "source": "cs4-asr3",
+            "target": "cs4-avail",
+            "sourceLabel": "ASR3: Availability of data",
+            "targetLabel": "Availability",
+            "sourceMetamodelEntity": "AssetSecurityRequirement",
+            "targetMetamodelEntity": "SecurityRequirement",
+            "description": "ASR3: Availability of data implementationOf Availability.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+            "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-br2-drivesSecurityRequirement-asr3",
+            "label": "drivesSecurityRequirement",
+            "name": "drivesSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs4-br2",
+            "target": "cs4-asr3",
+            "sourceLabel": "BR2: Services and data must remain available 24/7",
+            "targetLabel": "ASR3: Availability of data",
+            "sourceMetamodelEntity": "BusinessRequirement",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "BR2: Services and data must remain available 24/7 drivesSecurityRequirement ASR3: Availability of data.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-data-hasSecurityRequirement-asr3",
+            "label": "hasSecurityRequirement",
+            "name": "hasSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs4-data",
+            "target": "cs4-asr3",
+            "sourceLabel": "Data",
+            "targetLabel": "ASR3: Availability of data",
+            "sourceMetamodelEntity": "Asset",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "Data hasSecurityRequirement ASR3: Availability of data.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts4-compromises-asr3",
+            "label": "compromises",
+            "name": "compromises",
+            "kind": "relationship",
+            "source": "cs4-ts4",
+            "target": "cs4-asr3",
+            "sourceLabel": "TS4: File encryption",
+            "targetLabel": "ASR3: Availability of data",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "TS4: File encryption compromises ASR3: Availability of data.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
+            "metamodelRelationship": "ThreatStep compromises AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 1643.0,
+        "y": -171.7
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-conf",
         "name": "Confidentiality",
         "label": "Confidentiality",
         "metamodelEntity": "SecurityRequirement",
-        "originalMetamodelEntity": "SecurityRequirement",
-        "description": "Confidentiality is a case-study instance of the SecurityRequirement entity in the feasibility-oriented metamodel. It specializes the metamodel concept: SecurityRequirement is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
+        "description": "Confidentiality is an instance of the SecurityRequirement entity. Generic security property: confidentiality, integrity, or availability. Asset security requirements are implementations of it, and TTPs violate it.",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
         "submetamodel": "organization",
         "submetamodelLabel": "Organization",
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
+          "ISO/IEC 27001",
+          "NIST CSF or SP 800-53",
+          "CIS Controls",
+          "Internal security policies",
+          "Regulatory or compliance frameworks"
         ],
+        "attributes": [],
         "outgoingRelations": [],
         "incomingRelations": [
           {
-            "id": "9SliPCzggZYN6JWVdhkB-3",
-            "name": "implementationOf",
+            "id": "cs4-asr1-implementationOf-conf",
             "label": "implementationOf",
-            "source": "qSmbUWHLwFiRWG7dhJGA-1",
-            "sourceLabel": "ASR1: Confidentiality of organization's data",
-            "sourceCardinality": "1..*",
-            "target": "9SliPCzggZYN6JWVdhkB-2",
+            "name": "implementationOf",
+            "kind": "relationship",
+            "source": "cs4-asr1",
+            "target": "cs4-conf",
+            "sourceLabel": "ASR1: Data confidentiality",
             "targetLabel": "Confidentiality",
+            "sourceMetamodelEntity": "AssetSecurityRequirement",
+            "targetMetamodelEntity": "SecurityRequirement",
+            "description": "ASR1: Data confidentiality implementationOf Confidentiality.",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "Asset\nSecurityRequirement 1..* — 1 SecurityRequirement",
-            "description": "ASR1: Confidentiality of organization's data implementationOf Confidentiality."
+            "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+            "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+            "matchedMetamodelRelationship": true
           },
           {
-            "id": "zjPglk1kbyInOb65LJGi-1",
-            "name": "violates",
+            "id": "cs4-t3-violates-conf",
             "label": "violates",
-            "source": "JgCm936JxhOEmBgDc_UP-13",
-            "sourceLabel": "Backdoor",
-            "sourceCardinality": "",
-            "target": "9SliPCzggZYN6JWVdhkB-2",
+            "name": "violates",
+            "kind": "relationship",
+            "source": "cs4-t3",
+            "target": "cs4-conf",
+            "sourceLabel": "T1048.003",
             "targetLabel": "Confidentiality",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "Backdoor violates Confidentiality."
+            "sourceMetamodelEntity": "TTP",
+            "targetMetamodelEntity": "SecurityRequirement",
+            "description": "T1048.003 violates Confidentiality.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "TTP 1..* — 1 SecurityRequirement",
+            "metamodelRelationship": "TTP violates SecurityRequirement",
+            "matchedMetamodelRelationship": true
           }
-        ],
-        "drawioId": "9SliPCzggZYN6JWVdhkB-2",
-        "drawioPosition": {
-          "x": -570.0,
-          "y": 470.0
-        },
-        "drawioGeometry": {
-          "x": -660.0,
-          "y": 445.0,
-          "width": 180.0,
-          "height": 50.0
-        },
-        "layoutWidth": 180.0,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 168.0
+        ]
       },
       "position": {
-        "x": 210.0,
-        "y": 560.0
+        "x": 1341.1,
+        "y": -171.7
       }
     },
     {
       "data": {
-        "id": "QCLqYGuow9h_xnNMhb7T-2",
-        "name": "Project Data",
-        "label": "Project Data",
-        "metamodelEntity": "Asset",
-        "originalMetamodelEntity": "Asset",
-        "description": "Project Data is a case-study instance of the Asset entity in the feasibility-oriented metamodel. It specializes the metamodel concept: Asset is an entity in the feasibility-oriented metamodel. It is classified as instance specific information.",
+        "id": "cs4-avail",
+        "name": "Availability",
+        "label": "Availability",
+        "metamodelEntity": "SecurityRequirement",
+        "description": "Availability is an instance of the SecurityRequirement entity. Generic security property: confidentiality, integrity, or availability. Asset security requirements are implementations of it, and TTPs violate it.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "possibleSourcesOfInformation": [
+          "ISO/IEC 27001",
+          "NIST CSF or SP 800-53",
+          "CIS Controls",
+          "Internal security policies",
+          "Regulatory or compliance frameworks"
+        ],
+        "attributes": [],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "cs4-asr2-implementationOf-avail",
+            "label": "implementationOf",
+            "name": "implementationOf",
+            "kind": "relationship",
+            "source": "cs4-asr2",
+            "target": "cs4-avail",
+            "sourceLabel": "ASR2: Availability of services",
+            "targetLabel": "Availability",
+            "sourceMetamodelEntity": "AssetSecurityRequirement",
+            "targetMetamodelEntity": "SecurityRequirement",
+            "description": "ASR2: Availability of services implementationOf Availability.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+            "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-asr3-implementationOf-avail",
+            "label": "implementationOf",
+            "name": "implementationOf",
+            "kind": "relationship",
+            "source": "cs4-asr3",
+            "target": "cs4-avail",
+            "sourceLabel": "ASR3: Availability of data",
+            "targetLabel": "Availability",
+            "sourceMetamodelEntity": "AssetSecurityRequirement",
+            "targetMetamodelEntity": "SecurityRequirement",
+            "description": "ASR3: Availability of data implementationOf Availability.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+            "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-t4-violates-avail",
+            "label": "violates",
+            "name": "violates",
+            "kind": "relationship",
+            "source": "cs4-t4",
+            "target": "cs4-avail",
+            "sourceLabel": "T1486",
+            "targetLabel": "Availability",
+            "sourceMetamodelEntity": "TTP",
+            "targetMetamodelEntity": "SecurityRequirement",
+            "description": "T1486 violates Availability.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "TTP 1..* — 1 SecurityRequirement",
+            "metamodelRelationship": "TTP violates SecurityRequirement",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 1643.0,
+        "y": -31.6
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-infra",
+        "name": "Service Infra",
+        "label": "Service Infra",
+        "metamodelEntity": "Infrastructure",
+        "description": "Service Infra is an instance of the Infrastructure entity. A technical environment managed by the organization (e.g., production or development). It aggregates the nodes it is made of and the users who use it.",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "infrastructure",
         "submetamodelLabel": "Infrastructure",
         "possibleSourcesOfInformation": [
-          "Organizational documentation, policies, and business requirement catalogues",
-          "Asset inventory, CMDB, IAM directory, network inventory, and architecture diagrams",
-          "Configuration management, vulnerability scanning, EDR/SIEM inventory, and cloud-management exports",
-          "Interviews, questionnaires, and manual assessment of the target organization"
+          "Enterprise architecture diagrams",
+          "CMDB",
+          "Asset inventory",
+          "Network topology",
+          "Cloud inventory",
+          "Infrastructure-as-code repositories"
         ],
+        "attributes": [],
         "outgoingRelations": [
           {
-            "id": "QCLqYGuow9h_xnNMhb7T-4",
-            "name": "hasSecurityRequirement",
-            "label": "hasSecurityRequirement",
-            "source": "QCLqYGuow9h_xnNMhb7T-2",
-            "sourceLabel": "Project Data",
+            "id": "cs4-infra-madeBy-n1",
+            "label": "madeBy",
+            "name": "madeBy",
+            "kind": "relationship",
+            "source": "cs4-infra",
+            "target": "cs4-n1",
+            "sourceLabel": "Service Infra",
+            "targetLabel": "N1: Web Server",
+            "sourceMetamodelEntity": "Infrastructure",
+            "targetMetamodelEntity": "Node",
+            "description": "Service Infra madeBy N1: Web Server.",
             "sourceCardinality": "1",
-            "target": "qSmbUWHLwFiRWG7dhJGA-1",
-            "targetLabel": "ASR1: Confidentiality of organization's data",
             "targetCardinality": "1..*",
-            "cardinality": "Asset 1 — 1..* Asset\nSecurityRequirement",
-            "description": "Project Data hasSecurityRequirement ASR1: Confidentiality of organization's data."
+            "cardinality": "Infrastructure 1 — 1..* Node",
+            "metamodelRelationship": "Infrastructure madeBy Node",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-infra-madeBy-n2",
+            "label": "madeBy",
+            "name": "madeBy",
+            "kind": "relationship",
+            "source": "cs4-infra",
+            "target": "cs4-n2",
+            "sourceLabel": "Service Infra",
+            "targetLabel": "N2: Mail Server",
+            "sourceMetamodelEntity": "Infrastructure",
+            "targetMetamodelEntity": "Node",
+            "description": "Service Infra madeBy N2: Mail Server.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Infrastructure 1 — 1..* Node",
+            "metamodelRelationship": "Infrastructure madeBy Node",
+            "matchedMetamodelRelationship": true
           }
         ],
         "incomingRelations": [
           {
-            "id": "WG_jXR4R0mnxslE-pLWJ-2",
-            "name": "hostsResource",
-            "label": "hostsResource",
-            "source": "1cakm77nuum5QVv6bJuu-6",
-            "sourceLabel": "N1: Workstation",
-            "sourceCardinality": "",
-            "target": "QCLqYGuow9h_xnNMhb7T-2",
-            "targetLabel": "Project Data",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "N1: Workstation hostsResource Project Data."
-          },
-          {
-            "id": "sm1cul3d3wHS5KGZIJT--1",
-            "name": "targetsResource",
-            "label": "targetsResource",
-            "source": "qzW-ANQ4cShhyDxj2iRk-29",
-            "sourceLabel": "AS7: Backdoor Implementation",
-            "sourceCardinality": "",
-            "target": "QCLqYGuow9h_xnNMhb7T-2",
-            "targetLabel": "Project Data",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS7: Backdoor Implementation targetsResource Project Data."
+            "id": "cs4-org-manages-infra",
+            "label": "manages",
+            "name": "manages",
+            "kind": "relationship",
+            "source": "cs4-org",
+            "target": "cs4-infra",
+            "sourceLabel": "Government of Albania",
+            "targetLabel": "Service Infra",
+            "sourceMetamodelEntity": "Organization",
+            "targetMetamodelEntity": "Infrastructure",
+            "description": "Government of Albania manages Service Infra.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Organization 1 — 1..* Infrastructure",
+            "metamodelRelationship": "Organization manages Infrastructure",
+            "matchedMetamodelRelationship": true
           }
-        ],
-        "drawioId": "QCLqYGuow9h_xnNMhb7T-2",
-        "drawioPosition": {
-          "x": -130.0,
-          "y": 567.5
-        },
-        "drawioGeometry": {
-          "x": -200.0,
-          "y": 545.0,
-          "width": 140.0,
-          "height": 45.0
-        },
-        "layoutWidth": 140.0,
-        "layoutHeight": 45.0,
-        "textMaxWidth": 128.0
+        ]
       },
       "position": {
-        "x": 650.0,
-        "y": 657.5
+        "x": 811.6,
+        "y": -959.1
       }
     },
     {
       "data": {
-        "id": "JgCm936JxhOEmBgDc_UP-6",
-        "name": "T1588.002",
-        "label": "T1588.002",
-        "metamodelEntity": "TTP",
-        "originalMetamodelEntity": "TTP",
-        "description": "T1588.002 is a case-study instance of the TTP entity in the feasibility-oriented metamodel. It specializes the metamodel concept: TTP is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
+        "id": "cs4-n1",
+        "name": "N1: Web Server",
+        "label": "N1: Web Server",
+        "metamodelEntity": "Node",
+        "description": "N1: Web Server is an instance of the Node entity. Addressable computational or networked unit, such as a host, virtual machine, or container. It hosts resources, exposes ports, runs an operating system instance, and is the source or destination of connections. An attacker foothold on a node is a derived (inferred) fact produced by earlier threat steps.",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "CMDB",
+          "Network discovery scans",
+          "EDR or endpoint inventory",
+          "Cloud asset exports",
+          "Server inventory"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-n1-hasNodeType-nt",
+            "label": "hasNodeType",
+            "name": "hasNodeType",
+            "kind": "relationship",
+            "source": "cs4-n1",
+            "target": "cs4-nt",
+            "sourceLabel": "N1: Web Server",
+            "targetLabel": "Web Application Server",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "NodeType",
+            "description": "N1: Web Server hasNodeType Web Application Server.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Node 1..* — 1 NodeType",
+            "metamodelRelationship": "Node hasNodeType NodeType",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-n1-hostsResource-spi",
+            "label": "hostsResource",
+            "name": "hostsResource",
+            "kind": "relationship",
+            "source": "cs4-n1",
+            "target": "cs4-spi",
+            "sourceLabel": "N1: Web Server",
+            "targetLabel": "SharePoint Instance",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "ApplicationInstance",
+            "description": "N1: Web Server hostsResource SharePoint Instance.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Node 1..* — 1..* Resource",
+            "metamodelRelationship": "Node hostsResource Resource",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-n1-isDestination-cin",
+            "label": "isDestination",
+            "name": "isDestination",
+            "kind": "relationship",
+            "source": "cs4-n1",
+            "target": "cs4-cin",
+            "sourceLabel": "N1: Web Server",
+            "targetLabel": "Internet → N1 (scope: inbound)",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Connection",
+            "description": "N1: Web Server isDestination Internet → N1 (scope: inbound).",
+            "sourceCardinality": "0..1",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 0..1 — 0..* Connection",
+            "metamodelRelationship": "Node isDestination Connection",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-n1-exposesPort-p443",
+            "label": "exposesPort",
+            "name": "exposesPort",
+            "kind": "relationship",
+            "source": "cs4-n1",
+            "target": "cs4-p443",
+            "sourceLabel": "N1: Web Server",
+            "targetLabel": "443/TCP",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Port",
+            "description": "N1: Web Server exposesPort 443/TCP.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 1..* — 0..* Port",
+            "metamodelRelationship": "Node exposesPort Port",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-n1-isSource-cmail",
+            "label": "isSource",
+            "name": "isSource",
+            "kind": "relationship",
+            "source": "cs4-n1",
+            "target": "cs4-cmail",
+            "sourceLabel": "N1: Web Server",
+            "targetLabel": "N1 → N2 (scope: internal)",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Connection",
+            "description": "N1: Web Server isSource N1 → N2 (scope: internal).",
+            "sourceCardinality": "0..1",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 0..1 — 0..* Connection",
+            "metamodelRelationship": "Node isSource Connection",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-n1-hostsResource-data",
+            "label": "hostsResource",
+            "name": "hostsResource",
+            "kind": "relationship",
+            "source": "cs4-n1",
+            "target": "cs4-data",
+            "sourceLabel": "N1: Web Server",
+            "targetLabel": "Data",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Asset",
+            "description": "N1: Web Server hostsResource Data.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Node 1..* — 1..* Resource",
+            "metamodelRelationship": "Node hostsResource Resource",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-infra-madeBy-n1",
+            "label": "madeBy",
+            "name": "madeBy",
+            "kind": "relationship",
+            "source": "cs4-infra",
+            "target": "cs4-n1",
+            "sourceLabel": "Service Infra",
+            "targetLabel": "N1: Web Server",
+            "sourceMetamodelEntity": "Infrastructure",
+            "targetMetamodelEntity": "Node",
+            "description": "Service Infra madeBy N1: Web Server.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Infrastructure 1 — 1..* Node",
+            "metamodelRelationship": "Infrastructure madeBy Node",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 549.3,
+        "y": -740.3
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-n2",
+        "name": "N2: Mail Server",
+        "label": "N2: Mail Server",
+        "metamodelEntity": "Node",
+        "description": "N2: Mail Server is an instance of the Node entity. Addressable computational or networked unit, such as a host, virtual machine, or container. It hosts resources, exposes ports, runs an operating system instance, and is the source or destination of connections. An attacker foothold on a node is a derived (inferred) fact produced by earlier threat steps.",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "CMDB",
+          "Network discovery scans",
+          "EDR or endpoint inventory",
+          "Cloud asset exports",
+          "Server inventory"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-n2-isDestination-cmail",
+            "label": "isDestination",
+            "name": "isDestination",
+            "kind": "relationship",
+            "source": "cs4-n2",
+            "target": "cs4-cmail",
+            "sourceLabel": "N2: Mail Server",
+            "targetLabel": "N1 → N2 (scope: internal)",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Connection",
+            "description": "N2: Mail Server isDestination N1 → N2 (scope: internal).",
+            "sourceCardinality": "0..1",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 0..1 — 0..* Connection",
+            "metamodelRelationship": "Node isDestination Connection",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-n2-isSource-cout",
+            "label": "isSource",
+            "name": "isSource",
+            "kind": "relationship",
+            "source": "cs4-n2",
+            "target": "cs4-cout",
+            "sourceLabel": "N2: Mail Server",
+            "targetLabel": "N2 → Internet (scope: outbound)",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Connection",
+            "description": "N2: Mail Server isSource N2 → Internet (scope: outbound).",
+            "sourceCardinality": "0..1",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 0..1 — 0..* Connection",
+            "metamodelRelationship": "Node isSource Connection",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-n2-hostsResource-emails",
+            "label": "hostsResource",
+            "name": "hostsResource",
+            "kind": "relationship",
+            "source": "cs4-n2",
+            "target": "cs4-emails",
+            "sourceLabel": "N2: Mail Server",
+            "targetLabel": "Emails",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Asset",
+            "description": "N2: Mail Server hostsResource Emails.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Node 1..* — 1..* Resource",
+            "metamodelRelationship": "Node hostsResource Resource",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-infra-madeBy-n2",
+            "label": "madeBy",
+            "name": "madeBy",
+            "kind": "relationship",
+            "source": "cs4-infra",
+            "target": "cs4-n2",
+            "sourceLabel": "Service Infra",
+            "targetLabel": "N2: Mail Server",
+            "sourceMetamodelEntity": "Infrastructure",
+            "targetMetamodelEntity": "Node",
+            "description": "Service Infra madeBy N2: Mail Server.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Infrastructure 1 — 1..* Node",
+            "metamodelRelationship": "Infrastructure madeBy Node",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 778.7,
+        "y": -740.3
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-nt",
+        "name": "Web Application Server",
+        "label": "Web Application Server",
+        "metamodelEntity": "NodeType",
+        "description": "Web Application Server is an instance of the NodeType entity. Generic category of node, such as workstation, server, or container. Can be derived from general knowledge and frameworks such as MITRE D3FEND.",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
-        "submetamodel": "cyber-threat",
-        "submetamodelLabel": "Cyber threat",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
+          "CMDB classification schema",
+          "Infrastructure architecture standards",
+          "Cloud service catalogues",
+          "Enterprise reference architecture"
         ],
+        "attributes": [],
         "outgoingRelations": [],
         "incomingRelations": [
           {
-            "id": "JgCm936JxhOEmBgDc_UP-7",
-            "name": "implements",
-            "label": "implements",
-            "source": "qzW-ANQ4cShhyDxj2iRk-26",
-            "sourceLabel": "AS6: Deploy Cobalt Strike",
+            "id": "cs4-n1-hasNodeType-nt",
+            "label": "hasNodeType",
+            "name": "hasNodeType",
+            "kind": "relationship",
+            "source": "cs4-n1",
+            "target": "cs4-nt",
+            "sourceLabel": "N1: Web Server",
+            "targetLabel": "Web Application Server",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "NodeType",
+            "description": "N1: Web Server hasNodeType Web Application Server.",
             "sourceCardinality": "1..*",
-            "target": "JgCm936JxhOEmBgDc_UP-6",
-            "targetLabel": "T1588.002",
             "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "AS6: Deploy Cobalt Strike implements T1588.002."
+            "cardinality": "Node 1..* — 1 NodeType",
+            "metamodelRelationship": "Node hasNodeType NodeType",
+            "matchedMetamodelRelationship": true
           }
-        ],
-        "drawioId": "JgCm936JxhOEmBgDc_UP-6",
-        "drawioPosition": {
-          "x": 1445.0,
-          "y": 1060.0
-        },
-        "drawioGeometry": {
-          "x": 1410.0,
-          "y": 1035.0,
-          "width": 70.0,
-          "height": 50.0
-        },
-        "layoutWidth": 110,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 98
+        ]
       },
       "position": {
-        "x": 2225.0,
-        "y": 1150.0
+        "x": 400.5,
+        "y": -589.6
       }
     },
     {
       "data": {
-        "id": "JgCm936JxhOEmBgDc_UP-10",
-        "name": "T1005",
-        "label": "T1005",
+        "id": "cs4-spi",
+        "name": "SharePoint Instance",
+        "label": "SharePoint Instance",
+        "metamodelEntity": "ApplicationInstance",
+        "description": "SharePoint Instance is an instance of the ApplicationInstance entity. Specific installed or deployed instance of an application (e.g., the mail client running on a workstation, a JBoss server on a web server). The fact that a software vulnerability affects it is inferred by matching affected versions against the inventory.",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "Application inventory",
+          "CMDB",
+          "Deployment manifests",
+          "Kubernetes or container metadata",
+          "Cloud service inventory",
+          "Endpoint software inventory"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-spi-instanceOf-sp",
+            "label": "instanceOf",
+            "name": "instanceOf",
+            "kind": "relationship",
+            "source": "cs4-spi",
+            "target": "cs4-sp",
+            "sourceLabel": "SharePoint Instance",
+            "targetLabel": "Microsoft SharePoint",
+            "sourceMetamodelEntity": "ApplicationInstance",
+            "targetMetamodelEntity": "Application",
+            "description": "SharePoint Instance instanceOf Microsoft SharePoint.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "ApplicationInstance 1..* — 1 Application",
+            "metamodelRelationship": "ApplicationInstance instanceOf Application",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-n1-hostsResource-spi",
+            "label": "hostsResource",
+            "name": "hostsResource",
+            "kind": "relationship",
+            "source": "cs4-n1",
+            "target": "cs4-spi",
+            "sourceLabel": "N1: Web Server",
+            "targetLabel": "SharePoint Instance",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "ApplicationInstance",
+            "description": "N1: Web Server hostsResource SharePoint Instance.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Node 1..* — 1..* Resource",
+            "metamodelRelationship": "Node hostsResource Resource",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts1-targetsResource-spi",
+            "label": "targetsResource",
+            "name": "targetsResource",
+            "kind": "relationship",
+            "source": "cs4-ts1",
+            "target": "cs4-spi",
+            "sourceLabel": "TS1: Exploitation of SharePoint",
+            "targetLabel": "SharePoint Instance",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "ApplicationInstance",
+            "description": "TS1: Exploitation of SharePoint targetsResource SharePoint Instance.",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1 — 0..* Resource",
+            "metamodelRelationship": "ThreatStep targetsResource Resource",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 2049.7,
+        "y": -589.6
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-sp",
+        "name": "Microsoft SharePoint",
+        "label": "Microsoft SharePoint",
+        "metamodelEntity": "Application",
+        "description": "Microsoft SharePoint is an instance of the Application entity. Generic application product (e.g., Thunderbird, JBoss, SharePoint, Salesforce).",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "Application portfolio catalogue",
+          "Vendor documentation",
+          "Software catalogues",
+          "Product documentation",
+          "Application classification taxonomies"
+        ],
+        "attributes": [],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "cs4-spi-instanceOf-sp",
+            "label": "instanceOf",
+            "name": "instanceOf",
+            "kind": "relationship",
+            "source": "cs4-spi",
+            "target": "cs4-sp",
+            "sourceLabel": "SharePoint Instance",
+            "targetLabel": "Microsoft SharePoint",
+            "sourceMetamodelEntity": "ApplicationInstance",
+            "targetMetamodelEntity": "Application",
+            "description": "SharePoint Instance instanceOf Microsoft SharePoint.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "ApplicationInstance 1..* — 1 Application",
+            "metamodelRelationship": "ApplicationInstance instanceOf Application",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-cve-affects-sp",
+            "label": "affects",
+            "name": "affects",
+            "kind": "relationship",
+            "source": "cs4-cve",
+            "target": "cs4-sp",
+            "sourceLabel": "CVE-2019-0604",
+            "targetLabel": "Microsoft SharePoint",
+            "sourceMetamodelEntity": "SoftwareVulnerability",
+            "targetMetamodelEntity": "Application",
+            "description": "CVE-2019-0604 affects Microsoft SharePoint.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "SoftwareVulnerability 0..* — 1..* Application",
+            "metamodelRelationship": "SoftwareVulnerability affects Application",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 2307.6,
+        "y": -380.7
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-cve",
+        "name": "CVE-2019-0604",
+        "label": "CVE-2019-0604",
+        "metamodelEntity": "SoftwareVulnerability",
+        "description": "CVE-2019-0604 is an instance of the SoftwareVulnerability entity. Weakness rooted in software design or implementation (e.g., a CVE entry), linked to the affected operating systems or applications. The fact that it affects a specific instance is inferred knowledge.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "NVD/CVE",
+          "Vendor advisories",
+          "Software composition analysis tools",
+          "Vulnerability scanner results",
+          "Exploit databases",
+          "Proof-of-concept repositories"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-cve-affects-sp",
+            "label": "affects",
+            "name": "affects",
+            "kind": "relationship",
+            "source": "cs4-cve",
+            "target": "cs4-sp",
+            "sourceLabel": "CVE-2019-0604",
+            "targetLabel": "Microsoft SharePoint",
+            "sourceMetamodelEntity": "SoftwareVulnerability",
+            "targetMetamodelEntity": "Application",
+            "description": "CVE-2019-0604 affects Microsoft SharePoint.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "SoftwareVulnerability 0..* — 1..* Application",
+            "metamodelRelationship": "SoftwareVulnerability affects Application",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-ts1-exploits-cve",
+            "label": "exploits",
+            "name": "exploits",
+            "kind": "relationship",
+            "source": "cs4-ts1",
+            "target": "cs4-cve",
+            "sourceLabel": "TS1: Exploitation of SharePoint",
+            "targetLabel": "CVE-2019-0604",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "SoftwareVulnerability",
+            "description": "TS1: Exploitation of SharePoint exploits CVE-2019-0604.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1..* — 0..* Vulnerability",
+            "metamodelRelationship": "ThreatStep exploits Vulnerability",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-t1-exploitsVulnerability-cve",
+            "label": "exploitsVulnerability",
+            "name": "exploitsVulnerability",
+            "kind": "relationship",
+            "source": "cs4-t1",
+            "target": "cs4-cve",
+            "sourceLabel": "T1190",
+            "targetLabel": "CVE-2019-0604",
+            "sourceMetamodelEntity": "TTP",
+            "targetMetamodelEntity": "SoftwareVulnerability",
+            "description": "T1190 exploitsVulnerability CVE-2019-0604.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..1",
+            "cardinality": "TTP 1..* — 0..1 Vulnerability",
+            "metamodelRelationship": "TTP exploitsVulnerability Vulnerability",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 2331.8,
+        "y": -740.3
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-cin",
+        "name": "Internet → N1 (scope: inbound)",
+        "label": "Internet → N1 (scope: inbound)",
+        "metamodelEntity": "Connection",
+        "description": "Internet → N1 (scope: inbound) is an instance of the Connection entity. Logical communication between endpoints, defining reachability. Each connection has a destination port and a scope: an internal connection links two nodes of the infrastructure; an inbound connection has only a destination node and represents reachability from outside (e.g., the Internet); an outbound connection has only a source node and represents the ability to reach external endpoints. The boundary of the infrastructure is therefore represented without a dedicated entity: an exposed port is reachable from outside only if an inbound connection targets it.",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "Network topology maps",
+          "Firewall rules",
+          "Security groups",
+          "NetFlow or IPFIX records",
+          "Cloud flow logs",
+          "Service dependency maps",
+          "Perimeter firewall and proxy policies and external attack-surface scans for inbound and outbound connections"
+        ],
+        "attributes": [
+          "scope = inbound"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "cs4-cin-hasDestinationPort-p443",
+            "label": "hasDestinationPort",
+            "name": "hasDestinationPort",
+            "kind": "relationship",
+            "source": "cs4-cin",
+            "target": "cs4-p443",
+            "sourceLabel": "Internet → N1 (scope: inbound)",
+            "targetLabel": "443/TCP",
+            "sourceMetamodelEntity": "Connection",
+            "targetMetamodelEntity": "Port",
+            "description": "Internet → N1 (scope: inbound) hasDestinationPort 443/TCP.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Connection 1..* — 1 Port",
+            "metamodelRelationship": "Connection hasDestinationPort Port",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-n1-isDestination-cin",
+            "label": "isDestination",
+            "name": "isDestination",
+            "kind": "relationship",
+            "source": "cs4-n1",
+            "target": "cs4-cin",
+            "sourceLabel": "N1: Web Server",
+            "targetLabel": "Internet → N1 (scope: inbound)",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Connection",
+            "description": "N1: Web Server isDestination Internet → N1 (scope: inbound).",
+            "sourceCardinality": "0..1",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 0..1 — 0..* Connection",
+            "metamodelRelationship": "Node isDestination Connection",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 214.5,
+        "y": -589.6
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-p443",
+        "name": "443/TCP",
+        "label": "443/TCP",
+        "metamodelEntity": "Port",
+        "description": "443/TCP is an instance of the Port entity. Addressable service access point exposed by a node, through which communication can be directed to a process or service. Required to represent preconditions involving exposure.",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "Network scan results",
+          "Vulnerability scanner output",
+          "Firewall rules",
+          "Security group configurations",
+          "Host listening-service inspection"
+        ],
+        "attributes": [],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "cs4-n1-exposesPort-p443",
+            "label": "exposesPort",
+            "name": "exposesPort",
+            "kind": "relationship",
+            "source": "cs4-n1",
+            "target": "cs4-p443",
+            "sourceLabel": "N1: Web Server",
+            "targetLabel": "443/TCP",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Port",
+            "description": "N1: Web Server exposesPort 443/TCP.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 1..* — 0..* Port",
+            "metamodelRelationship": "Node exposesPort Port",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-cin-hasDestinationPort-p443",
+            "label": "hasDestinationPort",
+            "name": "hasDestinationPort",
+            "kind": "relationship",
+            "source": "cs4-cin",
+            "target": "cs4-p443",
+            "sourceLabel": "Internet → N1 (scope: inbound)",
+            "targetLabel": "443/TCP",
+            "sourceMetamodelEntity": "Connection",
+            "targetMetamodelEntity": "Port",
+            "description": "Internet → N1 (scope: inbound) hasDestinationPort 443/TCP.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Connection 1..* — 1 Port",
+            "metamodelRelationship": "Connection hasDestinationPort Port",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 114.1,
+        "y": -380.7
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-cmail",
+        "name": "N1 → N2 (scope: internal)",
+        "label": "N1 → N2 (scope: internal)",
+        "metamodelEntity": "Connection",
+        "description": "N1 → N2 (scope: internal) is an instance of the Connection entity. Logical communication between endpoints, defining reachability. Each connection has a destination port and a scope: an internal connection links two nodes of the infrastructure; an inbound connection has only a destination node and represents reachability from outside (e.g., the Internet); an outbound connection has only a source node and represents the ability to reach external endpoints. The boundary of the infrastructure is therefore represented without a dedicated entity: an exposed port is reachable from outside only if an inbound connection targets it.",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "Network topology maps",
+          "Firewall rules",
+          "Security groups",
+          "NetFlow or IPFIX records",
+          "Cloud flow logs",
+          "Service dependency maps",
+          "Perimeter firewall and proxy policies and external attack-surface scans for inbound and outbound connections"
+        ],
+        "attributes": [
+          "scope = internal"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "cs4-cmail-hasDestinationPort-p25",
+            "label": "hasDestinationPort",
+            "name": "hasDestinationPort",
+            "kind": "relationship",
+            "source": "cs4-cmail",
+            "target": "cs4-p25",
+            "sourceLabel": "N1 → N2 (scope: internal)",
+            "targetLabel": "25/TCP",
+            "sourceMetamodelEntity": "Connection",
+            "targetMetamodelEntity": "Port",
+            "description": "N1 → N2 (scope: internal) hasDestinationPort 25/TCP.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Connection 1..* — 1 Port",
+            "metamodelRelationship": "Connection hasDestinationPort Port",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-n1-isSource-cmail",
+            "label": "isSource",
+            "name": "isSource",
+            "kind": "relationship",
+            "source": "cs4-n1",
+            "target": "cs4-cmail",
+            "sourceLabel": "N1: Web Server",
+            "targetLabel": "N1 → N2 (scope: internal)",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Connection",
+            "description": "N1: Web Server isSource N1 → N2 (scope: internal).",
+            "sourceCardinality": "0..1",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 0..1 — 0..* Connection",
+            "metamodelRelationship": "Node isSource Connection",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-n2-isDestination-cmail",
+            "label": "isDestination",
+            "name": "isDestination",
+            "kind": "relationship",
+            "source": "cs4-n2",
+            "target": "cs4-cmail",
+            "sourceLabel": "N2: Mail Server",
+            "targetLabel": "N1 → N2 (scope: internal)",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Connection",
+            "description": "N2: Mail Server isDestination N1 → N2 (scope: internal).",
+            "sourceCardinality": "0..1",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 0..1 — 0..* Connection",
+            "metamodelRelationship": "Node isDestination Connection",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 589.0,
+        "y": -589.6
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-p25",
+        "name": "25/TCP",
+        "label": "25/TCP",
+        "metamodelEntity": "Port",
+        "description": "25/TCP is an instance of the Port entity. Addressable service access point exposed by a node, through which communication can be directed to a process or service. Required to represent preconditions involving exposure.",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "Network scan results",
+          "Vulnerability scanner output",
+          "Firewall rules",
+          "Security group configurations",
+          "Host listening-service inspection"
+        ],
+        "attributes": [],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "cs4-cmail-hasDestinationPort-p25",
+            "label": "hasDestinationPort",
+            "name": "hasDestinationPort",
+            "kind": "relationship",
+            "source": "cs4-cmail",
+            "target": "cs4-p25",
+            "sourceLabel": "N1 → N2 (scope: internal)",
+            "targetLabel": "25/TCP",
+            "sourceMetamodelEntity": "Connection",
+            "targetMetamodelEntity": "Port",
+            "description": "N1 → N2 (scope: internal) hasDestinationPort 25/TCP.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Connection 1..* — 1 Port",
+            "metamodelRelationship": "Connection hasDestinationPort Port",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 547.5,
+        "y": -380.7
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-cout",
+        "name": "N2 → Internet (scope: outbound)",
+        "label": "N2 → Internet (scope: outbound)",
+        "metamodelEntity": "Connection",
+        "description": "N2 → Internet (scope: outbound) is an instance of the Connection entity. Logical communication between endpoints, defining reachability. Each connection has a destination port and a scope: an internal connection links two nodes of the infrastructure; an inbound connection has only a destination node and represents reachability from outside (e.g., the Internet); an outbound connection has only a source node and represents the ability to reach external endpoints. The boundary of the infrastructure is therefore represented without a dedicated entity: an exposed port is reachable from outside only if an inbound connection targets it.",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "Network topology maps",
+          "Firewall rules",
+          "Security groups",
+          "NetFlow or IPFIX records",
+          "Cloud flow logs",
+          "Service dependency maps",
+          "Perimeter firewall and proxy policies and external attack-surface scans for inbound and outbound connections"
+        ],
+        "attributes": [
+          "scope = outbound"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "cs4-cout-hasDestinationPort-p80",
+            "label": "hasDestinationPort",
+            "name": "hasDestinationPort",
+            "kind": "relationship",
+            "source": "cs4-cout",
+            "target": "cs4-p80",
+            "sourceLabel": "N2 → Internet (scope: outbound)",
+            "targetLabel": "80/TCP",
+            "sourceMetamodelEntity": "Connection",
+            "targetMetamodelEntity": "Port",
+            "description": "N2 → Internet (scope: outbound) hasDestinationPort 80/TCP.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Connection 1..* — 1 Port",
+            "metamodelRelationship": "Connection hasDestinationPort Port",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-n2-isSource-cout",
+            "label": "isSource",
+            "name": "isSource",
+            "kind": "relationship",
+            "source": "cs4-n2",
+            "target": "cs4-cout",
+            "sourceLabel": "N2: Mail Server",
+            "targetLabel": "N2 → Internet (scope: outbound)",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Connection",
+            "description": "N2: Mail Server isSource N2 → Internet (scope: outbound).",
+            "sourceCardinality": "0..1",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 0..1 — 0..* Connection",
+            "metamodelRelationship": "Node isSource Connection",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 785.5,
+        "y": -589.6
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-p80",
+        "name": "80/TCP",
+        "label": "80/TCP",
+        "metamodelEntity": "Port",
+        "description": "80/TCP is an instance of the Port entity. Addressable service access point exposed by a node, through which communication can be directed to a process or service. Required to represent preconditions involving exposure.",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "Network scan results",
+          "Vulnerability scanner output",
+          "Firewall rules",
+          "Security group configurations",
+          "Host listening-service inspection"
+        ],
+        "attributes": [],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "cs4-cout-hasDestinationPort-p80",
+            "label": "hasDestinationPort",
+            "name": "hasDestinationPort",
+            "kind": "relationship",
+            "source": "cs4-cout",
+            "target": "cs4-p80",
+            "sourceLabel": "N2 → Internet (scope: outbound)",
+            "targetLabel": "80/TCP",
+            "sourceMetamodelEntity": "Connection",
+            "targetMetamodelEntity": "Port",
+            "description": "N2 → Internet (scope: outbound) hasDestinationPort 80/TCP.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Connection 1..* — 1 Port",
+            "metamodelRelationship": "Connection hasDestinationPort Port",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 731.0,
+        "y": -380.7
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-emails",
+        "name": "Emails",
+        "label": "Emails",
+        "metamodelEntity": "Asset",
+        "description": "Emails is an instance of the Asset entity. A resource with an associated asset security requirement, i.e., a mission-critical resource (e.g., the emails stored on the mail server).",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "CMDB",
+          "Business impact analysis",
+          "Asset ownership catalogue",
+          "Data or service ownership records",
+          "Enterprise architecture documentation"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-emails-hasSecurityRequirement-asr1",
+            "label": "hasSecurityRequirement",
+            "name": "hasSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs4-emails",
+            "target": "cs4-asr1",
+            "sourceLabel": "Emails",
+            "targetLabel": "ASR1: Data confidentiality",
+            "sourceMetamodelEntity": "Asset",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "Emails hasSecurityRequirement ASR1: Data confidentiality.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-n2-hostsResource-emails",
+            "label": "hostsResource",
+            "name": "hostsResource",
+            "kind": "relationship",
+            "source": "cs4-n2",
+            "target": "cs4-emails",
+            "sourceLabel": "N2: Mail Server",
+            "targetLabel": "Emails",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Asset",
+            "description": "N2: Mail Server hostsResource Emails.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Node 1..* — 1..* Resource",
+            "metamodelRelationship": "Node hostsResource Resource",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts3-targetsResource-emails",
+            "label": "targetsResource",
+            "name": "targetsResource",
+            "kind": "relationship",
+            "source": "cs4-ts3",
+            "target": "cs4-emails",
+            "sourceLabel": "TS3: Email exfiltration",
+            "targetLabel": "Emails",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "Asset",
+            "description": "TS3: Email exfiltration targetsResource Emails.",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1 — 0..* Resource",
+            "metamodelRelationship": "ThreatStep targetsResource Resource",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 1137.7,
+        "y": -589.6
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-data",
+        "name": "Data",
+        "label": "Data",
+        "metamodelEntity": "Asset",
+        "description": "Data is an instance of the Asset entity. A resource with an associated asset security requirement, i.e., a mission-critical resource (e.g., the emails stored on the mail server).",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "CMDB",
+          "Business impact analysis",
+          "Asset ownership catalogue",
+          "Data or service ownership records",
+          "Enterprise architecture documentation"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-data-hasSecurityRequirement-asr3",
+            "label": "hasSecurityRequirement",
+            "name": "hasSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs4-data",
+            "target": "cs4-asr3",
+            "sourceLabel": "Data",
+            "targetLabel": "ASR3: Availability of data",
+            "sourceMetamodelEntity": "Asset",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "Data hasSecurityRequirement ASR3: Availability of data.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-n1-hostsResource-data",
+            "label": "hostsResource",
+            "name": "hostsResource",
+            "kind": "relationship",
+            "source": "cs4-n1",
+            "target": "cs4-data",
+            "sourceLabel": "N1: Web Server",
+            "targetLabel": "Data",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Asset",
+            "description": "N1: Web Server hostsResource Data.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Node 1..* — 1..* Resource",
+            "metamodelRelationship": "Node hostsResource Resource",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts4-targetsResource-data",
+            "label": "targetsResource",
+            "name": "targetsResource",
+            "kind": "relationship",
+            "source": "cs4-ts4",
+            "target": "cs4-data",
+            "sourceLabel": "TS4: File encryption",
+            "targetLabel": "Data",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "Asset",
+            "description": "TS4: File encryption targetsResource Data.",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1 — 0..* Resource",
+            "metamodelRelationship": "ThreatStep targetsResource Resource",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 1643.0,
+        "y": -380.7
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-actor",
+        "name": "Iranian Actor",
+        "label": "Iranian Actor",
+        "metamodelEntity": "ThreatActor",
+        "description": "Iranian Actor is an instance of the ThreatActor entity. The entity that originated the threat (e.g., Star Blizzard). It may have aliases, may be related to an adversary group, initiates threats, and has an expertise.",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "CTI reports",
+          "Actor profiles",
+          "CERT or government advisories",
+          "Incident reports",
+          "Threat intelligence platforms"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-actor-relatedTo-adv",
+            "label": "relatedTo",
+            "name": "relatedTo",
+            "kind": "relationship",
+            "source": "cs4-actor",
+            "target": "cs4-adv",
+            "sourceLabel": "Iranian Actor",
+            "targetLabel": "HomeLand Justice",
+            "sourceMetamodelEntity": "ThreatActor",
+            "targetMetamodelEntity": "Adversary",
+            "description": "Iranian Actor relatedTo HomeLand Justice.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatActor 1..* — 0..* Adversary",
+            "metamodelRelationship": "ThreatActor relatedTo Adversary",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-actor-initiates-threat",
+            "label": "initiates",
+            "name": "initiates",
+            "kind": "relationship",
+            "source": "cs4-actor",
+            "target": "cs4-threat",
+            "sourceLabel": "Iranian Actor",
+            "targetLabel": "Cyber attack against the Government of Albania",
+            "sourceMetamodelEntity": "ThreatActor",
+            "targetMetamodelEntity": "Threat",
+            "description": "Iranian Actor initiates Cyber attack against the Government of Albania.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "ThreatActor 1 — 1..* Threat",
+            "metamodelRelationship": "ThreatActor initiates Threat",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": []
+      },
+      "position": {
+        "x": 2235.7,
+        "y": -1448.9
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-adv",
+        "name": "HomeLand Justice",
+        "label": "HomeLand Justice",
+        "metamodelEntity": "Adversary",
+        "description": "HomeLand Justice is an instance of the Adversary entity. Adversary group or actor with which a threat actor is associated (e.g., foreign security services). Supports contextualization but does not determine feasibility on its own.",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "Threat actor profiles",
+          "Attribution reports",
+          "Incident reports",
+          "Malware-family analyses",
+          "CTI platform entities"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-adv-hasAdversaryType-advt",
+            "label": "hasAdversaryType",
+            "name": "hasAdversaryType",
+            "kind": "relationship",
+            "source": "cs4-adv",
+            "target": "cs4-advt",
+            "sourceLabel": "HomeLand Justice",
+            "targetLabel": "State-sponsored Actor",
+            "sourceMetamodelEntity": "Adversary",
+            "targetMetamodelEntity": "AdversaryType",
+            "description": "HomeLand Justice hasAdversaryType State-sponsored Actor.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Adversary 1..* — 1 AdversaryType",
+            "metamodelRelationship": "Adversary hasAdversaryType AdversaryType",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-actor-relatedTo-adv",
+            "label": "relatedTo",
+            "name": "relatedTo",
+            "kind": "relationship",
+            "source": "cs4-actor",
+            "target": "cs4-adv",
+            "sourceLabel": "Iranian Actor",
+            "targetLabel": "HomeLand Justice",
+            "sourceMetamodelEntity": "ThreatActor",
+            "targetMetamodelEntity": "Adversary",
+            "description": "Iranian Actor relatedTo HomeLand Justice.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatActor 1..* — 0..* Adversary",
+            "metamodelRelationship": "ThreatActor relatedTo Adversary",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 2340.5,
+        "y": -1297.0
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-advt",
+        "name": "State-sponsored Actor",
+        "label": "State-sponsored Actor",
+        "metamodelEntity": "AdversaryType",
+        "description": "State-sponsored Actor is an instance of the AdversaryType entity. Generic category of adversary, such as APT, state-sponsored actor, or cybercriminal.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "Threat actor taxonomies",
+          "CTI platform schemas",
+          "Government threat reports",
+          "Academic threat models",
+          "Industry threat classifications"
+        ],
+        "attributes": [],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "cs4-adv-hasAdversaryType-advt",
+            "label": "hasAdversaryType",
+            "name": "hasAdversaryType",
+            "kind": "relationship",
+            "source": "cs4-adv",
+            "target": "cs4-advt",
+            "sourceLabel": "HomeLand Justice",
+            "targetLabel": "State-sponsored Actor",
+            "sourceMetamodelEntity": "Adversary",
+            "targetMetamodelEntity": "AdversaryType",
+            "description": "HomeLand Justice hasAdversaryType State-sponsored Actor.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Adversary 1..* — 1 AdversaryType",
+            "metamodelRelationship": "Adversary hasAdversaryType AdversaryType",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 2340.5,
+        "y": -1122.2
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-threat",
+        "name": "Cyber attack against the Government of Albania",
+        "label": "Cyber attack against the Government of Albania",
+        "metamodelEntity": "Threat",
+        "description": "Cyber attack against the Government of Albania is an instance of the Threat entity. Threat initiated by a threat actor (e.g., a phishing attack). A threat is a sequence of atomic threat steps and starts with its first step.",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "Threat intelligence reports",
+          "Campaign assessments",
+          "Incident timelines",
+          "Risk or threat assessments",
+          "Adversary activity reports"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-threat-partsOf-camp",
+            "label": "partsOf",
+            "name": "partsOf",
+            "kind": "relationship",
+            "source": "cs4-threat",
+            "target": "cs4-camp",
+            "sourceLabel": "Cyber attack against the Government of Albania",
+            "targetLabel": "Campaign against the Albanian government",
+            "sourceMetamodelEntity": "Threat",
+            "targetMetamodelEntity": "Campaign",
+            "description": "Cyber attack against the Government of Albania partsOf Campaign against the Albanian government.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Threat 1..* — 1 Campaign",
+            "metamodelRelationship": "Threat partsOf Campaign",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-threat-startsWith-ts1",
+            "label": "startsWith",
+            "name": "startsWith",
+            "kind": "relationship",
+            "source": "cs4-threat",
+            "target": "cs4-ts1",
+            "sourceLabel": "Cyber attack against the Government of Albania",
+            "targetLabel": "TS1: Exploitation of SharePoint",
+            "sourceMetamodelEntity": "Threat",
+            "targetMetamodelEntity": "ThreatStep",
+            "description": "Cyber attack against the Government of Albania startsWith TS1: Exploitation of SharePoint.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1",
+            "cardinality": "Threat 1 — 1 ThreatStep",
+            "metamodelRelationship": "Threat startsWith ThreatStep",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-actor-initiates-threat",
+            "label": "initiates",
+            "name": "initiates",
+            "kind": "relationship",
+            "source": "cs4-actor",
+            "target": "cs4-threat",
+            "sourceLabel": "Iranian Actor",
+            "targetLabel": "Cyber attack against the Government of Albania",
+            "sourceMetamodelEntity": "ThreatActor",
+            "targetMetamodelEntity": "Threat",
+            "description": "Iranian Actor initiates Cyber attack against the Government of Albania.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "ThreatActor 1 — 1..* Threat",
+            "metamodelRelationship": "ThreatActor initiates Threat",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 2132.8,
+        "y": -1297.0
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-camp",
+        "name": "Campaign against the Albanian government",
+        "label": "Campaign against the Albanian government",
+        "metamodelEntity": "Campaign",
+        "description": "Campaign against the Albanian government is an instance of the Campaign entity. Coherent set of threats sharing operational intent, temporal continuity, or targeting characteristics. It may focus on sectors and target countries or international bodies (pattern P1).",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "CTI campaign reports",
+          "Government or CERT advisories",
+          "Threat intelligence platform records",
+          "Incident reports linking multiple events"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-camp-targets-al",
+            "label": "targets",
+            "name": "targets",
+            "kind": "relationship",
+            "source": "cs4-camp",
+            "target": "cs4-al",
+            "sourceLabel": "Campaign against the Albanian government",
+            "targetLabel": "Albania",
+            "sourceMetamodelEntity": "Campaign",
+            "targetMetamodelEntity": "HomeCountry",
+            "description": "Campaign against the Albanian government targets Albania.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "Campaign 0..* — 0..* HomeCountry",
+            "metamodelRelationship": "Campaign targets HomeCountry",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-camp-focusesOn-gov",
+            "label": "focusesOn",
+            "name": "focusesOn",
+            "kind": "relationship",
+            "source": "cs4-camp",
+            "target": "cs4-gov",
+            "sourceLabel": "Campaign against the Albanian government",
+            "targetLabel": "Government",
+            "sourceMetamodelEntity": "Campaign",
+            "targetMetamodelEntity": "Sector",
+            "description": "Campaign against the Albanian government focusesOn Government.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "Campaign 0..* — 0..* Sector",
+            "metamodelRelationship": "Campaign focusesOn Sector",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-threat-partsOf-camp",
+            "label": "partsOf",
+            "name": "partsOf",
+            "kind": "relationship",
+            "source": "cs4-threat",
+            "target": "cs4-camp",
+            "sourceLabel": "Cyber attack against the Government of Albania",
+            "targetLabel": "Campaign against the Albanian government",
+            "sourceMetamodelEntity": "Threat",
+            "targetMetamodelEntity": "Campaign",
+            "description": "Cyber attack against the Government of Albania partsOf Campaign against the Albanian government.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "Threat 1..* — 1 Campaign",
+            "metamodelRelationship": "Threat partsOf Campaign",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 663.4,
+        "y": -1122.2
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts1",
+        "name": "TS1: Exploitation of SharePoint",
+        "label": "TS1: Exploitation of SharePoint",
+        "metamodelEntity": "ThreatStep",
+        "description": "TS1: Exploitation of SharePoint is an instance of the ThreatStep entity. Implementation, by a specific threat actor, of a generic TTP (e.g., 'phishing with a PDF with a malicious link embedded'). A threat step is feasible if and only if its precondition, a typed graph pattern over the metamodel vocabulary, has a match in the instance graph on the entities the step refers to and no negative pattern (e.g., a countering security control) applies. Effects of feasible steps are added as derived facts.",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "Incident timeline reconstruction",
+          "CTI reports describing concrete actions",
+          "SIEM or EDR detections",
+          "Forensic evidence",
+          "Investigation notes"
+        ],
+        "attributes": [],
+        "feasibility": {
+          "step": "TS1",
+          "technique": "T1190",
+          "precondition": "An application instance whose version is in the range affected by a software vulnerability runs on a node targeted by an inbound connection on the application port",
+          "satisfyingEntities": "SharePoint instance, CVE-2019-0604, N1, inbound connection",
+          "original": "feasible",
+          "variant": "undetermined"
+        },
+        "outgoingRelations": [
+          {
+            "id": "cs4-ts1-targetsResource-spi",
+            "label": "targetsResource",
+            "name": "targetsResource",
+            "kind": "relationship",
+            "source": "cs4-ts1",
+            "target": "cs4-spi",
+            "sourceLabel": "TS1: Exploitation of SharePoint",
+            "targetLabel": "SharePoint Instance",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "ApplicationInstance",
+            "description": "TS1: Exploitation of SharePoint targetsResource SharePoint Instance.",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1 — 0..* Resource",
+            "metamodelRelationship": "ThreatStep targetsResource Resource",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts1-exploits-cve",
+            "label": "exploits",
+            "name": "exploits",
+            "kind": "relationship",
+            "source": "cs4-ts1",
+            "target": "cs4-cve",
+            "sourceLabel": "TS1: Exploitation of SharePoint",
+            "targetLabel": "CVE-2019-0604",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "SoftwareVulnerability",
+            "description": "TS1: Exploitation of SharePoint exploits CVE-2019-0604.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1..* — 0..* Vulnerability",
+            "metamodelRelationship": "ThreatStep exploits Vulnerability",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts1-followedBy-ts2",
+            "label": "followedBy",
+            "name": "followedBy",
+            "kind": "relationship",
+            "source": "cs4-ts1",
+            "target": "cs4-ts2",
+            "sourceLabel": "TS1: Exploitation of SharePoint",
+            "targetLabel": "TS2: Webshell to maintain persistence",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "ThreatStep",
+            "description": "TS1: Exploitation of SharePoint followedBy TS2: Webshell to maintain persistence.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
+            "metamodelRelationship": "ThreatStep followedBy ThreatStep",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts1-implements-t1",
+            "label": "implements",
+            "name": "implements",
+            "kind": "relationship",
+            "source": "cs4-ts1",
+            "target": "cs4-t1",
+            "sourceLabel": "TS1: Exploitation of SharePoint",
+            "targetLabel": "T1190",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "TTP",
+            "description": "TS1: Exploitation of SharePoint implements T1190.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "metamodelRelationship": "ThreatStep implements TTP",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-threat-startsWith-ts1",
+            "label": "startsWith",
+            "name": "startsWith",
+            "kind": "relationship",
+            "source": "cs4-threat",
+            "target": "cs4-ts1",
+            "sourceLabel": "Cyber attack against the Government of Albania",
+            "targetLabel": "TS1: Exploitation of SharePoint",
+            "sourceMetamodelEntity": "Threat",
+            "targetMetamodelEntity": "ThreatStep",
+            "description": "Cyber attack against the Government of Albania startsWith TS1: Exploitation of SharePoint.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1",
+            "cardinality": "Threat 1 — 1 ThreatStep",
+            "metamodelRelationship": "Threat startsWith ThreatStep",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 2148.3,
+        "y": -1122.2
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts2",
+        "name": "TS2: Webshell to maintain persistence",
+        "label": "TS2: Webshell to maintain persistence",
+        "metamodelEntity": "ThreatStep",
+        "description": "TS2: Webshell to maintain persistence is an instance of the ThreatStep entity. Implementation, by a specific threat actor, of a generic TTP (e.g., 'phishing with a PDF with a malicious link embedded'). A threat step is feasible if and only if its precondition, a typed graph pattern over the metamodel vocabulary, has a match in the instance graph on the entities the step refers to and no negative pattern (e.g., a countering security control) applies. Effects of feasible steps are added as derived facts.",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "Incident timeline reconstruction",
+          "CTI reports describing concrete actions",
+          "SIEM or EDR detections",
+          "Forensic evidence",
+          "Investigation notes"
+        ],
+        "attributes": [],
+        "feasibility": {
+          "step": "TS2",
+          "technique": "T1505.003",
+          "precondition": "Foothold on a node running a web server application instance",
+          "satisfyingEntities": "N1, SharePoint instance",
+          "original": "feasible",
+          "variant": "undetermined"
+        },
+        "outgoingRelations": [
+          {
+            "id": "cs4-ts2-followedBy-ts3",
+            "label": "followedBy",
+            "name": "followedBy",
+            "kind": "relationship",
+            "source": "cs4-ts2",
+            "target": "cs4-ts3",
+            "sourceLabel": "TS2: Webshell to maintain persistence",
+            "targetLabel": "TS3: Email exfiltration",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "ThreatStep",
+            "description": "TS2: Webshell to maintain persistence followedBy TS3: Email exfiltration.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
+            "metamodelRelationship": "ThreatStep followedBy ThreatStep",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts2-implements-t2",
+            "label": "implements",
+            "name": "implements",
+            "kind": "relationship",
+            "source": "cs4-ts2",
+            "target": "cs4-t2",
+            "sourceLabel": "TS2: Webshell to maintain persistence",
+            "targetLabel": "T1505.003",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "TTP",
+            "description": "TS2: Webshell to maintain persistence implements T1505.003.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "metamodelRelationship": "ThreatStep implements TTP",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts2-employs-pki",
+            "label": "employs",
+            "name": "employs",
+            "kind": "relationship",
+            "source": "cs4-ts2",
+            "target": "cs4-pki",
+            "sourceLabel": "TS2: Webshell to maintain persistence",
+            "targetLabel": "pickers.aspx",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "AttackToolInstance",
+            "description": "TS2: Webshell to maintain persistence employs pickers.aspx.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+            "metamodelRelationship": "ThreatStep employs AttackToolInstance",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-ts1-followedBy-ts2",
+            "label": "followedBy",
+            "name": "followedBy",
+            "kind": "relationship",
+            "source": "cs4-ts1",
+            "target": "cs4-ts2",
+            "sourceLabel": "TS1: Exploitation of SharePoint",
+            "targetLabel": "TS2: Webshell to maintain persistence",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "ThreatStep",
+            "description": "TS1: Exploitation of SharePoint followedBy TS2: Webshell to maintain persistence.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
+            "metamodelRelationship": "ThreatStep followedBy ThreatStep",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 1918.3,
+        "y": -959.1
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts3",
+        "name": "TS3: Email exfiltration",
+        "label": "TS3: Email exfiltration",
+        "metamodelEntity": "ThreatStep",
+        "description": "TS3: Email exfiltration is an instance of the ThreatStep entity. Implementation, by a specific threat actor, of a generic TTP (e.g., 'phishing with a PDF with a malicious link embedded'). A threat step is feasible if and only if its precondition, a typed graph pattern over the metamodel vocabulary, has a match in the instance graph on the entities the step refers to and no negative pattern (e.g., a countering security control) applies. Effects of feasible steps are added as derived facts.",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "Incident timeline reconstruction",
+          "CTI reports describing concrete actions",
+          "SIEM or EDR detections",
+          "Forensic evidence",
+          "Investigation notes"
+        ],
+        "attributes": [],
+        "feasibility": {
+          "step": "TS3",
+          "technique": "T1048.003",
+          "precondition": "Foothold on a node with an internal connection to the node hosting the targeted information, which has an outbound connection to the Internet",
+          "satisfyingEntities": "N1, connection N1→N2, N2, emails, outbound connection",
+          "original": "feasible",
+          "variant": "undetermined"
+        },
+        "outgoingRelations": [
+          {
+            "id": "cs4-ts3-compromises-asr1",
+            "label": "compromises",
+            "name": "compromises",
+            "kind": "relationship",
+            "source": "cs4-ts3",
+            "target": "cs4-asr1",
+            "sourceLabel": "TS3: Email exfiltration",
+            "targetLabel": "ASR1: Data confidentiality",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "TS3: Email exfiltration compromises ASR1: Data confidentiality.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
+            "metamodelRelationship": "ThreatStep compromises AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts3-targetsResource-emails",
+            "label": "targetsResource",
+            "name": "targetsResource",
+            "kind": "relationship",
+            "source": "cs4-ts3",
+            "target": "cs4-emails",
+            "sourceLabel": "TS3: Email exfiltration",
+            "targetLabel": "Emails",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "Asset",
+            "description": "TS3: Email exfiltration targetsResource Emails.",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1 — 0..* Resource",
+            "metamodelRelationship": "ThreatStep targetsResource Resource",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts3-followedBy-ts4",
+            "label": "followedBy",
+            "name": "followedBy",
+            "kind": "relationship",
+            "source": "cs4-ts3",
+            "target": "cs4-ts4",
+            "sourceLabel": "TS3: Email exfiltration",
+            "targetLabel": "TS4: File encryption",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "ThreatStep",
+            "description": "TS3: Email exfiltration followedBy TS4: File encryption.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
+            "metamodelRelationship": "ThreatStep followedBy ThreatStep",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts3-implements-t3",
+            "label": "implements",
+            "name": "implements",
+            "kind": "relationship",
+            "source": "cs4-ts3",
+            "target": "cs4-t3",
+            "sourceLabel": "TS3: Email exfiltration",
+            "targetLabel": "T1048.003",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "TTP",
+            "description": "TS3: Email exfiltration implements T1048.003.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "metamodelRelationship": "ThreatStep implements TTP",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-ts2-followedBy-ts3",
+            "label": "followedBy",
+            "name": "followedBy",
+            "kind": "relationship",
+            "source": "cs4-ts2",
+            "target": "cs4-ts3",
+            "sourceLabel": "TS2: Webshell to maintain persistence",
+            "targetLabel": "TS3: Email exfiltration",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "ThreatStep",
+            "description": "TS2: Webshell to maintain persistence followedBy TS3: Email exfiltration.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
+            "metamodelRelationship": "ThreatStep followedBy ThreatStep",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 1737.2,
+        "y": -740.3
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts4",
+        "name": "TS4: File encryption",
+        "label": "TS4: File encryption",
+        "metamodelEntity": "ThreatStep",
+        "description": "TS4: File encryption is an instance of the ThreatStep entity. Implementation, by a specific threat actor, of a generic TTP (e.g., 'phishing with a PDF with a malicious link embedded'). A threat step is feasible if and only if its precondition, a typed graph pattern over the metamodel vocabulary, has a match in the instance graph on the entities the step refers to and no negative pattern (e.g., a countering security control) applies. Effects of feasible steps are added as derived facts.",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "Incident timeline reconstruction",
+          "CTI reports describing concrete actions",
+          "SIEM or EDR detections",
+          "Forensic evidence",
+          "Investigation notes"
+        ],
+        "attributes": [],
+        "feasibility": {
+          "step": "TS4",
+          "technique": "T1486",
+          "precondition": "Foothold on a node hosting the targeted information; no control countering the technique protects the node",
+          "satisfyingEntities": "N1, Data",
+          "original": "feasible",
+          "variant": "undetermined"
+        },
+        "outgoingRelations": [
+          {
+            "id": "cs4-ts4-compromises-asr3",
+            "label": "compromises",
+            "name": "compromises",
+            "kind": "relationship",
+            "source": "cs4-ts4",
+            "target": "cs4-asr3",
+            "sourceLabel": "TS4: File encryption",
+            "targetLabel": "ASR3: Availability of data",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "TS4: File encryption compromises ASR3: Availability of data.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
+            "metamodelRelationship": "ThreatStep compromises AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts4-targetsResource-data",
+            "label": "targetsResource",
+            "name": "targetsResource",
+            "kind": "relationship",
+            "source": "cs4-ts4",
+            "target": "cs4-data",
+            "sourceLabel": "TS4: File encryption",
+            "targetLabel": "Data",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "Asset",
+            "description": "TS4: File encryption targetsResource Data.",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1 — 0..* Resource",
+            "metamodelRelationship": "ThreatStep targetsResource Resource",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts4-implements-t4",
+            "label": "implements",
+            "name": "implements",
+            "kind": "relationship",
+            "source": "cs4-ts4",
+            "target": "cs4-t4",
+            "sourceLabel": "TS4: File encryption",
+            "targetLabel": "T1486",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "TTP",
+            "description": "TS4: File encryption implements T1486.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "metamodelRelationship": "ThreatStep implements TTP",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-ts4-employs-mel",
+            "label": "employs",
+            "name": "employs",
+            "kind": "relationship",
+            "source": "cs4-ts4",
+            "target": "cs4-mel",
+            "sourceLabel": "TS4: File encryption",
+            "targetLabel": "Mellona.exe",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "AttackToolInstance",
+            "description": "TS4: File encryption employs Mellona.exe.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+            "metamodelRelationship": "ThreatStep employs AttackToolInstance",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-ts3-followedBy-ts4",
+            "label": "followedBy",
+            "name": "followedBy",
+            "kind": "relationship",
+            "source": "cs4-ts3",
+            "target": "cs4-ts4",
+            "sourceLabel": "TS3: Email exfiltration",
+            "targetLabel": "TS4: File encryption",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "ThreatStep",
+            "description": "TS3: Email exfiltration followedBy TS4: File encryption.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
+            "metamodelRelationship": "ThreatStep followedBy ThreatStep",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 1886.0,
+        "y": -589.6
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-t1",
+        "name": "T1190",
+        "label": "T1190",
         "metamodelEntity": "TTP",
-        "originalMetamodelEntity": "TTP",
-        "description": "T1005 is a case-study instance of the TTP entity in the feasibility-oriented metamodel. It specializes the metamodel concept: TTP is an entity in the feasibility-oriented metamodel. It is classified as generic a priori information.",
+        "description": "T1190 is an instance of the TTP entity. Generic tactic, technique, or procedure, which may correspond to existing taxonomies such as MITRE ATT&CK. Preconditions are defined once per TTP and reused across organizations. A TTP violates a security requirement and may exploit a vulnerability.",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
         "submetamodel": "cyber-threat",
         "submetamodelLabel": "Cyber threat",
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports and knowledge bases",
-          "MITRE ATT&CK, CAPEC, CWE, CVE/NVD, and vendor advisories",
-          "Public standards, taxonomies, catalogues, and domain ontologies",
-          "Sector-level or technology-level documentation independent of a specific organization"
+          "MITRE ATT&CK",
+          "CAPEC",
+          "CTI reports",
+          "Red-team playbooks",
+          "Incident-response reports describing adversary behavior"
         ],
+        "attributes": [],
         "outgoingRelations": [
           {
-            "id": "PxmGDmhAHKnVwSBL0HCw-1",
-            "name": "impacts",
-            "label": "impacts",
-            "source": "JgCm936JxhOEmBgDc_UP-10",
-            "sourceLabel": "T1005",
-            "sourceCardinality": "",
-            "target": "qSmbUWHLwFiRWG7dhJGA-1",
-            "targetLabel": "ASR1: Confidentiality of organization's data",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "T1005 impacts ASR1: Confidentiality of organization's data."
+            "id": "cs4-t1-exploitsVulnerability-cve",
+            "label": "exploitsVulnerability",
+            "name": "exploitsVulnerability",
+            "kind": "relationship",
+            "source": "cs4-t1",
+            "target": "cs4-cve",
+            "sourceLabel": "T1190",
+            "targetLabel": "CVE-2019-0604",
+            "sourceMetamodelEntity": "TTP",
+            "targetMetamodelEntity": "SoftwareVulnerability",
+            "description": "T1190 exploitsVulnerability CVE-2019-0604.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..1",
+            "cardinality": "TTP 1..* — 0..1 Vulnerability",
+            "metamodelRelationship": "TTP exploitsVulnerability Vulnerability",
+            "matchedMetamodelRelationship": true
           }
         ],
         "incomingRelations": [
           {
-            "id": "JgCm936JxhOEmBgDc_UP-11",
-            "name": "implements",
+            "id": "cs4-ts1-implements-t1",
             "label": "implements",
-            "source": "qzW-ANQ4cShhyDxj2iRk-29",
-            "sourceLabel": "AS7: Backdoor Implementation",
+            "name": "implements",
+            "kind": "relationship",
+            "source": "cs4-ts1",
+            "target": "cs4-t1",
+            "sourceLabel": "TS1: Exploitation of SharePoint",
+            "targetLabel": "T1190",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "TTP",
+            "description": "TS1: Exploitation of SharePoint implements T1190.",
             "sourceCardinality": "1..*",
-            "target": "JgCm936JxhOEmBgDc_UP-10",
-            "targetLabel": "T1005",
             "targetCardinality": "1",
             "cardinality": "ThreatStep 1..* — 1 TTP",
-            "description": "AS7: Backdoor Implementation implements T1005."
+            "metamodelRelationship": "ThreatStep implements TTP",
+            "matchedMetamodelRelationship": true
           }
-        ],
-        "drawioId": "JgCm936JxhOEmBgDc_UP-10",
-        "drawioPosition": {
-          "x": 1445.0,
-          "y": 1190.0
-        },
-        "drawioGeometry": {
-          "x": 1410.0,
-          "y": 1165.0,
-          "width": 70.0,
-          "height": 50.0
-        },
-        "layoutWidth": 110,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 98
+        ]
       },
       "position": {
-        "x": 2225.0,
-        "y": 1280.0
+        "x": 2264.2,
+        "y": -959.1
       }
     },
     {
       "data": {
-        "id": "JgCm936JxhOEmBgDc_UP-13",
-        "name": "Backdoor",
-        "label": "Backdoor",
-        "metamodelEntity": "AttackStep",
-        "originalMetamodelEntity": "AttackStep",
-        "description": "Backdoor is a case-study instance of the AttackStep entity in the feasibility-oriented metamodel. It specializes the metamodel concept: AttackStep is represented in the case-study implementation.",
+        "id": "cs4-t2",
+        "name": "T1505.003",
+        "label": "T1505.003",
+        "metamodelEntity": "TTP",
+        "description": "T1505.003 is an instance of the TTP entity. Generic tactic, technique, or procedure, which may correspond to existing taxonomies such as MITRE ATT&CK. Preconditions are defined once per TTP and reused across organizations. A TTP violates a security requirement and may exploit a vulnerability.",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
         "submetamodel": "cyber-threat",
         "submetamodelLabel": "Cyber threat",
         "possibleSourcesOfInformation": [
-          "Cyber Threat Intelligence reports",
-          "Internal inventories and authoritative repositories",
-          "Interviews with system, asset, or process owners"
+          "MITRE ATT&CK",
+          "CAPEC",
+          "CTI reports",
+          "Red-team playbooks",
+          "Incident-response reports describing adversary behavior"
         ],
+        "attributes": [],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "cs4-ts2-implements-t2",
+            "label": "implements",
+            "name": "implements",
+            "kind": "relationship",
+            "source": "cs4-ts2",
+            "target": "cs4-t2",
+            "sourceLabel": "TS2: Webshell to maintain persistence",
+            "targetLabel": "T1505.003",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "TTP",
+            "description": "TS2: Webshell to maintain persistence implements T1505.003.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "metamodelRelationship": "ThreatStep implements TTP",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 1879.2,
+        "y": -740.3
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-t3",
+        "name": "T1048.003",
+        "label": "T1048.003",
+        "metamodelEntity": "TTP",
+        "description": "T1048.003 is an instance of the TTP entity. Generic tactic, technique, or procedure, which may correspond to existing taxonomies such as MITRE ATT&CK. Preconditions are defined once per TTP and reused across organizations. A TTP violates a security requirement and may exploit a vulnerability.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "MITRE ATT&CK",
+          "CAPEC",
+          "CTI reports",
+          "Red-team playbooks",
+          "Incident-response reports describing adversary behavior"
+        ],
+        "attributes": [],
         "outgoingRelations": [
           {
-            "id": "zjPglk1kbyInOb65LJGi-1",
-            "name": "violates",
+            "id": "cs4-t3-violates-conf",
             "label": "violates",
-            "source": "JgCm936JxhOEmBgDc_UP-13",
-            "sourceLabel": "Backdoor",
-            "sourceCardinality": "",
-            "target": "9SliPCzggZYN6JWVdhkB-2",
+            "name": "violates",
+            "kind": "relationship",
+            "source": "cs4-t3",
+            "target": "cs4-conf",
+            "sourceLabel": "T1048.003",
             "targetLabel": "Confidentiality",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "Backdoor violates Confidentiality."
+            "sourceMetamodelEntity": "TTP",
+            "targetMetamodelEntity": "SecurityRequirement",
+            "description": "T1048.003 violates Confidentiality.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "TTP 1..* — 1 SecurityRequirement",
+            "metamodelRelationship": "TTP violates SecurityRequirement",
+            "matchedMetamodelRelationship": true
           }
         ],
         "incomingRelations": [
           {
-            "id": "JgCm936JxhOEmBgDc_UP-14",
-            "name": "refersTo",
-            "label": "refersTo",
-            "source": "qzW-ANQ4cShhyDxj2iRk-29",
-            "sourceLabel": "AS7: Backdoor Implementation",
-            "sourceCardinality": "",
-            "target": "JgCm936JxhOEmBgDc_UP-13",
-            "targetLabel": "Backdoor",
-            "targetCardinality": "",
-            "cardinality": "",
-            "description": "AS7: Backdoor Implementation refersTo Backdoor."
+            "id": "cs4-ts3-implements-t3",
+            "label": "implements",
+            "name": "implements",
+            "kind": "relationship",
+            "source": "cs4-ts3",
+            "target": "cs4-t3",
+            "sourceLabel": "TS3: Email exfiltration",
+            "targetLabel": "T1048.003",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "TTP",
+            "description": "TS3: Email exfiltration implements T1048.003.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "metamodelRelationship": "ThreatStep implements TTP",
+            "matchedMetamodelRelationship": true
           }
-        ],
-        "drawioId": "JgCm936JxhOEmBgDc_UP-13",
-        "drawioPosition": {
-          "x": 955.0,
-          "y": 1245.0
-        },
-        "drawioGeometry": {
-          "x": 890.0,
-          "y": 1220.0,
-          "width": 130.0,
-          "height": 50.0
-        },
-        "layoutWidth": 130.0,
-        "layoutHeight": 50.0,
-        "textMaxWidth": 118.0
+        ]
       },
       "position": {
-        "x": 1735.0,
-        "y": 1335.0
+        "x": 1354.1,
+        "y": -491.0
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-t4",
+        "name": "T1486",
+        "label": "T1486",
+        "metamodelEntity": "TTP",
+        "description": "T1486 is an instance of the TTP entity. Generic tactic, technique, or procedure, which may correspond to existing taxonomies such as MITRE ATT&CK. Preconditions are defined once per TTP and reused across organizations. A TTP violates a security requirement and may exploit a vulnerability.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "MITRE ATT&CK",
+          "CAPEC",
+          "CTI reports",
+          "Red-team playbooks",
+          "Incident-response reports describing adversary behavior"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-t4-violates-avail",
+            "label": "violates",
+            "name": "violates",
+            "kind": "relationship",
+            "source": "cs4-t4",
+            "target": "cs4-avail",
+            "sourceLabel": "T1486",
+            "targetLabel": "Availability",
+            "sourceMetamodelEntity": "TTP",
+            "targetMetamodelEntity": "SecurityRequirement",
+            "description": "T1486 violates Availability.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "TTP 1..* — 1 SecurityRequirement",
+            "metamodelRelationship": "TTP violates SecurityRequirement",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-ts4-implements-t4",
+            "label": "implements",
+            "name": "implements",
+            "kind": "relationship",
+            "source": "cs4-ts4",
+            "target": "cs4-t4",
+            "sourceLabel": "TS4: File encryption",
+            "targetLabel": "T1486",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "TTP",
+            "description": "TS4: File encryption implements T1486.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "metamodelRelationship": "ThreatStep implements TTP",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 1960.4,
+        "y": -270.3
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-pki",
+        "name": "pickers.aspx",
+        "label": "pickers.aspx",
+        "metamodelEntity": "AttackToolInstance",
+        "description": "pickers.aspx is an instance of the AttackToolInstance entity. Concrete deployment of an attack tool operated during a campaign (e.g., the EvilGinx deployment operated by Star Blizzard). It has a configuration, produces indicators, and may deploy other tool instances.",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "Incident-response reports",
+          "Malware sandbox output",
+          "EDR or SIEM telemetry",
+          "Forensic artifacts",
+          "Command-line or configuration evidence"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-pki-instanceOf-aspx",
+            "label": "instanceOf",
+            "name": "instanceOf",
+            "kind": "relationship",
+            "source": "cs4-pki",
+            "target": "cs4-aspx",
+            "sourceLabel": "pickers.aspx",
+            "targetLabel": "ASPX File",
+            "sourceMetamodelEntity": "AttackToolInstance",
+            "targetMetamodelEntity": "AttackTool",
+            "description": "pickers.aspx instanceOf ASPX File.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+            "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-ts2-employs-pki",
+            "label": "employs",
+            "name": "employs",
+            "kind": "relationship",
+            "source": "cs4-ts2",
+            "target": "cs4-pki",
+            "sourceLabel": "TS2: Webshell to maintain persistence",
+            "targetLabel": "pickers.aspx",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "AttackToolInstance",
+            "description": "TS2: Webshell to maintain persistence employs pickers.aspx.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+            "metamodelRelationship": "ThreatStep employs AttackToolInstance",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 2036.7,
+        "y": -740.3
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-aspx",
+        "name": "ASPX File",
+        "label": "ASPX File",
+        "metamodelEntity": "AttackTool",
+        "description": "ASPX File is an instance of the AttackTool entity. Generic attack tool or malware (e.g., EvilGinx, Cobalt Strike). It requires a configuration and some expertise.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "MITRE ATT&CK software entries",
+          "CTI tool or malware profiles",
+          "Malware repositories",
+          "Sandbox reports",
+          "CERT or vendor advisories"
+        ],
+        "attributes": [],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "cs4-pki-instanceOf-aspx",
+            "label": "instanceOf",
+            "name": "instanceOf",
+            "kind": "relationship",
+            "source": "cs4-pki",
+            "target": "cs4-aspx",
+            "sourceLabel": "pickers.aspx",
+            "targetLabel": "ASPX File",
+            "sourceMetamodelEntity": "AttackToolInstance",
+            "targetMetamodelEntity": "AttackTool",
+            "description": "pickers.aspx instanceOf ASPX File.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+            "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 2209.7,
+        "y": -589.6
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-mel",
+        "name": "Mellona.exe",
+        "label": "Mellona.exe",
+        "metamodelEntity": "AttackToolInstance",
+        "description": "Mellona.exe is an instance of the AttackToolInstance entity. Concrete deployment of an attack tool operated during a campaign (e.g., the EvilGinx deployment operated by Star Blizzard). It has a configuration, produces indicators, and may deploy other tool instances.",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "Incident-response reports",
+          "Malware sandbox output",
+          "EDR or SIEM telemetry",
+          "Forensic artifacts",
+          "Command-line or configuration evidence"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-mel-deploys-gox",
+            "label": "deploys",
+            "name": "deploys",
+            "kind": "relationship",
+            "source": "cs4-mel",
+            "target": "cs4-gox",
+            "sourceLabel": "Mellona.exe",
+            "targetLabel": "GoXml.exe",
+            "sourceMetamodelEntity": "AttackToolInstance",
+            "targetMetamodelEntity": "AttackToolInstance",
+            "description": "Mellona.exe deploys GoXml.exe.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "AttackToolInstance 0..* — 0..* AttackToolInstance",
+            "metamodelRelationship": "AttackToolInstance deploys AttackToolInstance",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-mel-instanceOf-pe",
+            "label": "instanceOf",
+            "name": "instanceOf",
+            "kind": "relationship",
+            "source": "cs4-mel",
+            "target": "cs4-pe",
+            "sourceLabel": "Mellona.exe",
+            "targetLabel": "PE File",
+            "sourceMetamodelEntity": "AttackToolInstance",
+            "targetMetamodelEntity": "AttackTool",
+            "description": "Mellona.exe instanceOf PE File.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+            "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-ts4-employs-mel",
+            "label": "employs",
+            "name": "employs",
+            "kind": "relationship",
+            "source": "cs4-ts4",
+            "target": "cs4-mel",
+            "sourceLabel": "TS4: File encryption",
+            "targetLabel": "Mellona.exe",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "AttackToolInstance",
+            "description": "TS4: File encryption employs Mellona.exe.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+            "metamodelRelationship": "ThreatStep employs AttackToolInstance",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 2124.1,
+        "y": -380.7
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-gox",
+        "name": "GoXml.exe",
+        "label": "GoXml.exe",
+        "metamodelEntity": "AttackToolInstance",
+        "description": "GoXml.exe is an instance of the AttackToolInstance entity. Concrete deployment of an attack tool operated during a campaign (e.g., the EvilGinx deployment operated by Star Blizzard). It has a configuration, produces indicators, and may deploy other tool instances.",
+        "informationClass": "a-posteriori",
+        "informationClassLabel": "A posteriori (observed)",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "Incident-response reports",
+          "Malware sandbox output",
+          "EDR or SIEM telemetry",
+          "Forensic artifacts",
+          "Command-line or configuration evidence"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs4-gox-instanceOf-pe",
+            "label": "instanceOf",
+            "name": "instanceOf",
+            "kind": "relationship",
+            "source": "cs4-gox",
+            "target": "cs4-pe",
+            "sourceLabel": "GoXml.exe",
+            "targetLabel": "PE File",
+            "sourceMetamodelEntity": "AttackToolInstance",
+            "targetMetamodelEntity": "AttackTool",
+            "description": "GoXml.exe instanceOf PE File.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+            "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
+            "matchedMetamodelRelationship": true
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs4-mel-deploys-gox",
+            "label": "deploys",
+            "name": "deploys",
+            "kind": "relationship",
+            "source": "cs4-mel",
+            "target": "cs4-gox",
+            "sourceLabel": "Mellona.exe",
+            "targetLabel": "GoXml.exe",
+            "sourceMetamodelEntity": "AttackToolInstance",
+            "targetMetamodelEntity": "AttackToolInstance",
+            "description": "Mellona.exe deploys GoXml.exe.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "AttackToolInstance 0..* — 0..* AttackToolInstance",
+            "metamodelRelationship": "AttackToolInstance deploys AttackToolInstance",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 2261.8,
+        "y": -171.7
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-pe",
+        "name": "PE File",
+        "label": "PE File",
+        "metamodelEntity": "AttackTool",
+        "description": "PE File is an instance of the AttackTool entity. Generic attack tool or malware (e.g., EvilGinx, Cobalt Strike). It requires a configuration and some expertise.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "cyber-threat",
+        "submetamodelLabel": "Cyber threat",
+        "possibleSourcesOfInformation": [
+          "MITRE ATT&CK software entries",
+          "CTI tool or malware profiles",
+          "Malware repositories",
+          "Sandbox reports",
+          "CERT or vendor advisories"
+        ],
+        "attributes": [],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "cs4-mel-instanceOf-pe",
+            "label": "instanceOf",
+            "name": "instanceOf",
+            "kind": "relationship",
+            "source": "cs4-mel",
+            "target": "cs4-pe",
+            "sourceLabel": "Mellona.exe",
+            "targetLabel": "PE File",
+            "sourceMetamodelEntity": "AttackToolInstance",
+            "targetMetamodelEntity": "AttackTool",
+            "description": "Mellona.exe instanceOf PE File.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+            "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
+            "matchedMetamodelRelationship": true
+          },
+          {
+            "id": "cs4-gox-instanceOf-pe",
+            "label": "instanceOf",
+            "name": "instanceOf",
+            "kind": "relationship",
+            "source": "cs4-gox",
+            "target": "cs4-pe",
+            "sourceLabel": "GoXml.exe",
+            "targetLabel": "PE File",
+            "sourceMetamodelEntity": "AttackToolInstance",
+            "targetMetamodelEntity": "AttackTool",
+            "description": "GoXml.exe instanceOf PE File.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1",
+            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+            "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
+            "matchedMetamodelRelationship": true
+          }
+        ]
+      },
+      "position": {
+        "x": 2128.5,
+        "y": -31.6
       }
     }
   ],
   "edges": [
     {
       "data": {
-        "id": "5_aewu5AFsPlSYAPBgC2-1",
-        "name": "basedIn",
+        "id": "cs4-org-basedIn-al",
         "label": "basedIn",
+        "name": "basedIn",
         "kind": "relationship",
-        "source": "HZHTnUwxUhuAmBVm-COV-1",
-        "target": "Wo6s_1948o2_fHKdvt1y-1",
-        "sourceLabel": "FourOrg",
-        "targetLabel": "USA",
-        "sourceCardinality": "1",
-        "targetCardinality": "",
-        "cardinality": "Organization 1 —  HomeCountry",
-        "metamodelSource": "Organization",
-        "metamodelTarget": "HomeCountry",
-        "description": "FourOrg basedIn USA.",
-        "drawioId": "5_aewu5AFsPlSYAPBgC2-1"
-      }
-    },
-    {
-      "data": {
-        "id": "5_aewu5AFsPlSYAPBgC2-4",
-        "name": "operatesIn",
-        "label": "operatesIn",
-        "kind": "relationship",
-        "source": "HZHTnUwxUhuAmBVm-COV-1",
-        "target": "5_aewu5AFsPlSYAPBgC2-3",
-        "sourceLabel": "FourOrg",
-        "targetLabel": "USA",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "Organization",
-        "metamodelTarget": "HomeCountry",
-        "description": "FourOrg operatesIn USA.",
-        "drawioId": "5_aewu5AFsPlSYAPBgC2-4"
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-39",
-        "name": "manages",
-        "label": "manages",
-        "kind": "relationship",
-        "source": "HZHTnUwxUhuAmBVm-COV-1",
-        "target": "qzW-ANQ4cShhyDxj2iRk-38",
-        "sourceLabel": "FourOrg",
-        "targetLabel": "Prod-Infra",
-        "sourceCardinality": "1",
+        "source": "cs4-org",
+        "target": "cs4-al",
+        "sourceLabel": "Government of Albania",
+        "targetLabel": "Albania",
+        "sourceMetamodelEntity": "Organization",
+        "targetMetamodelEntity": "HomeCountry",
+        "description": "Government of Albania basedIn Albania.",
+        "sourceCardinality": "1..*",
         "targetCardinality": "1..*",
-        "cardinality": "Organization 1 — 1..* Infrastructure",
-        "metamodelSource": "Organization",
-        "metamodelTarget": "Infrastructure",
-        "description": "FourOrg manages Prod-Infra.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-39"
+        "cardinality": "Organization 1..* — 1..* HomeCountry",
+        "metamodelRelationship": "Organization basedIn HomeCountry",
+        "matchedMetamodelRelationship": true
       }
     },
     {
       "data": {
-        "id": "qVrTcyufrUnFQZm5Z7Rl-6",
-        "name": "hasBusinessRequirement",
-        "label": "hasBusinessRequirement",
+        "id": "cs4-org-operatesIn-gov",
+        "label": "operatesIn",
+        "name": "operatesIn",
         "kind": "relationship",
-        "source": "HZHTnUwxUhuAmBVm-COV-1",
-        "target": "qVrTcyufrUnFQZm5Z7Rl-5",
-        "sourceLabel": "FourOrg",
-        "targetLabel": "BR1: Organization's data must remain confidential",
+        "source": "cs4-org",
+        "target": "cs4-gov",
+        "sourceLabel": "Government of Albania",
+        "targetLabel": "Government",
+        "sourceMetamodelEntity": "Organization",
+        "targetMetamodelEntity": "Sector",
+        "description": "Government of Albania operatesIn Government.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1..*",
+        "cardinality": "Organization 0..* — 1..* Sector",
+        "metamodelRelationship": "Organization operatesIn Sector",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-org-hasBusinessRequirement-br1",
+        "label": "hasBusinessRequirement",
+        "name": "hasBusinessRequirement",
+        "kind": "relationship",
+        "source": "cs4-org",
+        "target": "cs4-br1",
+        "sourceLabel": "Government of Albania",
+        "targetLabel": "BR1: Sensitive data must remain secure",
+        "sourceMetamodelEntity": "Organization",
+        "targetMetamodelEntity": "BusinessRequirement",
+        "description": "Government of Albania hasBusinessRequirement BR1: Sensitive data must remain secure.",
         "sourceCardinality": "1",
         "targetCardinality": "1..*",
         "cardinality": "Organization 1 — 1..* BusinessRequirement",
-        "metamodelSource": "Organization",
-        "metamodelTarget": "BusinessRequirement",
-        "description": "FourOrg hasBusinessRequirement BR1: Organization's data must remain confidential.",
-        "drawioId": "qVrTcyufrUnFQZm5Z7Rl-6"
+        "metamodelRelationship": "Organization hasBusinessRequirement BusinessRequirement",
+        "matchedMetamodelRelationship": true
       }
     },
     {
       "data": {
-        "id": "-MfVsttqaDO7kn--14NE-2",
-        "name": "alias",
-        "label": "alias",
+        "id": "cs4-org-hasBusinessRequirement-br2",
+        "label": "hasBusinessRequirement",
+        "name": "hasBusinessRequirement",
         "kind": "relationship",
-        "source": "LVuWc9dPByfjlFdt02Zd-1",
-        "target": "-MfVsttqaDO7kn--14NE-1",
-        "sourceLabel": "APT29",
-        "targetLabel": "CozyBear",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "",
-        "cardinality": "ThreatActor 0..* —  ThreatActor",
-        "metamodelSource": "ThreatActor",
-        "metamodelTarget": "ThreatActor",
-        "description": "APT29 alias CozyBear.",
-        "drawioId": "-MfVsttqaDO7kn--14NE-2"
-      }
-    },
-    {
-      "data": {
-        "id": "-MfVsttqaDO7kn--14NE-5",
-        "name": "alias",
-        "label": "alias",
-        "kind": "relationship",
-        "source": "LVuWc9dPByfjlFdt02Zd-1",
-        "target": "-MfVsttqaDO7kn--14NE-4",
-        "sourceLabel": "APT29",
-        "targetLabel": "YTTRIUM",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "",
-        "cardinality": "ThreatActor 0..* —  ThreatActor",
-        "metamodelSource": "ThreatActor",
-        "metamodelTarget": "ThreatActor",
-        "description": "APT29 alias YTTRIUM.",
-        "drawioId": "-MfVsttqaDO7kn--14NE-5"
-      }
-    },
-    {
-      "data": {
-        "id": "dCjMzqmgwiT5h25rW3wv-1",
-        "name": "relatedTo",
-        "label": "relatedTo",
-        "kind": "relationship",
-        "source": "LVuWc9dPByfjlFdt02Zd-1",
-        "target": "-MfVsttqaDO7kn--14NE-9",
-        "sourceLabel": "APT29",
-        "targetLabel": "Russia's SVR",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "0..*",
-        "cardinality": "ThreatActor 1..* — 0..* Adversary",
-        "metamodelSource": "ThreatActor",
-        "metamodelTarget": "Adversary",
-        "description": "APT29 relatedTo Russia's SVR.",
-        "drawioId": "dCjMzqmgwiT5h25rW3wv-1"
-      }
-    },
-    {
-      "data": {
-        "id": "xuD4CoUZLWJXzUS_sh0j-3",
-        "name": "initiates",
-        "label": "initiates",
-        "kind": "relationship",
-        "source": "LVuWc9dPByfjlFdt02Zd-1",
-        "target": "xuD4CoUZLWJXzUS_sh0j-2",
-        "sourceLabel": "APT29",
-        "targetLabel": "Spearphishing Attack",
-        "sourceCardinality": "1",
-        "targetCardinality": "1",
-        "cardinality": "ThreatActor 1 — 1 Threat",
-        "metamodelSource": "ThreatActor",
-        "metamodelTarget": "Threat",
-        "description": "APT29 initiates Spearphishing Attack.",
-        "drawioId": "xuD4CoUZLWJXzUS_sh0j-3"
-      }
-    },
-    {
-      "data": {
-        "id": "-MfVsttqaDO7kn--14NE-7",
-        "name": "alias",
-        "label": "alias",
-        "kind": "relationship",
-        "source": "-MfVsttqaDO7kn--14NE-4",
-        "target": "-MfVsttqaDO7kn--14NE-1",
-        "sourceLabel": "YTTRIUM",
-        "targetLabel": "CozyBear",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "",
-        "cardinality": "ThreatActor 0..* —  ThreatActor",
-        "metamodelSource": "ThreatActor",
-        "metamodelTarget": "ThreatActor",
-        "description": "YTTRIUM alias CozyBear.",
-        "drawioId": "-MfVsttqaDO7kn--14NE-7"
-      }
-    },
-    {
-      "data": {
-        "id": "dCjMzqmgwiT5h25rW3wv-4",
-        "name": "hasAdversaryType",
-        "label": "hasAdversaryType",
-        "kind": "relationship",
-        "source": "-MfVsttqaDO7kn--14NE-9",
-        "target": "dCjMzqmgwiT5h25rW3wv-3",
-        "sourceLabel": "Russia's SVR",
-        "targetLabel": "Nation State",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "Adversary 1..* — 1 AdversaryType",
-        "metamodelSource": "Adversary",
-        "metamodelTarget": "AdversaryType",
-        "description": "Russia's SVR hasAdversaryType Nation State.",
-        "drawioId": "dCjMzqmgwiT5h25rW3wv-4"
-      }
-    },
-    {
-      "data": {
-        "id": "5p-efhzWygpeI9_lYFaW-3",
-        "name": "startsWith",
-        "label": "startsWith",
-        "kind": "relationship",
-        "source": "xuD4CoUZLWJXzUS_sh0j-2",
-        "target": "5p-efhzWygpeI9_lYFaW-2",
-        "sourceLabel": "Spearphishing Attack",
-        "targetLabel": "AS1: Spearphishing mimicking Onedrive",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "Threat",
-        "metamodelTarget": "ThreatStep",
-        "description": "Spearphishing Attack startsWith AS1: Spearphishing mimicking Onedrive.",
-        "drawioId": "5p-efhzWygpeI9_lYFaW-3"
-      }
-    },
-    {
-      "data": {
-        "id": "MH3u3nxTp3A76fCaIXuf-2",
-        "name": "refersTo",
-        "label": "refersTo",
-        "kind": "relationship",
-        "source": "5p-efhzWygpeI9_lYFaW-2",
-        "target": "MH3u3nxTp3A76fCaIXuf-1",
-        "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
-        "targetLabel": "Spearphishing",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "AttackStep",
-        "description": "AS1: Spearphishing mimicking Onedrive refersTo Spearphishing.",
-        "drawioId": "MH3u3nxTp3A76fCaIXuf-2"
-      }
-    },
-    {
-      "data": {
-        "id": "QWGctnTdT4-Q2VtuhLHI-3",
-        "name": "implements",
-        "label": "implements",
-        "kind": "relationship",
-        "source": "5p-efhzWygpeI9_lYFaW-2",
-        "target": "QWGctnTdT4-Q2VtuhLHI-2",
-        "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
-        "targetLabel": "T1566.003",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "TTP",
-        "description": "AS1: Spearphishing mimicking Onedrive implements T1566.003.",
-        "drawioId": "QWGctnTdT4-Q2VtuhLHI-3"
-      }
-    },
-    {
-      "data": {
-        "id": "P7PCyI3RzNPrK-RiMjAq-3",
-        "name": "followedBy",
-        "label": "followedBy",
-        "kind": "relationship",
-        "source": "5p-efhzWygpeI9_lYFaW-2",
-        "target": "P7PCyI3RzNPrK-RiMjAq-2",
-        "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
-        "targetLabel": "AS2: Redirect to compromised website",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "",
-        "cardinality": "ThreatStep 0..* —  ThreatStep",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "ThreatStep",
-        "description": "AS1: Spearphishing mimicking Onedrive followedBy AS2: Redirect to compromised website.",
-        "drawioId": "P7PCyI3RzNPrK-RiMjAq-3"
-      }
-    },
-    {
-      "data": {
-        "id": "P7PCyI3RzNPrK-RiMjAq-10",
-        "name": "refersTo",
-        "label": "refersTo",
-        "kind": "relationship",
-        "source": "P7PCyI3RzNPrK-RiMjAq-2",
-        "target": "P7PCyI3RzNPrK-RiMjAq-9",
-        "sourceLabel": "AS2: Redirect to compromised website",
-        "targetLabel": "Use of compromised website",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "AttackStep",
-        "description": "AS2: Redirect to compromised website refersTo Use of compromised website.",
-        "drawioId": "P7PCyI3RzNPrK-RiMjAq-10"
-      }
-    },
-    {
-      "data": {
-        "id": "gcXcCobT5xsXrkAcETY5-1",
-        "name": "exploits",
-        "label": "exploits",
-        "kind": "relationship",
-        "source": "P7PCyI3RzNPrK-RiMjAq-2",
-        "target": "lRILMvQgxyY53MFmug6h-7",
-        "sourceLabel": "AS2: Redirect to compromised website",
-        "targetLabel": "Prone to Phishing",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "HumanVulnerability",
-        "description": "AS2: Redirect to compromised website exploits Prone to Phishing.",
-        "drawioId": "gcXcCobT5xsXrkAcETY5-1"
-      }
-    },
-    {
-      "data": {
-        "id": "Hs5jixxFsbNwWR-Au2Cb-4",
-        "name": "followedBy",
-        "label": "followedBy",
-        "kind": "relationship",
-        "source": "P7PCyI3RzNPrK-RiMjAq-2",
-        "target": "Hs5jixxFsbNwWR-Au2Cb-3",
-        "sourceLabel": "AS2: Redirect to compromised website",
-        "targetLabel": "AS3: Download and Execute Malicious ZIP",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "",
-        "cardinality": "ThreatStep 0..* —  ThreatStep",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "ThreatStep",
-        "description": "AS2: Redirect to compromised website followedBy AS3: Download and Execute Malicious ZIP.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-4"
-      }
-    },
-    {
-      "data": {
-        "id": "P7PCyI3RzNPrK-RiMjAq-6",
-        "name": "implements",
-        "label": "implements",
-        "kind": "relationship",
-        "source": "P7PCyI3RzNPrK-RiMjAq-2",
-        "target": "P7PCyI3RzNPrK-RiMjAq-8",
-        "sourceLabel": "AS2: Redirect to compromised website",
-        "targetLabel": "T1584.001",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "TTP",
-        "description": "AS2: Redirect to compromised website implements T1584.001.",
-        "drawioId": "P7PCyI3RzNPrK-RiMjAq-6"
-      }
-    },
-    {
-      "data": {
-        "id": "Hs5jixxFsbNwWR-Au2Cb-1",
-        "name": "exploitsVulnerability",
-        "label": "exploitsVulnerability",
-        "kind": "relationship",
-        "source": "P7PCyI3RzNPrK-RiMjAq-8",
-        "target": "lRILMvQgxyY53MFmug6h-7",
-        "sourceLabel": "T1584.001",
-        "targetLabel": "Prone to Phishing",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "TTP",
-        "metamodelTarget": "HumanVulnerability",
-        "description": "T1584.001 exploitsVulnerability Prone to Phishing.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-1"
-      }
-    },
-    {
-      "data": {
-        "id": "1cakm77nuum5QVv6bJuu-1",
-        "name": "hasAccessTo",
-        "label": "hasAccessTo",
-        "kind": "relationship",
-        "source": "1cakm77nuum5QVv6bJuu-3",
-        "target": "1cakm77nuum5QVv6bJuu-6",
-        "sourceLabel": "U1: Employee 1",
-        "targetLabel": "N1: Workstation",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "User",
-        "metamodelTarget": "Node",
-        "description": "U1: Employee 1 hasAccessTo N1: Workstation.",
-        "drawioId": "1cakm77nuum5QVv6bJuu-1"
-      }
-    },
-    {
-      "data": {
-        "id": "1cakm77nuum5QVv6bJuu-4",
-        "name": "hasNodeType",
-        "label": "hasNodeType",
-        "kind": "relationship",
-        "source": "1cakm77nuum5QVv6bJuu-6",
-        "target": "1cakm77nuum5QVv6bJuu-7",
-        "sourceLabel": "N1: Workstation",
-        "targetLabel": "Desktop Computer",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "Node 1..* — 1 NodeType",
-        "metamodelSource": "Node",
-        "metamodelTarget": "NodeType",
-        "description": "N1: Workstation hasNodeType Desktop Computer.",
-        "drawioId": "1cakm77nuum5QVv6bJuu-4"
-      }
-    },
-    {
-      "data": {
-        "id": "WG_jXR4R0mnxslE-pLWJ-2",
-        "name": "hostsResource",
-        "label": "hostsResource",
-        "kind": "relationship",
-        "source": "1cakm77nuum5QVv6bJuu-6",
-        "target": "QCLqYGuow9h_xnNMhb7T-2",
-        "sourceLabel": "N1: Workstation",
-        "targetLabel": "Project Data",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "Node",
-        "metamodelTarget": "Asset",
-        "description": "N1: Workstation hostsResource Project Data.",
-        "drawioId": "WG_jXR4R0mnxslE-pLWJ-2"
-      }
-    },
-    {
-      "data": {
-        "id": "lRILMvQgxyY53MFmug6h-1",
-        "name": "exploitsVulnerability",
-        "label": "exploitsVulnerability",
-        "kind": "relationship",
-        "source": "QWGctnTdT4-Q2VtuhLHI-2",
-        "target": "lRILMvQgxyY53MFmug6h-7",
-        "sourceLabel": "T1566.003",
-        "targetLabel": "Prone to Phishing",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "TTP",
-        "metamodelTarget": "HumanVulnerability",
-        "description": "T1566.003 exploitsVulnerability Prone to Phishing.",
-        "drawioId": "lRILMvQgxyY53MFmug6h-1"
-      }
-    },
-    {
-      "data": {
-        "id": "lRILMvQgxyY53MFmug6h-3",
-        "name": "exploits",
-        "label": "exploits",
-        "kind": "relationship",
-        "source": "5p-efhzWygpeI9_lYFaW-2",
-        "target": "lRILMvQgxyY53MFmug6h-7",
-        "sourceLabel": "AS1: Spearphishing mimicking Onedrive",
-        "targetLabel": "Prone to Phishing",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "HumanVulnerability",
-        "description": "AS1: Spearphishing mimicking Onedrive exploits Prone to Phishing.",
-        "drawioId": "lRILMvQgxyY53MFmug6h-3"
-      }
-    },
-    {
-      "data": {
-        "id": "lRILMvQgxyY53MFmug6h-5",
-        "name": "affectsUser",
-        "label": "affectsUser",
-        "kind": "relationship",
-        "source": "lRILMvQgxyY53MFmug6h-7",
-        "target": "1cakm77nuum5QVv6bJuu-3",
-        "sourceLabel": "Prone to Phishing",
-        "targetLabel": "U1: Employee 1",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "0..*",
-        "cardinality": "HumanVulnerability 0..* — 0..* User",
-        "metamodelSource": "HumanVulnerability",
-        "metamodelTarget": "User",
-        "description": "Prone to Phishing affectsUser U1: Employee 1.",
-        "drawioId": "lRILMvQgxyY53MFmug6h-5"
-      }
-    },
-    {
-      "data": {
-        "id": "Hs5jixxFsbNwWR-Au2Cb-7",
-        "name": "refersTo",
-        "label": "refersTo",
-        "kind": "relationship",
-        "source": "Hs5jixxFsbNwWR-Au2Cb-3",
-        "target": "Hs5jixxFsbNwWR-Au2Cb-6",
-        "sourceLabel": "AS3: Download and Execute Malicious ZIP",
-        "targetLabel": "User Execution of Malicious Files",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "AttackStep",
-        "description": "AS3: Download and Execute Malicious ZIP refersTo User Execution of Malicious Files.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-7"
-      }
-    },
-    {
-      "data": {
-        "id": "Hs5jixxFsbNwWR-Au2Cb-12",
-        "name": "implements",
-        "label": "implements",
-        "kind": "relationship",
-        "source": "Hs5jixxFsbNwWR-Au2Cb-3",
-        "target": "Hs5jixxFsbNwWR-Au2Cb-11",
-        "sourceLabel": "AS3: Download and Execute Malicious ZIP",
-        "targetLabel": "T1204.002",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "TTP",
-        "description": "AS3: Download and Execute Malicious ZIP implements T1204.002.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-12"
-      }
-    },
-    {
-      "data": {
-        "id": "Hs5jixxFsbNwWR-Au2Cb-17",
-        "name": "followedBy",
-        "label": "followedBy",
-        "kind": "relationship",
-        "source": "Hs5jixxFsbNwWR-Au2Cb-3",
-        "target": "Hs5jixxFsbNwWR-Au2Cb-16",
-        "sourceLabel": "AS3: Download and Execute Malicious ZIP",
-        "targetLabel": "AS4: DLL Implant with Powershell",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "",
-        "cardinality": "ThreatStep 0..* —  ThreatStep",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "ThreatStep",
-        "description": "AS3: Download and Execute Malicious ZIP followedBy AS4: DLL Implant with Powershell.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-17"
-      }
-    },
-    {
-      "data": {
-        "id": "kntNElvYiTp8xnw6UYOk-2",
-        "name": "employs",
-        "label": "employs",
-        "kind": "relationship",
-        "source": "Hs5jixxFsbNwWR-Au2Cb-3",
-        "target": "kntNElvYiTp8xnw6UYOk-1",
-        "sourceLabel": "AS3: Download and Execute Malicious ZIP",
-        "targetLabel": "ds7002.zip",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "AttackToolInstance",
-        "description": "AS3: Download and Execute Malicious ZIP employs ds7002.zip.",
-        "drawioId": "kntNElvYiTp8xnw6UYOk-2"
-      }
-    },
-    {
-      "data": {
-        "id": "Hs5jixxFsbNwWR-Au2Cb-9",
-        "name": "exploits",
-        "label": "exploits",
-        "kind": "relationship",
-        "source": "Hs5jixxFsbNwWR-Au2Cb-6",
-        "target": "lRILMvQgxyY53MFmug6h-7",
-        "sourceLabel": "User Execution of Malicious Files",
-        "targetLabel": "Prone to Phishing",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "AttackStep",
-        "metamodelTarget": "HumanVulnerability",
-        "description": "User Execution of Malicious Files exploits Prone to Phishing.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-9"
-      }
-    },
-    {
-      "data": {
-        "id": "Hs5jixxFsbNwWR-Au2Cb-14",
-        "name": "exploitsVulnerability",
-        "label": "exploitsVulnerability",
-        "kind": "relationship",
-        "source": "Hs5jixxFsbNwWR-Au2Cb-11",
-        "target": "lRILMvQgxyY53MFmug6h-7",
-        "sourceLabel": "T1204.002",
-        "targetLabel": "Prone to Phishing",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "TTP",
-        "metamodelTarget": "HumanVulnerability",
-        "description": "T1204.002 exploitsVulnerability Prone to Phishing.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-14"
-      }
-    },
-    {
-      "data": {
-        "id": "Hs5jixxFsbNwWR-Au2Cb-23",
-        "name": "refersTo",
-        "label": "refersTo",
-        "kind": "relationship",
-        "source": "Hs5jixxFsbNwWR-Au2Cb-16",
-        "target": "Hs5jixxFsbNwWR-Au2Cb-22",
-        "sourceLabel": "AS4: DLL Implant with Powershell",
-        "targetLabel": "Inject of Malicious Files",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "AttackStep",
-        "description": "AS4: DLL Implant with Powershell refersTo Inject of Malicious Files.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-23"
-      }
-    },
-    {
-      "data": {
-        "id": "i68WAE7NELcuDDsLpOV2-3",
-        "name": "followedBy",
-        "label": "followedBy",
-        "kind": "relationship",
-        "source": "Hs5jixxFsbNwWR-Au2Cb-16",
-        "target": "i68WAE7NELcuDDsLpOV2-2",
-        "sourceLabel": "AS4: DLL Implant with Powershell",
-        "targetLabel": "AS5: Malicious File Execution",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "",
-        "cardinality": "ThreatStep 0..* —  ThreatStep",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "ThreatStep",
-        "description": "AS4: DLL Implant with Powershell followedBy AS5: Malicious File Execution.",
-        "drawioId": "i68WAE7NELcuDDsLpOV2-3"
-      }
-    },
-    {
-      "data": {
-        "id": "i68WAE7NELcuDDsLpOV2-11",
-        "name": "employs",
-        "label": "employs",
-        "kind": "relationship",
-        "source": "Hs5jixxFsbNwWR-Au2Cb-16",
-        "target": "i68WAE7NELcuDDsLpOV2-6",
-        "sourceLabel": "AS4: DLL Implant with Powershell",
-        "targetLabel": "Powershell Instance",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "AttackToolInstance",
-        "description": "AS4: DLL Implant with Powershell employs Powershell Instance.",
-        "drawioId": "i68WAE7NELcuDDsLpOV2-11"
-      }
-    },
-    {
-      "data": {
-        "id": "Hs5jixxFsbNwWR-Au2Cb-19",
-        "name": "implements",
-        "label": "implements",
-        "kind": "relationship",
-        "source": "Hs5jixxFsbNwWR-Au2Cb-16",
-        "target": "Hs5jixxFsbNwWR-Au2Cb-21",
-        "sourceLabel": "AS4: DLL Implant with Powershell",
-        "targetLabel": "T1059.001",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "TTP",
-        "description": "AS4: DLL Implant with Powershell implements T1059.001.",
-        "drawioId": "Hs5jixxFsbNwWR-Au2Cb-19"
-      }
-    },
-    {
-      "data": {
-        "id": "7ORuww9_r7kVZ126CwW4-3",
-        "name": "instanceOf",
-        "label": "instanceOf",
-        "kind": "relationship",
-        "source": "kntNElvYiTp8xnw6UYOk-1",
-        "target": "7ORuww9_r7kVZ126CwW4-2",
-        "sourceLabel": "ds7002.zip",
-        "targetLabel": "ZIP File",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-        "metamodelSource": "AttackToolInstance",
-        "metamodelTarget": "AttackTool",
-        "description": "ds7002.zip instanceOf ZIP File.",
-        "drawioId": "7ORuww9_r7kVZ126CwW4-3"
-      }
-    },
-    {
-      "data": {
-        "id": "i68WAE7NELcuDDsLpOV2-13",
-        "name": "deploys",
-        "label": "deploys",
-        "kind": "relationship",
-        "source": "i68WAE7NELcuDDsLpOV2-6",
-        "target": "i68WAE7NELcuDDsLpOV2-12",
-        "sourceLabel": "Powershell Instance",
-        "targetLabel": "ds7002.PDF",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "",
-        "cardinality": "AttackToolInstance 0..* —  AttackToolInstance",
-        "metamodelSource": "AttackToolInstance",
-        "metamodelTarget": "AttackToolInstance",
-        "description": "Powershell Instance deploys ds7002.PDF.",
-        "drawioId": "i68WAE7NELcuDDsLpOV2-13"
-      }
-    },
-    {
-      "data": {
-        "id": "i68WAE7NELcuDDsLpOV2-16",
-        "name": "deploys",
-        "label": "deploys",
-        "kind": "relationship",
-        "source": "kntNElvYiTp8xnw6UYOk-1",
-        "target": "i68WAE7NELcuDDsLpOV2-15",
-        "sourceLabel": "ds7002.zip",
-        "targetLabel": "ds7002.lnk",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "",
-        "cardinality": "AttackToolInstance 0..* —  AttackToolInstance",
-        "metamodelSource": "AttackToolInstance",
-        "metamodelTarget": "AttackToolInstance",
-        "description": "ds7002.zip deploys ds7002.lnk.",
-        "drawioId": "i68WAE7NELcuDDsLpOV2-16"
-      }
-    },
-    {
-      "data": {
-        "id": "afhzImNPabiAoD0HF1qV-2",
-        "name": "associatedTo",
-        "label": "associatedTo",
-        "kind": "relationship",
-        "source": "afhzImNPabiAoD0HF1qV-1",
-        "target": "kntNElvYiTp8xnw6UYOk-1",
-        "sourceLabel": "cd92f19d3ad4ec50f6d19652af010fe07dca55e1",
-        "targetLabel": "ds7002.zip",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "Indicator 1..* — 1 AttackToolInstance",
-        "metamodelSource": "Indicator",
-        "metamodelTarget": "AttackToolInstance",
-        "description": "cd92f19d3ad4ec50f6d19652af010fe07dca55e1 associatedTo ds7002.zip.",
-        "drawioId": "afhzImNPabiAoD0HF1qV-2"
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-20",
-        "name": "implements",
-        "label": "implements",
-        "kind": "relationship",
-        "source": "i68WAE7NELcuDDsLpOV2-2",
-        "target": "qzW-ANQ4cShhyDxj2iRk-19",
-        "sourceLabel": "AS5: Malicious File Execution",
-        "targetLabel": "T1218.011",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "TTP",
-        "description": "AS5: Malicious File Execution implements T1218.011.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-20"
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-22",
-        "name": "employs",
-        "label": "employs",
-        "kind": "relationship",
-        "source": "i68WAE7NELcuDDsLpOV2-2",
-        "target": "i68WAE7NELcuDDsLpOV2-6",
-        "sourceLabel": "AS5: Malicious File Execution",
-        "targetLabel": "Powershell Instance",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "AttackToolInstance",
-        "description": "AS5: Malicious File Execution employs Powershell Instance.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-22"
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-24",
-        "name": "employs",
-        "label": "employs",
-        "kind": "relationship",
-        "source": "i68WAE7NELcuDDsLpOV2-2",
-        "target": "qzW-ANQ4cShhyDxj2iRk-3",
-        "sourceLabel": "AS5: Malicious File Execution",
-        "targetLabel": "cyzfc.dat",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "AttackToolInstance",
-        "description": "AS5: Malicious File Execution employs cyzfc.dat.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-24"
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-27",
-        "name": "followedBy",
-        "label": "followedBy",
-        "kind": "relationship",
-        "source": "i68WAE7NELcuDDsLpOV2-2",
-        "target": "qzW-ANQ4cShhyDxj2iRk-26",
-        "sourceLabel": "AS5: Malicious File Execution",
-        "targetLabel": "AS6: Deploy Cobalt Strike",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "",
-        "cardinality": "ThreatStep 0..* —  ThreatStep",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "ThreatStep",
-        "description": "AS5: Malicious File Execution followedBy AS6: Deploy Cobalt Strike.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-27"
-      }
-    },
-    {
-      "data": {
-        "id": "JgCm936JxhOEmBgDc_UP-7",
-        "name": "implements",
-        "label": "implements",
-        "kind": "relationship",
-        "source": "qzW-ANQ4cShhyDxj2iRk-26",
-        "target": "JgCm936JxhOEmBgDc_UP-6",
-        "sourceLabel": "AS6: Deploy Cobalt Strike",
-        "targetLabel": "T1588.002",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "TTP",
-        "description": "AS6: Deploy Cobalt Strike implements T1588.002.",
-        "drawioId": "JgCm936JxhOEmBgDc_UP-7"
-      }
-    },
-    {
-      "data": {
-        "id": "i68WAE7NELcuDDsLpOV2-4",
-        "name": "instanceOf",
-        "label": "instanceOf",
-        "kind": "relationship",
-        "source": "i68WAE7NELcuDDsLpOV2-6",
-        "target": "i68WAE7NELcuDDsLpOV2-10",
-        "sourceLabel": "Powershell Instance",
-        "targetLabel": "Powershell",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-        "metamodelSource": "AttackToolInstance",
-        "metamodelTarget": "AttackTool",
-        "description": "Powershell Instance instanceOf Powershell.",
-        "drawioId": "i68WAE7NELcuDDsLpOV2-4"
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-4",
-        "name": "deploys",
-        "label": "deploys",
-        "kind": "relationship",
-        "source": "i68WAE7NELcuDDsLpOV2-6",
-        "target": "qzW-ANQ4cShhyDxj2iRk-3",
-        "sourceLabel": "Powershell Instance",
-        "targetLabel": "cyzfc.dat",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "",
-        "cardinality": "AttackToolInstance 0..* —  AttackToolInstance",
-        "metamodelSource": "AttackToolInstance",
-        "metamodelTarget": "AttackToolInstance",
-        "description": "Powershell Instance deploys cyzfc.dat.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-4"
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-10",
-        "name": "instanceOf",
-        "label": "instanceOf",
-        "kind": "relationship",
-        "source": "i68WAE7NELcuDDsLpOV2-12",
-        "target": "qzW-ANQ4cShhyDxj2iRk-9",
-        "sourceLabel": "ds7002.PDF",
-        "targetLabel": "PDF File",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-        "metamodelSource": "AttackToolInstance",
-        "metamodelTarget": "AttackTool",
-        "description": "ds7002.PDF instanceOf PDF File.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-10"
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-7",
-        "name": "instanceOf",
-        "label": "instanceOf",
-        "kind": "relationship",
-        "source": "i68WAE7NELcuDDsLpOV2-15",
-        "target": "qzW-ANQ4cShhyDxj2iRk-6",
-        "sourceLabel": "ds7002.lnk",
-        "targetLabel": "LNK File",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-        "metamodelSource": "AttackToolInstance",
-        "metamodelTarget": "AttackTool",
-        "description": "ds7002.lnk instanceOf LNK File.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-7"
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-13",
-        "name": "instanceOf",
-        "label": "instanceOf",
-        "kind": "relationship",
-        "source": "qzW-ANQ4cShhyDxj2iRk-3",
-        "target": "qzW-ANQ4cShhyDxj2iRk-12",
-        "sourceLabel": "cyzfc.dat",
-        "targetLabel": "DAT File",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-        "metamodelSource": "AttackToolInstance",
-        "metamodelTarget": "AttackTool",
-        "description": "cyzfc.dat instanceOf DAT File.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-13"
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-16",
-        "name": "refersTo",
-        "label": "refersTo",
-        "kind": "relationship",
-        "source": "i68WAE7NELcuDDsLpOV2-2",
-        "target": "qzW-ANQ4cShhyDxj2iRk-18",
-        "sourceLabel": "AS5: Malicious File Execution",
-        "targetLabel": "Execute DLL",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "AttackStep",
-        "description": "AS5: Malicious File Execution refersTo Execute DLL.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-16"
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-30",
-        "name": "followedBy",
-        "label": "followedBy",
-        "kind": "relationship",
-        "source": "qzW-ANQ4cShhyDxj2iRk-26",
-        "target": "qzW-ANQ4cShhyDxj2iRk-29",
-        "sourceLabel": "AS6: Deploy Cobalt Strike",
-        "targetLabel": "AS7: Backdoor Implementation",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "",
-        "cardinality": "ThreatStep 0..* —  ThreatStep",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "ThreatStep",
-        "description": "AS6: Deploy Cobalt Strike followedBy AS7: Backdoor Implementation.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-30"
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-33",
-        "name": "employs",
-        "label": "employs",
-        "kind": "relationship",
-        "source": "qzW-ANQ4cShhyDxj2iRk-26",
-        "target": "qzW-ANQ4cShhyDxj2iRk-32",
-        "sourceLabel": "AS6: Deploy Cobalt Strike",
-        "targetLabel": "Cobalt Strike Instance",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "AttackToolInstance",
-        "description": "AS6: Deploy Cobalt Strike employs Cobalt Strike Instance.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-33"
-      }
-    },
-    {
-      "data": {
-        "id": "JgCm936JxhOEmBgDc_UP-4",
-        "name": "refersTo",
-        "label": "refersTo",
-        "kind": "relationship",
-        "source": "qzW-ANQ4cShhyDxj2iRk-26",
-        "target": "Hs5jixxFsbNwWR-Au2Cb-22",
-        "sourceLabel": "AS6: Deploy Cobalt Strike",
-        "targetLabel": "Inject of Malicious Files",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "AttackStep",
-        "description": "AS6: Deploy Cobalt Strike refersTo Inject of Malicious Files.",
-        "drawioId": "JgCm936JxhOEmBgDc_UP-4"
-      }
-    },
-    {
-      "data": {
-        "id": "JgCm936JxhOEmBgDc_UP-11",
-        "name": "implements",
-        "label": "implements",
-        "kind": "relationship",
-        "source": "qzW-ANQ4cShhyDxj2iRk-29",
-        "target": "JgCm936JxhOEmBgDc_UP-10",
-        "sourceLabel": "AS7: Backdoor Implementation",
-        "targetLabel": "T1005",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "TTP",
-        "description": "AS7: Backdoor Implementation implements T1005.",
-        "drawioId": "JgCm936JxhOEmBgDc_UP-11"
-      }
-    },
-    {
-      "data": {
-        "id": "JgCm936JxhOEmBgDc_UP-14",
-        "name": "refersTo",
-        "label": "refersTo",
-        "kind": "relationship",
-        "source": "qzW-ANQ4cShhyDxj2iRk-29",
-        "target": "JgCm936JxhOEmBgDc_UP-13",
-        "sourceLabel": "AS7: Backdoor Implementation",
-        "targetLabel": "Backdoor",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "AttackStep",
-        "description": "AS7: Backdoor Implementation refersTo Backdoor.",
-        "drawioId": "JgCm936JxhOEmBgDc_UP-14"
-      }
-    },
-    {
-      "data": {
-        "id": "xL1UhOB1JyQPO_Ga4dQB-1",
-        "name": "compromises",
-        "label": "compromises",
-        "kind": "relationship",
-        "source": "qzW-ANQ4cShhyDxj2iRk-29",
-        "target": "qSmbUWHLwFiRWG7dhJGA-1",
-        "sourceLabel": "AS7: Backdoor Implementation",
-        "targetLabel": "ASR1: Confidentiality of organization's data",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 Asset\nSecurityRequirement",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "Asset\nSecurityRequirement",
-        "description": "AS7: Backdoor Implementation compromises ASR1: Confidentiality of organization's data.",
-        "drawioId": "xL1UhOB1JyQPO_Ga4dQB-1"
-      }
-    },
-    {
-      "data": {
-        "id": "sm1cul3d3wHS5KGZIJT--1",
-        "name": "targetsResource",
-        "label": "targetsResource",
-        "kind": "relationship",
-        "source": "qzW-ANQ4cShhyDxj2iRk-29",
-        "target": "QCLqYGuow9h_xnNMhb7T-2",
-        "sourceLabel": "AS7: Backdoor Implementation",
-        "targetLabel": "Project Data",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "ThreatStep",
-        "metamodelTarget": "Asset",
-        "description": "AS7: Backdoor Implementation targetsResource Project Data.",
-        "drawioId": "sm1cul3d3wHS5KGZIJT--1"
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-36",
-        "name": "instanceOf",
-        "label": "instanceOf",
-        "kind": "relationship",
-        "source": "qzW-ANQ4cShhyDxj2iRk-32",
-        "target": "qzW-ANQ4cShhyDxj2iRk-35",
-        "sourceLabel": "Cobalt Strike Instance",
-        "targetLabel": "Cobalt Strike",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
-        "metamodelSource": "AttackToolInstance",
-        "metamodelTarget": "AttackTool",
-        "description": "Cobalt Strike Instance instanceOf Cobalt Strike.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-36"
-      }
-    },
-    {
-      "data": {
-        "id": "qzW-ANQ4cShhyDxj2iRk-41",
-        "name": "usedBy",
-        "label": "usedBy",
-        "kind": "relationship",
-        "source": "qzW-ANQ4cShhyDxj2iRk-38",
-        "target": "1cakm77nuum5QVv6bJuu-3",
-        "sourceLabel": "Prod-Infra",
-        "targetLabel": "U1: Employee 1",
+        "source": "cs4-org",
+        "target": "cs4-br2",
+        "sourceLabel": "Government of Albania",
+        "targetLabel": "BR2: Services and data must remain available 24/7",
+        "sourceMetamodelEntity": "Organization",
+        "targetMetamodelEntity": "BusinessRequirement",
+        "description": "Government of Albania hasBusinessRequirement BR2: Services and data must remain available 24/7.",
         "sourceCardinality": "1",
         "targetCardinality": "1..*",
-        "cardinality": "Infrastructure 1 — 1..* User",
-        "metamodelSource": "Infrastructure",
-        "metamodelTarget": "User",
-        "description": "Prod-Infra usedBy U1: Employee 1.",
-        "drawioId": "qzW-ANQ4cShhyDxj2iRk-41"
+        "cardinality": "Organization 1 — 1..* BusinessRequirement",
+        "metamodelRelationship": "Organization hasBusinessRequirement BusinessRequirement",
+        "matchedMetamodelRelationship": true
       }
     },
     {
       "data": {
-        "id": "qVrTcyufrUnFQZm5Z7Rl-3",
-        "name": "madeBy",
-        "label": "madeBy",
+        "id": "cs4-org-manages-infra",
+        "label": "manages",
+        "name": "manages",
         "kind": "relationship",
-        "source": "qzW-ANQ4cShhyDxj2iRk-38",
-        "target": "1cakm77nuum5QVv6bJuu-6",
-        "sourceLabel": "Prod-Infra",
-        "targetLabel": "N1: Workstation",
+        "source": "cs4-org",
+        "target": "cs4-infra",
+        "sourceLabel": "Government of Albania",
+        "targetLabel": "Service Infra",
+        "sourceMetamodelEntity": "Organization",
+        "targetMetamodelEntity": "Infrastructure",
+        "description": "Government of Albania manages Service Infra.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "Organization 1 — 1..* Infrastructure",
+        "metamodelRelationship": "Organization manages Infrastructure",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-br1-drivesSecurityRequirement-asr1",
+        "label": "drivesSecurityRequirement",
+        "name": "drivesSecurityRequirement",
+        "kind": "relationship",
+        "source": "cs4-br1",
+        "target": "cs4-asr1",
+        "sourceLabel": "BR1: Sensitive data must remain secure",
+        "targetLabel": "ASR1: Data confidentiality",
+        "sourceMetamodelEntity": "BusinessRequirement",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "BR1: Sensitive data must remain secure drivesSecurityRequirement ASR1: Data confidentiality.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+        "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-br2-drivesSecurityRequirement-asr2",
+        "label": "drivesSecurityRequirement",
+        "name": "drivesSecurityRequirement",
+        "kind": "relationship",
+        "source": "cs4-br2",
+        "target": "cs4-asr2",
+        "sourceLabel": "BR2: Services and data must remain available 24/7",
+        "targetLabel": "ASR2: Availability of services",
+        "sourceMetamodelEntity": "BusinessRequirement",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "BR2: Services and data must remain available 24/7 drivesSecurityRequirement ASR2: Availability of services.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+        "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-br2-drivesSecurityRequirement-asr3",
+        "label": "drivesSecurityRequirement",
+        "name": "drivesSecurityRequirement",
+        "kind": "relationship",
+        "source": "cs4-br2",
+        "target": "cs4-asr3",
+        "sourceLabel": "BR2: Services and data must remain available 24/7",
+        "targetLabel": "ASR3: Availability of data",
+        "sourceMetamodelEntity": "BusinessRequirement",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "BR2: Services and data must remain available 24/7 drivesSecurityRequirement ASR3: Availability of data.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+        "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-asr1-implementationOf-conf",
+        "label": "implementationOf",
+        "name": "implementationOf",
+        "kind": "relationship",
+        "source": "cs4-asr1",
+        "target": "cs4-conf",
+        "sourceLabel": "ASR1: Data confidentiality",
+        "targetLabel": "Confidentiality",
+        "sourceMetamodelEntity": "AssetSecurityRequirement",
+        "targetMetamodelEntity": "SecurityRequirement",
+        "description": "ASR1: Data confidentiality implementationOf Confidentiality.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1",
+        "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+        "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-asr2-implementationOf-avail",
+        "label": "implementationOf",
+        "name": "implementationOf",
+        "kind": "relationship",
+        "source": "cs4-asr2",
+        "target": "cs4-avail",
+        "sourceLabel": "ASR2: Availability of services",
+        "targetLabel": "Availability",
+        "sourceMetamodelEntity": "AssetSecurityRequirement",
+        "targetMetamodelEntity": "SecurityRequirement",
+        "description": "ASR2: Availability of services implementationOf Availability.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1",
+        "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+        "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-asr3-implementationOf-avail",
+        "label": "implementationOf",
+        "name": "implementationOf",
+        "kind": "relationship",
+        "source": "cs4-asr3",
+        "target": "cs4-avail",
+        "sourceLabel": "ASR3: Availability of data",
+        "targetLabel": "Availability",
+        "sourceMetamodelEntity": "AssetSecurityRequirement",
+        "targetMetamodelEntity": "SecurityRequirement",
+        "description": "ASR3: Availability of data implementationOf Availability.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1",
+        "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+        "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-infra-madeBy-n1",
+        "label": "madeBy",
+        "name": "madeBy",
+        "kind": "relationship",
+        "source": "cs4-infra",
+        "target": "cs4-n1",
+        "sourceLabel": "Service Infra",
+        "targetLabel": "N1: Web Server",
+        "sourceMetamodelEntity": "Infrastructure",
+        "targetMetamodelEntity": "Node",
+        "description": "Service Infra madeBy N1: Web Server.",
         "sourceCardinality": "1",
         "targetCardinality": "1..*",
         "cardinality": "Infrastructure 1 — 1..* Node",
-        "metamodelSource": "Infrastructure",
-        "metamodelTarget": "Node",
-        "description": "Prod-Infra madeBy N1: Workstation.",
-        "drawioId": "qVrTcyufrUnFQZm5Z7Rl-3"
+        "metamodelRelationship": "Infrastructure madeBy Node",
+        "matchedMetamodelRelationship": true
       }
     },
     {
       "data": {
-        "id": "qSmbUWHLwFiRWG7dhJGA-2",
-        "name": "drivesSecurityRequirement",
-        "label": "drivesSecurityRequirement",
+        "id": "cs4-infra-madeBy-n2",
+        "label": "madeBy",
+        "name": "madeBy",
         "kind": "relationship",
-        "source": "qVrTcyufrUnFQZm5Z7Rl-5",
-        "target": "qSmbUWHLwFiRWG7dhJGA-1",
-        "sourceLabel": "BR1: Organization's data must remain confidential",
-        "targetLabel": "ASR1: Confidentiality of organization's data",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1..*",
-        "cardinality": "BusinessRequirement 1..* — 1..* Asset\nSecurityRequirement",
-        "metamodelSource": "BusinessRequirement",
-        "metamodelTarget": "Asset\nSecurityRequirement",
-        "description": "BR1: Organization's data must remain confidential drivesSecurityRequirement ASR1: Confidentiality of organization's data.",
-        "drawioId": "qSmbUWHLwFiRWG7dhJGA-2"
-      }
-    },
-    {
-      "data": {
-        "id": "9SliPCzggZYN6JWVdhkB-3",
-        "name": "implementationOf",
-        "label": "implementationOf",
-        "kind": "relationship",
-        "source": "qSmbUWHLwFiRWG7dhJGA-1",
-        "target": "9SliPCzggZYN6JWVdhkB-2",
-        "sourceLabel": "ASR1: Confidentiality of organization's data",
-        "targetLabel": "Confidentiality",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "Asset\nSecurityRequirement 1..* — 1 SecurityRequirement",
-        "metamodelSource": "Asset\nSecurityRequirement",
-        "metamodelTarget": "SecurityRequirement",
-        "description": "ASR1: Confidentiality of organization's data implementationOf Confidentiality.",
-        "drawioId": "9SliPCzggZYN6JWVdhkB-3"
-      }
-    },
-    {
-      "data": {
-        "id": "QCLqYGuow9h_xnNMhb7T-4",
-        "name": "hasSecurityRequirement",
-        "label": "hasSecurityRequirement",
-        "kind": "relationship",
-        "source": "QCLqYGuow9h_xnNMhb7T-2",
-        "target": "qSmbUWHLwFiRWG7dhJGA-1",
-        "sourceLabel": "Project Data",
-        "targetLabel": "ASR1: Confidentiality of organization's data",
+        "source": "cs4-infra",
+        "target": "cs4-n2",
+        "sourceLabel": "Service Infra",
+        "targetLabel": "N2: Mail Server",
+        "sourceMetamodelEntity": "Infrastructure",
+        "targetMetamodelEntity": "Node",
+        "description": "Service Infra madeBy N2: Mail Server.",
         "sourceCardinality": "1",
         "targetCardinality": "1..*",
-        "cardinality": "Asset 1 — 1..* Asset\nSecurityRequirement",
-        "metamodelSource": "Asset",
-        "metamodelTarget": "Asset\nSecurityRequirement",
-        "description": "Project Data hasSecurityRequirement ASR1: Confidentiality of organization's data.",
-        "drawioId": "QCLqYGuow9h_xnNMhb7T-4"
+        "cardinality": "Infrastructure 1 — 1..* Node",
+        "metamodelRelationship": "Infrastructure madeBy Node",
+        "matchedMetamodelRelationship": true
       }
     },
     {
       "data": {
-        "id": "PxmGDmhAHKnVwSBL0HCw-1",
-        "name": "impacts",
-        "label": "impacts",
+        "id": "cs4-n1-hasNodeType-nt",
+        "label": "hasNodeType",
+        "name": "hasNodeType",
         "kind": "relationship",
-        "source": "JgCm936JxhOEmBgDc_UP-10",
-        "target": "qSmbUWHLwFiRWG7dhJGA-1",
-        "sourceLabel": "T1005",
-        "targetLabel": "ASR1: Confidentiality of organization's data",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "TTP",
-        "metamodelTarget": "Asset\nSecurityRequirement",
-        "description": "T1005 impacts ASR1: Confidentiality of organization's data.",
-        "drawioId": "PxmGDmhAHKnVwSBL0HCw-1"
+        "source": "cs4-n1",
+        "target": "cs4-nt",
+        "sourceLabel": "N1: Web Server",
+        "targetLabel": "Web Application Server",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "NodeType",
+        "description": "N1: Web Server hasNodeType Web Application Server.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "Node 1..* — 1 NodeType",
+        "metamodelRelationship": "Node hasNodeType NodeType",
+        "matchedMetamodelRelationship": true
       }
     },
     {
       "data": {
-        "id": "zjPglk1kbyInOb65LJGi-1",
-        "name": "violates",
+        "id": "cs4-n1-hostsResource-spi",
+        "label": "hostsResource",
+        "name": "hostsResource",
+        "kind": "relationship",
+        "source": "cs4-n1",
+        "target": "cs4-spi",
+        "sourceLabel": "N1: Web Server",
+        "targetLabel": "SharePoint Instance",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "ApplicationInstance",
+        "description": "N1: Web Server hostsResource SharePoint Instance.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1..*",
+        "cardinality": "Node 1..* — 1..* Resource",
+        "metamodelRelationship": "Node hostsResource Resource",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-n1-isDestination-cin",
+        "label": "isDestination",
+        "name": "isDestination",
+        "kind": "relationship",
+        "source": "cs4-n1",
+        "target": "cs4-cin",
+        "sourceLabel": "N1: Web Server",
+        "targetLabel": "Internet → N1 (scope: inbound)",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "Connection",
+        "description": "N1: Web Server isDestination Internet → N1 (scope: inbound).",
+        "sourceCardinality": "0..1",
+        "targetCardinality": "0..*",
+        "cardinality": "Node 0..1 — 0..* Connection",
+        "metamodelRelationship": "Node isDestination Connection",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-n1-exposesPort-p443",
+        "label": "exposesPort",
+        "name": "exposesPort",
+        "kind": "relationship",
+        "source": "cs4-n1",
+        "target": "cs4-p443",
+        "sourceLabel": "N1: Web Server",
+        "targetLabel": "443/TCP",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "Port",
+        "description": "N1: Web Server exposesPort 443/TCP.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "0..*",
+        "cardinality": "Node 1..* — 0..* Port",
+        "metamodelRelationship": "Node exposesPort Port",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-n1-isSource-cmail",
+        "label": "isSource",
+        "name": "isSource",
+        "kind": "relationship",
+        "source": "cs4-n1",
+        "target": "cs4-cmail",
+        "sourceLabel": "N1: Web Server",
+        "targetLabel": "N1 → N2 (scope: internal)",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "Connection",
+        "description": "N1: Web Server isSource N1 → N2 (scope: internal).",
+        "sourceCardinality": "0..1",
+        "targetCardinality": "0..*",
+        "cardinality": "Node 0..1 — 0..* Connection",
+        "metamodelRelationship": "Node isSource Connection",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-n1-hostsResource-data",
+        "label": "hostsResource",
+        "name": "hostsResource",
+        "kind": "relationship",
+        "source": "cs4-n1",
+        "target": "cs4-data",
+        "sourceLabel": "N1: Web Server",
+        "targetLabel": "Data",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "Asset",
+        "description": "N1: Web Server hostsResource Data.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1..*",
+        "cardinality": "Node 1..* — 1..* Resource",
+        "metamodelRelationship": "Node hostsResource Resource",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-n2-isDestination-cmail",
+        "label": "isDestination",
+        "name": "isDestination",
+        "kind": "relationship",
+        "source": "cs4-n2",
+        "target": "cs4-cmail",
+        "sourceLabel": "N2: Mail Server",
+        "targetLabel": "N1 → N2 (scope: internal)",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "Connection",
+        "description": "N2: Mail Server isDestination N1 → N2 (scope: internal).",
+        "sourceCardinality": "0..1",
+        "targetCardinality": "0..*",
+        "cardinality": "Node 0..1 — 0..* Connection",
+        "metamodelRelationship": "Node isDestination Connection",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-n2-isSource-cout",
+        "label": "isSource",
+        "name": "isSource",
+        "kind": "relationship",
+        "source": "cs4-n2",
+        "target": "cs4-cout",
+        "sourceLabel": "N2: Mail Server",
+        "targetLabel": "N2 → Internet (scope: outbound)",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "Connection",
+        "description": "N2: Mail Server isSource N2 → Internet (scope: outbound).",
+        "sourceCardinality": "0..1",
+        "targetCardinality": "0..*",
+        "cardinality": "Node 0..1 — 0..* Connection",
+        "metamodelRelationship": "Node isSource Connection",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-n2-hostsResource-emails",
+        "label": "hostsResource",
+        "name": "hostsResource",
+        "kind": "relationship",
+        "source": "cs4-n2",
+        "target": "cs4-emails",
+        "sourceLabel": "N2: Mail Server",
+        "targetLabel": "Emails",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "Asset",
+        "description": "N2: Mail Server hostsResource Emails.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1..*",
+        "cardinality": "Node 1..* — 1..* Resource",
+        "metamodelRelationship": "Node hostsResource Resource",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-spi-instanceOf-sp",
+        "label": "instanceOf",
+        "name": "instanceOf",
+        "kind": "relationship",
+        "source": "cs4-spi",
+        "target": "cs4-sp",
+        "sourceLabel": "SharePoint Instance",
+        "targetLabel": "Microsoft SharePoint",
+        "sourceMetamodelEntity": "ApplicationInstance",
+        "targetMetamodelEntity": "Application",
+        "description": "SharePoint Instance instanceOf Microsoft SharePoint.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "ApplicationInstance 1..* — 1 Application",
+        "metamodelRelationship": "ApplicationInstance instanceOf Application",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-cve-affects-sp",
+        "label": "affects",
+        "name": "affects",
+        "kind": "relationship",
+        "source": "cs4-cve",
+        "target": "cs4-sp",
+        "sourceLabel": "CVE-2019-0604",
+        "targetLabel": "Microsoft SharePoint",
+        "sourceMetamodelEntity": "SoftwareVulnerability",
+        "targetMetamodelEntity": "Application",
+        "description": "CVE-2019-0604 affects Microsoft SharePoint.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1..*",
+        "cardinality": "SoftwareVulnerability 0..* — 1..* Application",
+        "metamodelRelationship": "SoftwareVulnerability affects Application",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-cin-hasDestinationPort-p443",
+        "label": "hasDestinationPort",
+        "name": "hasDestinationPort",
+        "kind": "relationship",
+        "source": "cs4-cin",
+        "target": "cs4-p443",
+        "sourceLabel": "Internet → N1 (scope: inbound)",
+        "targetLabel": "443/TCP",
+        "sourceMetamodelEntity": "Connection",
+        "targetMetamodelEntity": "Port",
+        "description": "Internet → N1 (scope: inbound) hasDestinationPort 443/TCP.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "Connection 1..* — 1 Port",
+        "metamodelRelationship": "Connection hasDestinationPort Port",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-cmail-hasDestinationPort-p25",
+        "label": "hasDestinationPort",
+        "name": "hasDestinationPort",
+        "kind": "relationship",
+        "source": "cs4-cmail",
+        "target": "cs4-p25",
+        "sourceLabel": "N1 → N2 (scope: internal)",
+        "targetLabel": "25/TCP",
+        "sourceMetamodelEntity": "Connection",
+        "targetMetamodelEntity": "Port",
+        "description": "N1 → N2 (scope: internal) hasDestinationPort 25/TCP.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "Connection 1..* — 1 Port",
+        "metamodelRelationship": "Connection hasDestinationPort Port",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-cout-hasDestinationPort-p80",
+        "label": "hasDestinationPort",
+        "name": "hasDestinationPort",
+        "kind": "relationship",
+        "source": "cs4-cout",
+        "target": "cs4-p80",
+        "sourceLabel": "N2 → Internet (scope: outbound)",
+        "targetLabel": "80/TCP",
+        "sourceMetamodelEntity": "Connection",
+        "targetMetamodelEntity": "Port",
+        "description": "N2 → Internet (scope: outbound) hasDestinationPort 80/TCP.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "Connection 1..* — 1 Port",
+        "metamodelRelationship": "Connection hasDestinationPort Port",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-emails-hasSecurityRequirement-asr1",
+        "label": "hasSecurityRequirement",
+        "name": "hasSecurityRequirement",
+        "kind": "relationship",
+        "source": "cs4-emails",
+        "target": "cs4-asr1",
+        "sourceLabel": "Emails",
+        "targetLabel": "ASR1: Data confidentiality",
+        "sourceMetamodelEntity": "Asset",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "Emails hasSecurityRequirement ASR1: Data confidentiality.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
+        "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-data-hasSecurityRequirement-asr3",
+        "label": "hasSecurityRequirement",
+        "name": "hasSecurityRequirement",
+        "kind": "relationship",
+        "source": "cs4-data",
+        "target": "cs4-asr3",
+        "sourceLabel": "Data",
+        "targetLabel": "ASR3: Availability of data",
+        "sourceMetamodelEntity": "Asset",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "Data hasSecurityRequirement ASR3: Availability of data.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
+        "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-actor-relatedTo-adv",
+        "label": "relatedTo",
+        "name": "relatedTo",
+        "kind": "relationship",
+        "source": "cs4-actor",
+        "target": "cs4-adv",
+        "sourceLabel": "Iranian Actor",
+        "targetLabel": "HomeLand Justice",
+        "sourceMetamodelEntity": "ThreatActor",
+        "targetMetamodelEntity": "Adversary",
+        "description": "Iranian Actor relatedTo HomeLand Justice.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatActor 1..* — 0..* Adversary",
+        "metamodelRelationship": "ThreatActor relatedTo Adversary",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-actor-initiates-threat",
+        "label": "initiates",
+        "name": "initiates",
+        "kind": "relationship",
+        "source": "cs4-actor",
+        "target": "cs4-threat",
+        "sourceLabel": "Iranian Actor",
+        "targetLabel": "Cyber attack against the Government of Albania",
+        "sourceMetamodelEntity": "ThreatActor",
+        "targetMetamodelEntity": "Threat",
+        "description": "Iranian Actor initiates Cyber attack against the Government of Albania.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "ThreatActor 1 — 1..* Threat",
+        "metamodelRelationship": "ThreatActor initiates Threat",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-adv-hasAdversaryType-advt",
+        "label": "hasAdversaryType",
+        "name": "hasAdversaryType",
+        "kind": "relationship",
+        "source": "cs4-adv",
+        "target": "cs4-advt",
+        "sourceLabel": "HomeLand Justice",
+        "targetLabel": "State-sponsored Actor",
+        "sourceMetamodelEntity": "Adversary",
+        "targetMetamodelEntity": "AdversaryType",
+        "description": "HomeLand Justice hasAdversaryType State-sponsored Actor.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "Adversary 1..* — 1 AdversaryType",
+        "metamodelRelationship": "Adversary hasAdversaryType AdversaryType",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-threat-partsOf-camp",
+        "label": "partsOf",
+        "name": "partsOf",
+        "kind": "relationship",
+        "source": "cs4-threat",
+        "target": "cs4-camp",
+        "sourceLabel": "Cyber attack against the Government of Albania",
+        "targetLabel": "Campaign against the Albanian government",
+        "sourceMetamodelEntity": "Threat",
+        "targetMetamodelEntity": "Campaign",
+        "description": "Cyber attack against the Government of Albania partsOf Campaign against the Albanian government.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "Threat 1..* — 1 Campaign",
+        "metamodelRelationship": "Threat partsOf Campaign",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-threat-startsWith-ts1",
+        "label": "startsWith",
+        "name": "startsWith",
+        "kind": "relationship",
+        "source": "cs4-threat",
+        "target": "cs4-ts1",
+        "sourceLabel": "Cyber attack against the Government of Albania",
+        "targetLabel": "TS1: Exploitation of SharePoint",
+        "sourceMetamodelEntity": "Threat",
+        "targetMetamodelEntity": "ThreatStep",
+        "description": "Cyber attack against the Government of Albania startsWith TS1: Exploitation of SharePoint.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1",
+        "cardinality": "Threat 1 — 1 ThreatStep",
+        "metamodelRelationship": "Threat startsWith ThreatStep",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-camp-targets-al",
+        "label": "targets",
+        "name": "targets",
+        "kind": "relationship",
+        "source": "cs4-camp",
+        "target": "cs4-al",
+        "sourceLabel": "Campaign against the Albanian government",
+        "targetLabel": "Albania",
+        "sourceMetamodelEntity": "Campaign",
+        "targetMetamodelEntity": "HomeCountry",
+        "description": "Campaign against the Albanian government targets Albania.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "Campaign 0..* — 0..* HomeCountry",
+        "metamodelRelationship": "Campaign targets HomeCountry",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-camp-focusesOn-gov",
+        "label": "focusesOn",
+        "name": "focusesOn",
+        "kind": "relationship",
+        "source": "cs4-camp",
+        "target": "cs4-gov",
+        "sourceLabel": "Campaign against the Albanian government",
+        "targetLabel": "Government",
+        "sourceMetamodelEntity": "Campaign",
+        "targetMetamodelEntity": "Sector",
+        "description": "Campaign against the Albanian government focusesOn Government.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "Campaign 0..* — 0..* Sector",
+        "metamodelRelationship": "Campaign focusesOn Sector",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts1-targetsResource-spi",
+        "label": "targetsResource",
+        "name": "targetsResource",
+        "kind": "relationship",
+        "source": "cs4-ts1",
+        "target": "cs4-spi",
+        "sourceLabel": "TS1: Exploitation of SharePoint",
+        "targetLabel": "SharePoint Instance",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "ApplicationInstance",
+        "description": "TS1: Exploitation of SharePoint targetsResource SharePoint Instance.",
+        "sourceCardinality": "1",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 1 — 0..* Resource",
+        "metamodelRelationship": "ThreatStep targetsResource Resource",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts1-exploits-cve",
+        "label": "exploits",
+        "name": "exploits",
+        "kind": "relationship",
+        "source": "cs4-ts1",
+        "target": "cs4-cve",
+        "sourceLabel": "TS1: Exploitation of SharePoint",
+        "targetLabel": "CVE-2019-0604",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "SoftwareVulnerability",
+        "description": "TS1: Exploitation of SharePoint exploits CVE-2019-0604.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 1..* — 0..* Vulnerability",
+        "metamodelRelationship": "ThreatStep exploits Vulnerability",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts1-followedBy-ts2",
+        "label": "followedBy",
+        "name": "followedBy",
+        "kind": "relationship",
+        "source": "cs4-ts1",
+        "target": "cs4-ts2",
+        "sourceLabel": "TS1: Exploitation of SharePoint",
+        "targetLabel": "TS2: Webshell to maintain persistence",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "ThreatStep",
+        "description": "TS1: Exploitation of SharePoint followedBy TS2: Webshell to maintain persistence.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
+        "metamodelRelationship": "ThreatStep followedBy ThreatStep",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts1-implements-t1",
+        "label": "implements",
+        "name": "implements",
+        "kind": "relationship",
+        "source": "cs4-ts1",
+        "target": "cs4-t1",
+        "sourceLabel": "TS1: Exploitation of SharePoint",
+        "targetLabel": "T1190",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "TTP",
+        "description": "TS1: Exploitation of SharePoint implements T1190.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "ThreatStep 1..* — 1 TTP",
+        "metamodelRelationship": "ThreatStep implements TTP",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts2-followedBy-ts3",
+        "label": "followedBy",
+        "name": "followedBy",
+        "kind": "relationship",
+        "source": "cs4-ts2",
+        "target": "cs4-ts3",
+        "sourceLabel": "TS2: Webshell to maintain persistence",
+        "targetLabel": "TS3: Email exfiltration",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "ThreatStep",
+        "description": "TS2: Webshell to maintain persistence followedBy TS3: Email exfiltration.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
+        "metamodelRelationship": "ThreatStep followedBy ThreatStep",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts2-implements-t2",
+        "label": "implements",
+        "name": "implements",
+        "kind": "relationship",
+        "source": "cs4-ts2",
+        "target": "cs4-t2",
+        "sourceLabel": "TS2: Webshell to maintain persistence",
+        "targetLabel": "T1505.003",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "TTP",
+        "description": "TS2: Webshell to maintain persistence implements T1505.003.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "ThreatStep 1..* — 1 TTP",
+        "metamodelRelationship": "ThreatStep implements TTP",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts2-employs-pki",
+        "label": "employs",
+        "name": "employs",
+        "kind": "relationship",
+        "source": "cs4-ts2",
+        "target": "cs4-pki",
+        "sourceLabel": "TS2: Webshell to maintain persistence",
+        "targetLabel": "pickers.aspx",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "AttackToolInstance",
+        "description": "TS2: Webshell to maintain persistence employs pickers.aspx.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+        "metamodelRelationship": "ThreatStep employs AttackToolInstance",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts3-compromises-asr1",
+        "label": "compromises",
+        "name": "compromises",
+        "kind": "relationship",
+        "source": "cs4-ts3",
+        "target": "cs4-asr1",
+        "sourceLabel": "TS3: Email exfiltration",
+        "targetLabel": "ASR1: Data confidentiality",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "TS3: Email exfiltration compromises ASR1: Data confidentiality.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
+        "metamodelRelationship": "ThreatStep compromises AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts3-targetsResource-emails",
+        "label": "targetsResource",
+        "name": "targetsResource",
+        "kind": "relationship",
+        "source": "cs4-ts3",
+        "target": "cs4-emails",
+        "sourceLabel": "TS3: Email exfiltration",
+        "targetLabel": "Emails",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "Asset",
+        "description": "TS3: Email exfiltration targetsResource Emails.",
+        "sourceCardinality": "1",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 1 — 0..* Resource",
+        "metamodelRelationship": "ThreatStep targetsResource Resource",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts3-followedBy-ts4",
+        "label": "followedBy",
+        "name": "followedBy",
+        "kind": "relationship",
+        "source": "cs4-ts3",
+        "target": "cs4-ts4",
+        "sourceLabel": "TS3: Email exfiltration",
+        "targetLabel": "TS4: File encryption",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "ThreatStep",
+        "description": "TS3: Email exfiltration followedBy TS4: File encryption.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
+        "metamodelRelationship": "ThreatStep followedBy ThreatStep",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts3-implements-t3",
+        "label": "implements",
+        "name": "implements",
+        "kind": "relationship",
+        "source": "cs4-ts3",
+        "target": "cs4-t3",
+        "sourceLabel": "TS3: Email exfiltration",
+        "targetLabel": "T1048.003",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "TTP",
+        "description": "TS3: Email exfiltration implements T1048.003.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "ThreatStep 1..* — 1 TTP",
+        "metamodelRelationship": "ThreatStep implements TTP",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts4-compromises-asr3",
+        "label": "compromises",
+        "name": "compromises",
+        "kind": "relationship",
+        "source": "cs4-ts4",
+        "target": "cs4-asr3",
+        "sourceLabel": "TS4: File encryption",
+        "targetLabel": "ASR3: Availability of data",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "TS4: File encryption compromises ASR3: Availability of data.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
+        "metamodelRelationship": "ThreatStep compromises AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts4-targetsResource-data",
+        "label": "targetsResource",
+        "name": "targetsResource",
+        "kind": "relationship",
+        "source": "cs4-ts4",
+        "target": "cs4-data",
+        "sourceLabel": "TS4: File encryption",
+        "targetLabel": "Data",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "Asset",
+        "description": "TS4: File encryption targetsResource Data.",
+        "sourceCardinality": "1",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 1 — 0..* Resource",
+        "metamodelRelationship": "ThreatStep targetsResource Resource",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts4-implements-t4",
+        "label": "implements",
+        "name": "implements",
+        "kind": "relationship",
+        "source": "cs4-ts4",
+        "target": "cs4-t4",
+        "sourceLabel": "TS4: File encryption",
+        "targetLabel": "T1486",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "TTP",
+        "description": "TS4: File encryption implements T1486.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "ThreatStep 1..* — 1 TTP",
+        "metamodelRelationship": "ThreatStep implements TTP",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-ts4-employs-mel",
+        "label": "employs",
+        "name": "employs",
+        "kind": "relationship",
+        "source": "cs4-ts4",
+        "target": "cs4-mel",
+        "sourceLabel": "TS4: File encryption",
+        "targetLabel": "Mellona.exe",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "AttackToolInstance",
+        "description": "TS4: File encryption employs Mellona.exe.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+        "metamodelRelationship": "ThreatStep employs AttackToolInstance",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-t1-exploitsVulnerability-cve",
+        "label": "exploitsVulnerability",
+        "name": "exploitsVulnerability",
+        "kind": "relationship",
+        "source": "cs4-t1",
+        "target": "cs4-cve",
+        "sourceLabel": "T1190",
+        "targetLabel": "CVE-2019-0604",
+        "sourceMetamodelEntity": "TTP",
+        "targetMetamodelEntity": "SoftwareVulnerability",
+        "description": "T1190 exploitsVulnerability CVE-2019-0604.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "0..1",
+        "cardinality": "TTP 1..* — 0..1 Vulnerability",
+        "metamodelRelationship": "TTP exploitsVulnerability Vulnerability",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-t3-violates-conf",
         "label": "violates",
+        "name": "violates",
         "kind": "relationship",
-        "source": "JgCm936JxhOEmBgDc_UP-13",
-        "target": "9SliPCzggZYN6JWVdhkB-2",
-        "sourceLabel": "Backdoor",
+        "source": "cs4-t3",
+        "target": "cs4-conf",
+        "sourceLabel": "T1048.003",
         "targetLabel": "Confidentiality",
-        "sourceCardinality": "",
-        "targetCardinality": "",
-        "cardinality": "",
-        "metamodelSource": "AttackStep",
-        "metamodelTarget": "SecurityRequirement",
-        "description": "Backdoor violates Confidentiality.",
-        "drawioId": "zjPglk1kbyInOb65LJGi-1"
+        "sourceMetamodelEntity": "TTP",
+        "targetMetamodelEntity": "SecurityRequirement",
+        "description": "T1048.003 violates Confidentiality.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "TTP 1..* — 1 SecurityRequirement",
+        "metamodelRelationship": "TTP violates SecurityRequirement",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-t4-violates-avail",
+        "label": "violates",
+        "name": "violates",
+        "kind": "relationship",
+        "source": "cs4-t4",
+        "target": "cs4-avail",
+        "sourceLabel": "T1486",
+        "targetLabel": "Availability",
+        "sourceMetamodelEntity": "TTP",
+        "targetMetamodelEntity": "SecurityRequirement",
+        "description": "T1486 violates Availability.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "TTP 1..* — 1 SecurityRequirement",
+        "metamodelRelationship": "TTP violates SecurityRequirement",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-pki-instanceOf-aspx",
+        "label": "instanceOf",
+        "name": "instanceOf",
+        "kind": "relationship",
+        "source": "cs4-pki",
+        "target": "cs4-aspx",
+        "sourceLabel": "pickers.aspx",
+        "targetLabel": "ASPX File",
+        "sourceMetamodelEntity": "AttackToolInstance",
+        "targetMetamodelEntity": "AttackTool",
+        "description": "pickers.aspx instanceOf ASPX File.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+        "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-mel-deploys-gox",
+        "label": "deploys",
+        "name": "deploys",
+        "kind": "relationship",
+        "source": "cs4-mel",
+        "target": "cs4-gox",
+        "sourceLabel": "Mellona.exe",
+        "targetLabel": "GoXml.exe",
+        "sourceMetamodelEntity": "AttackToolInstance",
+        "targetMetamodelEntity": "AttackToolInstance",
+        "description": "Mellona.exe deploys GoXml.exe.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "AttackToolInstance 0..* — 0..* AttackToolInstance",
+        "metamodelRelationship": "AttackToolInstance deploys AttackToolInstance",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-mel-instanceOf-pe",
+        "label": "instanceOf",
+        "name": "instanceOf",
+        "kind": "relationship",
+        "source": "cs4-mel",
+        "target": "cs4-pe",
+        "sourceLabel": "Mellona.exe",
+        "targetLabel": "PE File",
+        "sourceMetamodelEntity": "AttackToolInstance",
+        "targetMetamodelEntity": "AttackTool",
+        "description": "Mellona.exe instanceOf PE File.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+        "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
+        "matchedMetamodelRelationship": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs4-gox-instanceOf-pe",
+        "label": "instanceOf",
+        "name": "instanceOf",
+        "kind": "relationship",
+        "source": "cs4-gox",
+        "target": "cs4-pe",
+        "sourceLabel": "GoXml.exe",
+        "targetLabel": "PE File",
+        "sourceMetamodelEntity": "AttackToolInstance",
+        "targetMetamodelEntity": "AttackTool",
+        "description": "GoXml.exe instanceOf PE File.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1",
+        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+        "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
+        "matchedMetamodelRelationship": true
       }
     }
   ]
