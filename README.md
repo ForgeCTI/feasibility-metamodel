@@ -1,7 +1,7 @@
 # Feasibility-Oriented Metamodel Website
 
 Static HTML/CSS/JS site for the interactive feasibility-oriented metamodel and case-study instances of the paper
-*A CTI Metamodel for Intelligence-driven and Infrastructure-aware Feasibility Evaluation* (Computers & Security, revised version).
+*A CTI Metamodel for Intelligence-driven and Infrastructure-aware Feasibility Evaluation* (Computers & Security).
 
 ## Local preview
 
@@ -17,15 +17,15 @@ Open `http://localhost:8000/`.
 - `/cases/` case-study suite (coverage matrix, negative variants)
 - `/cases/cs1/` … `/cases/cs5/` case-study instances
 
-## Sources
+## Data sources
 
-- **Main metamodel** (`metamodel.js`): entities, relationships, cardinalities, and generalizations from the paper's
-  metamodel figures (core, organization, infrastructure, accounts and security controls, cyber threat, campaign, vulnerability).
-  Information classes and possible sources of information come from the Supplementary Material (Table S1).
-- **Case studies** (`cases/csN/case-data.js`): instances parsed from the Supplementary Material figures
-  (`figures/case_studies/csN.tex`), precondition/outcome tables from Section S4, and descriptions, coverage matrix,
-  and negative variants from Section 4.3 of the paper. Every case-study relationship is checked against the metamodel,
-  taking generalizations into account (e.g., `hostsResource` towards an `ApplicationInstance`, which is a `Code`, which is a `Resource`).
+This site is a browser for the metamodel and the case studies of the paper. It visualizes the results; it
+does not compute them.
+
+- **Metamodel**: entities, relationships, and multiplicities, as defined in the paper.
+- **Case studies**: the instances, the preconditions of the threat steps, and their outcomes are parsed from the
+  supplementary material for display.
+- **Outcomes**: every outcome shown on the site, for both the original instances and the negative variants,  is computed by the feasibility evaluator of the Python package [feasibility-metamodel-python](https://github.com/ForgeCTI/feasibility-metamodel-python), which translates the preconditions into Cypher queries and evaluates them on the instance graph. The instances and the preconditions in `case_studies/` of that repository are the source of the tables in the supplementary material.
 
 ## Current counts
 
