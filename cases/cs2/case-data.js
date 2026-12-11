@@ -18,6 +18,7 @@ const caseData = {
     ],
     "patterns": [
       "P2",
+      "P3",
       "P4",
       "P5"
     ],
@@ -25,14 +26,15 @@ const caseData = {
       "description": "SMB administrative shares are disabled on N2; the configuration inventory is declared complete",
       "affectedStep": "TS4 (T1021.002)",
       "outcome": "Not feasible",
+      "changedSteps": 2,
       "explanation": "The configuration vulnerability is missing within a complete part of the instance"
     },
     "steps": [
       {
         "step": "TS1",
         "technique": "T1566.001",
-        "precondition": "A user with an email account is affected by a phishing-related human vulnerability and uses a node; no control countering the technique protects the account",
-        "satisfyingEntities": "U1, U1's email account, human vulnerability, N1",
+        "precondition": "A user with an email account is affected by a phishing-related human vulnerability and has an account granting access to a node; no control countering the technique protects the email account",
+        "satisfyingEntities": "U1, U1's email account, U1's domain account, human vulnerability, N1",
         "original": "feasible",
         "variant": "feasible"
       },
@@ -63,7 +65,7 @@ const caseData = {
       {
         "step": "TS5",
         "technique": "T1486",
-        "precondition": "Foothold on a node hosting the targeted information; no control countering the technique protects the node",
+        "precondition": "Foothold on a node hosting the targeted data; no control countering the technique protects the node",
         "satisfyingEntities": "N2, client data, employee data",
         "original": "feasible",
         "variant": "not-feasible"
@@ -71,6 +73,33 @@ const caseData = {
     ]
   },
   "nodes": [
+    {
+      "data": {
+        "id": "cs2-pl-user",
+        "name": "User",
+        "label": "User",
+        "metamodelEntity": "PrivilegeLevel",
+        "description": "User is an instance of the PrivilegeLevel entity. Level of privilege granted by an account on a node or a resource (e.g., standard user, administrator, or system), modeled as an association class of grantsAccessTo, since the same domain account may be an administrator on one node and a standard user on another. Privilege levels are ordered, so a precondition can compare the level of a grant with the minimum level required by a resource (requiresPrivilegeLevel).",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "IAM and RBAC models",
+          "Privileged access management tiers",
+          "Operating-system and directory privilege groups (e.g., local administrators, domain administrators)"
+        ],
+        "attributes": [
+          "rank: 1"
+        ],
+        "outgoingRelations": [],
+        "incomingRelations": []
+      },
+      "position": {
+        "x": 707,
+        "y": -450
+      }
+    },
     {
       "data": {
         "id": "cs2-org",
@@ -107,7 +136,8 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "Organization 1 — 1..* BusinessRequirement",
             "metamodelRelationship": "Organization hasBusinessRequirement BusinessRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-org-manages-infra",
@@ -125,13 +155,52 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "Organization 1 — 1..* Infrastructure",
             "metamodelRelationship": "Organization manages Infrastructure",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-org-operatesIn-sec",
+            "label": "operatesIn",
+            "name": "operatesIn",
+            "kind": "relationship",
+            "source": "cs2-org",
+            "target": "cs2-sec",
+            "sourceLabel": "CS2Org",
+            "targetLabel": "Undisclosed sector",
+            "sourceMetamodelEntity": "Organization",
+            "targetMetamodelEntity": "Sector",
+            "description": "CS2Org operatesIn Undisclosed sector.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Organization 0..* — 1..* Sector",
+            "metamodelRelationship": "Organization operatesIn Sector",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-org-basedIn-ctry",
+            "label": "basedIn",
+            "name": "basedIn",
+            "kind": "relationship",
+            "source": "cs2-org",
+            "target": "cs2-ctry",
+            "sourceLabel": "CS2Org",
+            "targetLabel": "Undisclosed country",
+            "sourceMetamodelEntity": "Organization",
+            "targetMetamodelEntity": "HomeCountry",
+            "description": "CS2Org basedIn Undisclosed country.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Organization 0..* — 1..* HomeCountry",
+            "metamodelRelationship": "Organization basedIn HomeCountry",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": []
       },
       "position": {
-        "x": 1506.0,
+        "x": 1506,
         "y": -972.2
       }
     },
@@ -163,15 +232,16 @@ const caseData = {
             "source": "cs2-br",
             "target": "cs2-asr1",
             "sourceLabel": "BR1: Organization data must be protected",
-            "targetLabel": "ASR1: Confidentiality of data",
+            "targetLabel": "ASR1: Confidentiality of client data",
             "sourceMetamodelEntity": "BusinessRequirement",
             "targetMetamodelEntity": "AssetSecurityRequirement",
-            "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR1: Confidentiality of data.",
+            "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR1: Confidentiality of client data.",
             "sourceCardinality": "1",
             "targetCardinality": "1..*",
             "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
             "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-br-drivesSecurityRequirement-asr2",
@@ -181,15 +251,54 @@ const caseData = {
             "source": "cs2-br",
             "target": "cs2-asr2",
             "sourceLabel": "BR1: Organization data must be protected",
-            "targetLabel": "ASR2: Integrity of data",
+            "targetLabel": "ASR2: Integrity of client data",
             "sourceMetamodelEntity": "BusinessRequirement",
             "targetMetamodelEntity": "AssetSecurityRequirement",
-            "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR2: Integrity of data.",
+            "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR2: Integrity of client data.",
             "sourceCardinality": "1",
             "targetCardinality": "1..*",
             "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
             "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-br-drivesSecurityRequirement-asr3",
+            "label": "drivesSecurityRequirement",
+            "name": "drivesSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs2-br",
+            "target": "cs2-asr3",
+            "sourceLabel": "BR1: Organization data must be protected",
+            "targetLabel": "ASR3: Confidentiality of employees data",
+            "sourceMetamodelEntity": "BusinessRequirement",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR3: Confidentiality of employees data.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-br-drivesSecurityRequirement-asr4",
+            "label": "drivesSecurityRequirement",
+            "name": "drivesSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs2-br",
+            "target": "cs2-asr4",
+            "sourceLabel": "BR1: Organization data must be protected",
+            "targetLabel": "ASR4: Integrity of employees data",
+            "sourceMetamodelEntity": "BusinessRequirement",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR4: Integrity of employees data.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -209,7 +318,8 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "Organization 1 — 1..* BusinessRequirement",
             "metamodelRelationship": "Organization hasBusinessRequirement BusinessRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -221,10 +331,10 @@ const caseData = {
     {
       "data": {
         "id": "cs2-asr1",
-        "name": "ASR1: Confidentiality of data",
-        "label": "ASR1: Confidentiality of data",
+        "name": "ASR1: Confidentiality of client data",
+        "label": "ASR1: Confidentiality of client data",
         "metamodelEntity": "AssetSecurityRequirement",
-        "description": "ASR1: Confidentiality of data is an instance of the AssetSecurityRequirement entity. Application of a security requirement (confidentiality, integrity, or availability) to a mission-critical resource, i.e., an asset. Threat steps may compromise it, which links feasible steps to the business requirements they threaten (determinant D7, pattern P4).",
+        "description": "ASR1: Confidentiality of client data is an instance of the AssetSecurityRequirement entity. Application of a security requirement (confidentiality, integrity, or availability) to a mission-critical resource, i.e., an asset. Threat steps may compromise it, which links feasible steps to the business requirements they threaten (determinant D7, pattern P4).",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "organization",
@@ -245,16 +355,17 @@ const caseData = {
             "kind": "relationship",
             "source": "cs2-asr1",
             "target": "cs2-conf",
-            "sourceLabel": "ASR1: Confidentiality of data",
+            "sourceLabel": "ASR1: Confidentiality of client data",
             "targetLabel": "Confidentiality",
             "sourceMetamodelEntity": "AssetSecurityRequirement",
             "targetMetamodelEntity": "SecurityRequirement",
-            "description": "ASR1: Confidentiality of data implementationOf Confidentiality.",
+            "description": "ASR1: Confidentiality of client data implementationOf Confidentiality.",
             "sourceCardinality": "0..*",
             "targetCardinality": "1",
             "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
             "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -266,15 +377,16 @@ const caseData = {
             "source": "cs2-br",
             "target": "cs2-asr1",
             "sourceLabel": "BR1: Organization data must be protected",
-            "targetLabel": "ASR1: Confidentiality of data",
+            "targetLabel": "ASR1: Confidentiality of client data",
             "sourceMetamodelEntity": "BusinessRequirement",
             "targetMetamodelEntity": "AssetSecurityRequirement",
-            "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR1: Confidentiality of data.",
+            "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR1: Confidentiality of client data.",
             "sourceCardinality": "1",
             "targetCardinality": "1..*",
             "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
             "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-cdata-hasSecurityRequirement-asr1",
@@ -284,48 +396,31 @@ const caseData = {
             "source": "cs2-cdata",
             "target": "cs2-asr1",
             "sourceLabel": "Client Data",
-            "targetLabel": "ASR1: Confidentiality of data",
+            "targetLabel": "ASR1: Confidentiality of client data",
             "sourceMetamodelEntity": "Asset",
             "targetMetamodelEntity": "AssetSecurityRequirement",
-            "description": "Client Data hasSecurityRequirement ASR1: Confidentiality of data.",
+            "description": "Client Data hasSecurityRequirement ASR1: Confidentiality of client data.",
             "sourceCardinality": "1",
             "targetCardinality": "1..*",
             "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
             "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
-            "matchedMetamodelRelationship": true
-          },
-          {
-            "id": "cs2-edata-hasSecurityRequirement-asr1",
-            "label": "hasSecurityRequirement",
-            "name": "hasSecurityRequirement",
-            "kind": "relationship",
-            "source": "cs2-edata",
-            "target": "cs2-asr1",
-            "sourceLabel": "Employees Data",
-            "targetLabel": "ASR1: Confidentiality of data",
-            "sourceMetamodelEntity": "Asset",
-            "targetMetamodelEntity": "AssetSecurityRequirement",
-            "description": "Employees Data hasSecurityRequirement ASR1: Confidentiality of data.",
-            "sourceCardinality": "1",
-            "targetCardinality": "1..*",
-            "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
-            "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
       "position": {
-        "x": 1462.0,
+        "x": 1462,
         "y": -171.7
       }
     },
     {
       "data": {
         "id": "cs2-asr2",
-        "name": "ASR2: Integrity of data",
-        "label": "ASR2: Integrity of data",
+        "name": "ASR2: Integrity of client data",
+        "label": "ASR2: Integrity of client data",
         "metamodelEntity": "AssetSecurityRequirement",
-        "description": "ASR2: Integrity of data is an instance of the AssetSecurityRequirement entity. Application of a security requirement (confidentiality, integrity, or availability) to a mission-critical resource, i.e., an asset. Threat steps may compromise it, which links feasible steps to the business requirements they threaten (determinant D7, pattern P4).",
+        "description": "ASR2: Integrity of client data is an instance of the AssetSecurityRequirement entity. Application of a security requirement (confidentiality, integrity, or availability) to a mission-critical resource, i.e., an asset. Threat steps may compromise it, which links feasible steps to the business requirements they threaten (determinant D7, pattern P4).",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "organization",
@@ -346,16 +441,17 @@ const caseData = {
             "kind": "relationship",
             "source": "cs2-asr2",
             "target": "cs2-integ",
-            "sourceLabel": "ASR2: Integrity of data",
+            "sourceLabel": "ASR2: Integrity of client data",
             "targetLabel": "Integrity",
             "sourceMetamodelEntity": "AssetSecurityRequirement",
             "targetMetamodelEntity": "SecurityRequirement",
-            "description": "ASR2: Integrity of data implementationOf Integrity.",
+            "description": "ASR2: Integrity of client data implementationOf Integrity.",
             "sourceCardinality": "0..*",
             "targetCardinality": "1",
             "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
             "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -367,15 +463,16 @@ const caseData = {
             "source": "cs2-br",
             "target": "cs2-asr2",
             "sourceLabel": "BR1: Organization data must be protected",
-            "targetLabel": "ASR2: Integrity of data",
+            "targetLabel": "ASR2: Integrity of client data",
             "sourceMetamodelEntity": "BusinessRequirement",
             "targetMetamodelEntity": "AssetSecurityRequirement",
-            "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR2: Integrity of data.",
+            "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR2: Integrity of client data.",
             "sourceCardinality": "1",
             "targetCardinality": "1..*",
             "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
             "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-cdata-hasSecurityRequirement-asr2",
@@ -385,33 +482,16 @@ const caseData = {
             "source": "cs2-cdata",
             "target": "cs2-asr2",
             "sourceLabel": "Client Data",
-            "targetLabel": "ASR2: Integrity of data",
+            "targetLabel": "ASR2: Integrity of client data",
             "sourceMetamodelEntity": "Asset",
             "targetMetamodelEntity": "AssetSecurityRequirement",
-            "description": "Client Data hasSecurityRequirement ASR2: Integrity of data.",
+            "description": "Client Data hasSecurityRequirement ASR2: Integrity of client data.",
             "sourceCardinality": "1",
             "targetCardinality": "1..*",
             "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
             "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
-            "matchedMetamodelRelationship": true
-          },
-          {
-            "id": "cs2-edata-hasSecurityRequirement-asr2",
-            "label": "hasSecurityRequirement",
-            "name": "hasSecurityRequirement",
-            "kind": "relationship",
-            "source": "cs2-edata",
-            "target": "cs2-asr2",
-            "sourceLabel": "Employees Data",
-            "targetLabel": "ASR2: Integrity of data",
-            "sourceMetamodelEntity": "Asset",
-            "targetMetamodelEntity": "AssetSecurityRequirement",
-            "description": "Employees Data hasSecurityRequirement ASR2: Integrity of data.",
-            "sourceCardinality": "1",
-            "targetCardinality": "1..*",
-            "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
-            "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-ts5-compromises-asr2",
@@ -421,21 +501,213 @@ const caseData = {
             "source": "cs2-ts5",
             "target": "cs2-asr2",
             "sourceLabel": "TS5: Ransomware Execution",
-            "targetLabel": "ASR2: Integrity of data",
+            "targetLabel": "ASR2: Integrity of client data",
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "AssetSecurityRequirement",
-            "description": "TS5: Ransomware Execution compromises ASR2: Integrity of data.",
+            "description": "TS5: Ransomware Execution compromises ASR2: Integrity of client data. Inferred from the match of the feasible step.",
             "sourceCardinality": "0..*",
             "targetCardinality": "0..*",
             "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
             "metamodelRelationship": "ThreatStep compromises AssetSecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": true
           }
         ]
       },
       "position": {
         "x": 2183.6,
         "y": -171.7
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-asr3",
+        "name": "ASR3: Confidentiality of employees data",
+        "label": "ASR3: Confidentiality of employees data",
+        "metamodelEntity": "AssetSecurityRequirement",
+        "description": "ASR3: Confidentiality of employees data is an instance of the AssetSecurityRequirement entity. Application of a security requirement (confidentiality, integrity, or availability) to a mission-critical resource, i.e., an asset. Threat steps may compromise it, which links feasible steps to the business requirements they threaten (determinant D7, pattern P4).",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "possibleSourcesOfInformation": [
+          "Risk assessment reports",
+          "Security requirement catalogue",
+          "Data classification policy",
+          "Compliance control mapping",
+          "Asset criticality analysis"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs2-asr3-implementationOf-conf",
+            "label": "implementationOf",
+            "name": "implementationOf",
+            "kind": "relationship",
+            "source": "cs2-asr3",
+            "target": "cs2-conf",
+            "sourceLabel": "ASR3: Confidentiality of employees data",
+            "targetLabel": "Confidentiality",
+            "sourceMetamodelEntity": "AssetSecurityRequirement",
+            "targetMetamodelEntity": "SecurityRequirement",
+            "description": "ASR3: Confidentiality of employees data implementationOf Confidentiality.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+            "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs2-br-drivesSecurityRequirement-asr3",
+            "label": "drivesSecurityRequirement",
+            "name": "drivesSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs2-br",
+            "target": "cs2-asr3",
+            "sourceLabel": "BR1: Organization data must be protected",
+            "targetLabel": "ASR3: Confidentiality of employees data",
+            "sourceMetamodelEntity": "BusinessRequirement",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR3: Confidentiality of employees data.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-edata-hasSecurityRequirement-asr3",
+            "label": "hasSecurityRequirement",
+            "name": "hasSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs2-edata",
+            "target": "cs2-asr3",
+            "sourceLabel": "Employees Data",
+            "targetLabel": "ASR3: Confidentiality of employees data",
+            "sourceMetamodelEntity": "Asset",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "Employees Data hasSecurityRequirement ASR3: Confidentiality of employees data.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          }
+        ]
+      },
+      "position": {
+        "x": 1546,
+        "y": -308
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-asr4",
+        "name": "ASR4: Integrity of employees data",
+        "label": "ASR4: Integrity of employees data",
+        "metamodelEntity": "AssetSecurityRequirement",
+        "description": "ASR4: Integrity of employees data is an instance of the AssetSecurityRequirement entity. Application of a security requirement (confidentiality, integrity, or availability) to a mission-critical resource, i.e., an asset. Threat steps may compromise it, which links feasible steps to the business requirements they threaten (determinant D7, pattern P4).",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "possibleSourcesOfInformation": [
+          "Risk assessment reports",
+          "Security requirement catalogue",
+          "Data classification policy",
+          "Compliance control mapping",
+          "Asset criticality analysis"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs2-asr4-implementationOf-integ",
+            "label": "implementationOf",
+            "name": "implementationOf",
+            "kind": "relationship",
+            "source": "cs2-asr4",
+            "target": "cs2-integ",
+            "sourceLabel": "ASR4: Integrity of employees data",
+            "targetLabel": "Integrity",
+            "sourceMetamodelEntity": "AssetSecurityRequirement",
+            "targetMetamodelEntity": "SecurityRequirement",
+            "description": "ASR4: Integrity of employees data implementationOf Integrity.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+            "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs2-br-drivesSecurityRequirement-asr4",
+            "label": "drivesSecurityRequirement",
+            "name": "drivesSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs2-br",
+            "target": "cs2-asr4",
+            "sourceLabel": "BR1: Organization data must be protected",
+            "targetLabel": "ASR4: Integrity of employees data",
+            "sourceMetamodelEntity": "BusinessRequirement",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR4: Integrity of employees data.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-edata-hasSecurityRequirement-asr4",
+            "label": "hasSecurityRequirement",
+            "name": "hasSecurityRequirement",
+            "kind": "relationship",
+            "source": "cs2-edata",
+            "target": "cs2-asr4",
+            "sourceLabel": "Employees Data",
+            "targetLabel": "ASR4: Integrity of employees data",
+            "sourceMetamodelEntity": "Asset",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "Employees Data hasSecurityRequirement ASR4: Integrity of employees data.",
+            "sourceCardinality": "1",
+            "targetCardinality": "1..*",
+            "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
+            "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-ts5-compromises-asr4",
+            "label": "compromises",
+            "name": "compromises",
+            "kind": "relationship",
+            "source": "cs2-ts5",
+            "target": "cs2-asr4",
+            "sourceLabel": "TS5: Ransomware Execution",
+            "targetLabel": "ASR4: Integrity of employees data",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "TS5: Ransomware Execution compromises ASR4: Integrity of employees data. Inferred from the match of the feasible step.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
+            "metamodelRelationship": "ThreatStep compromises AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true,
+            "inferred": true
+          }
+        ]
+      },
+      "position": {
+        "x": 1909,
+        "y": -252
       }
     },
     {
@@ -466,21 +738,41 @@ const caseData = {
             "kind": "relationship",
             "source": "cs2-asr1",
             "target": "cs2-conf",
-            "sourceLabel": "ASR1: Confidentiality of data",
+            "sourceLabel": "ASR1: Confidentiality of client data",
             "targetLabel": "Confidentiality",
             "sourceMetamodelEntity": "AssetSecurityRequirement",
             "targetMetamodelEntity": "SecurityRequirement",
-            "description": "ASR1: Confidentiality of data implementationOf Confidentiality.",
+            "description": "ASR1: Confidentiality of client data implementationOf Confidentiality.",
             "sourceCardinality": "0..*",
             "targetCardinality": "1",
             "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
             "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-asr3-implementationOf-conf",
+            "label": "implementationOf",
+            "name": "implementationOf",
+            "kind": "relationship",
+            "source": "cs2-asr3",
+            "target": "cs2-conf",
+            "sourceLabel": "ASR3: Confidentiality of employees data",
+            "targetLabel": "Confidentiality",
+            "sourceMetamodelEntity": "AssetSecurityRequirement",
+            "targetMetamodelEntity": "SecurityRequirement",
+            "description": "ASR3: Confidentiality of employees data implementationOf Confidentiality.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+            "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
       "position": {
-        "x": 1462.0,
+        "x": 1462,
         "y": -31.6
       }
     },
@@ -512,16 +804,36 @@ const caseData = {
             "kind": "relationship",
             "source": "cs2-asr2",
             "target": "cs2-integ",
-            "sourceLabel": "ASR2: Integrity of data",
+            "sourceLabel": "ASR2: Integrity of client data",
             "targetLabel": "Integrity",
             "sourceMetamodelEntity": "AssetSecurityRequirement",
             "targetMetamodelEntity": "SecurityRequirement",
-            "description": "ASR2: Integrity of data implementationOf Integrity.",
+            "description": "ASR2: Integrity of client data implementationOf Integrity.",
             "sourceCardinality": "0..*",
             "targetCardinality": "1",
             "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
             "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-asr4-implementationOf-integ",
+            "label": "implementationOf",
+            "name": "implementationOf",
+            "kind": "relationship",
+            "source": "cs2-asr4",
+            "target": "cs2-integ",
+            "sourceLabel": "ASR4: Integrity of employees data",
+            "targetLabel": "Integrity",
+            "sourceMetamodelEntity": "AssetSecurityRequirement",
+            "targetMetamodelEntity": "SecurityRequirement",
+            "description": "ASR4: Integrity of employees data implementationOf Integrity.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+            "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-t5-violates-integ",
@@ -535,11 +847,12 @@ const caseData = {
             "sourceMetamodelEntity": "TTP",
             "targetMetamodelEntity": "SecurityRequirement",
             "description": "T1486 violates Integrity.",
-            "sourceCardinality": "1..*",
-            "targetCardinality": "1",
-            "cardinality": "TTP 1..* — 1 SecurityRequirement",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "TTP 0..* — 0..* SecurityRequirement",
             "metamodelRelationship": "TTP violates SecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -570,24 +883,6 @@ const caseData = {
         "attributes": [],
         "outgoingRelations": [
           {
-            "id": "cs2-infra-usedBy-u1",
-            "label": "usedBy",
-            "name": "usedBy",
-            "kind": "relationship",
-            "source": "cs2-infra",
-            "target": "cs2-u1",
-            "sourceLabel": "Main-Infra",
-            "targetLabel": "U1: Employee 1",
-            "sourceMetamodelEntity": "Infrastructure",
-            "targetMetamodelEntity": "User",
-            "description": "Main-Infra usedBy U1: Employee 1.",
-            "sourceCardinality": "1",
-            "targetCardinality": "1..*",
-            "cardinality": "Infrastructure 1 — 1..* User",
-            "metamodelRelationship": "Infrastructure usedBy User",
-            "matchedMetamodelRelationship": true
-          },
-          {
             "id": "cs2-infra-madeBy-n1",
             "label": "madeBy",
             "name": "madeBy",
@@ -603,7 +898,8 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "Infrastructure 1 — 1..* Node",
             "metamodelRelationship": "Infrastructure madeBy Node",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-infra-madeBy-n2",
@@ -621,7 +917,27 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "Infrastructure 1 — 1..* Node",
             "metamodelRelationship": "Infrastructure madeBy Node",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-infra-usedBy-u1",
+            "label": "usedBy",
+            "name": "usedBy",
+            "kind": "relationship",
+            "source": "cs2-infra",
+            "target": "cs2-u1",
+            "sourceLabel": "Main-Infra",
+            "targetLabel": "U1: Employee 1",
+            "sourceMetamodelEntity": "Infrastructure",
+            "targetMetamodelEntity": "User",
+            "description": "Main-Infra usedBy U1: Employee 1.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Infrastructure 1..* — 1..* User",
+            "metamodelRelationship": "Infrastructure usedBy User",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -641,12 +957,13 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "Organization 1 — 1..* Infrastructure",
             "metamodelRelationship": "Organization manages Infrastructure",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
       "position": {
-        "x": 1121.0,
+        "x": 1121,
         "y": -821.5
       }
     },
@@ -656,7 +973,7 @@ const caseData = {
         "name": "U1: Employee 1",
         "label": "U1: Employee 1",
         "metamodelEntity": "User",
-        "description": "U1: Employee 1 is an instance of the User entity. Human actor with access to information and nodes, such as an employee. A user may have several accounts.",
+        "description": "U1: Employee 1 is an instance of the User entity. Human actor who uses the infrastructure, such as an employee, and authenticates through accounts. A user may have several accounts.",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "infrastructure",
@@ -671,6 +988,25 @@ const caseData = {
         ],
         "attributes": [],
         "outgoingRelations": [
+          {
+            "id": "cs2-u1-hasAccount-dacc",
+            "label": "hasAccount",
+            "name": "hasAccount",
+            "kind": "relationship",
+            "source": "cs2-u1",
+            "target": "cs2-dacc",
+            "sourceLabel": "U1: Employee 1",
+            "targetLabel": "U1 domain account",
+            "sourceMetamodelEntity": "User",
+            "targetMetamodelEntity": "Account",
+            "description": "U1: Employee 1 hasAccount U1 domain account.",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "User 1 — 0..* Account",
+            "metamodelRelationship": "User hasAccount Account",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
           {
             "id": "cs2-u1-hasAccount-acc",
             "label": "hasAccount",
@@ -687,25 +1023,27 @@ const caseData = {
             "targetCardinality": "0..*",
             "cardinality": "User 1 — 0..* Account",
             "metamodelRelationship": "User hasAccount Account",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
-            "id": "cs2-u1-hasAccessTo-n1",
-            "label": "hasAccessTo",
-            "name": "hasAccessTo",
+            "id": "cs2-u1-hasUserType-ut",
+            "label": "hasUserType",
+            "name": "hasUserType",
             "kind": "relationship",
             "source": "cs2-u1",
-            "target": "cs2-n1",
+            "target": "cs2-ut",
             "sourceLabel": "U1: Employee 1",
-            "targetLabel": "N1: Workstation",
+            "targetLabel": "Employee",
             "sourceMetamodelEntity": "User",
-            "targetMetamodelEntity": "Node",
-            "description": "U1: Employee 1 hasAccessTo N1: Workstation.",
-            "sourceCardinality": "1..*",
-            "targetCardinality": "1..*",
-            "cardinality": "User 1..* — 1..* Node",
-            "metamodelRelationship": "User hasAccessTo Node",
-            "matchedMetamodelRelationship": true
+            "targetMetamodelEntity": "UserType",
+            "description": "U1: Employee 1 hasUserType Employee.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "User 0..* — 1 UserType",
+            "metamodelRelationship": "User hasUserType UserType",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -721,11 +1059,12 @@ const caseData = {
             "sourceMetamodelEntity": "Infrastructure",
             "targetMetamodelEntity": "User",
             "description": "Main-Infra usedBy U1: Employee 1.",
-            "sourceCardinality": "1",
+            "sourceCardinality": "1..*",
             "targetCardinality": "1..*",
-            "cardinality": "Infrastructure 1 — 1..* User",
+            "cardinality": "Infrastructure 1..* — 1..* User",
             "metamodelRelationship": "Infrastructure usedBy User",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-hv-affects-u1",
@@ -743,7 +1082,8 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "HumanVulnerability 0..* — 1..* User",
             "metamodelRelationship": "HumanVulnerability affects User",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -758,7 +1098,7 @@ const caseData = {
         "name": "U1 email account",
         "label": "U1 email account",
         "metamodelEntity": "Account",
-        "description": "U1 email account is an instance of the Account entity. Identity through which a user authenticates. Each account has an account type and grants access to specific nodes and resources. Many attack steps target identities rather than nodes (credential phishing, reuse of valid accounts, theft of session cookies); credentials and sessions obtained by an attacker are represented as derived facts on the account.",
+        "description": "U1 email account is an instance of the Account entity. Identity through which a user authenticates. Its kind (e.g., local, domain, or cloud) is an attribute, and each access it grants to a node or a resource carries a privilege level. Many attack steps target identities rather than nodes (credential phishing, reuse of valid accounts, theft of session cookies); credentials and sessions obtained by an attacker are not separate facts: they follow from the feasible threat steps whose matches include the account.",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "infrastructure",
@@ -771,7 +1111,28 @@ const caseData = {
           "Local account inventories"
         ],
         "attributes": [],
-        "outgoingRelations": [],
+        "outgoingRelations": [
+          {
+            "id": "cs2-acc-grantsAccessTo-mbox",
+            "label": "grantsAccessTo",
+            "name": "grantsAccessTo",
+            "kind": "relationship",
+            "source": "cs2-acc",
+            "target": "cs2-mbox",
+            "sourceLabel": "U1 email account",
+            "targetLabel": "U1 mailbox",
+            "sourceMetamodelEntity": "Account",
+            "targetMetamodelEntity": "Data",
+            "description": "U1 email account grantsAccessTo U1 mailbox. Privilege level: User.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Account 0..* — 1..* Resource",
+            "metamodelRelationship": "Account grantsAccessTo Resource",
+            "matchedMetamodelRelationship": true,
+            "inferred": false,
+            "associationClass": "cs2-pl-user"
+          }
+        ],
         "incomingRelations": [
           {
             "id": "cs2-u1-hasAccount-acc",
@@ -789,13 +1150,84 @@ const caseData = {
             "targetCardinality": "0..*",
             "cardinality": "User 1 — 0..* Account",
             "metamodelRelationship": "User hasAccount Account",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
       "position": {
         "x": 587.1,
         "y": -519.6
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-dacc",
+        "name": "U1 domain account",
+        "label": "U1 domain account",
+        "metamodelEntity": "Account",
+        "description": "U1 domain account is an instance of the Account entity. Identity through which a user authenticates. Its kind (e.g., local, domain, or cloud) is an attribute, and each access it grants to a node or a resource carries a privilege level. Many attack steps target identities rather than nodes (credential phishing, reuse of valid accounts, theft of session cookies); credentials and sessions obtained by an attacker are not separate facts: they follow from the feasible threat steps whose matches include the account.",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "IAM directory",
+          "Active Directory or Entra ID",
+          "SaaS and cloud administration consoles",
+          "Privileged access management systems",
+          "Local account inventories"
+        ],
+        "attributes": [
+          "kind: domain"
+        ],
+        "outgoingRelations": [
+          {
+            "id": "cs2-dacc-grantsAccessTo-n1",
+            "label": "grantsAccessTo",
+            "name": "grantsAccessTo",
+            "kind": "relationship",
+            "source": "cs2-dacc",
+            "target": "cs2-n1",
+            "sourceLabel": "U1 domain account",
+            "targetLabel": "N1: Workstation",
+            "sourceMetamodelEntity": "Account",
+            "targetMetamodelEntity": "Node",
+            "description": "U1 domain account grantsAccessTo N1: Workstation. Privilege level: User.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Account 0..* — 1..* Node",
+            "metamodelRelationship": "Account grantsAccessTo Node",
+            "matchedMetamodelRelationship": true,
+            "inferred": false,
+            "associationClass": "cs2-pl-user"
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs2-u1-hasAccount-dacc",
+            "label": "hasAccount",
+            "name": "hasAccount",
+            "kind": "relationship",
+            "source": "cs2-u1",
+            "target": "cs2-dacc",
+            "sourceLabel": "U1: Employee 1",
+            "targetLabel": "U1 domain account",
+            "sourceMetamodelEntity": "User",
+            "targetMetamodelEntity": "Account",
+            "description": "U1: Employee 1 hasAccount U1 domain account.",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "User 1 — 0..* Account",
+            "metamodelRelationship": "User hasAccount Account",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          }
+        ]
+      },
+      "position": {
+        "x": 970,
+        "y": -641
       }
     },
     {
@@ -834,7 +1266,8 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "HumanVulnerability 0..* — 1..* User",
             "metamodelRelationship": "HumanVulnerability affects User",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -849,12 +1282,13 @@ const caseData = {
             "targetLabel": "Prone to Phishing",
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "HumanVulnerability",
-            "description": "TS1: Phishing with Weaponized Document exploits Prone to Phishing.",
-            "sourceCardinality": "1..*",
+            "description": "TS1: Phishing with Weaponized Document exploits Prone to Phishing. Inferred from the match of the feasible step.",
+            "sourceCardinality": "0..*",
             "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* Vulnerability",
+            "cardinality": "ThreatStep 0..* — 0..* Vulnerability",
             "metamodelRelationship": "ThreatStep exploits Vulnerability",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": true
           },
           {
             "id": "cs2-t1-exploitsVulnerability-hv",
@@ -868,11 +1302,12 @@ const caseData = {
             "sourceMetamodelEntity": "TTP",
             "targetMetamodelEntity": "HumanVulnerability",
             "description": "T1566.001 exploitsVulnerability Prone to Phishing.",
-            "sourceCardinality": "1..*",
-            "targetCardinality": "0..1",
-            "cardinality": "TTP 1..* — 0..1 Vulnerability",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "TTP 0..* — 0..* Vulnerability",
             "metamodelRelationship": "TTP exploitsVulnerability Vulnerability",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -887,7 +1322,7 @@ const caseData = {
         "name": "N1: Workstation",
         "label": "N1: Workstation",
         "metamodelEntity": "Node",
-        "description": "N1: Workstation is an instance of the Node entity. Addressable computational or networked unit, such as a host, virtual machine, or container. It hosts resources, exposes ports, runs an operating system instance, and is the source or destination of connections. An attacker foothold on a node is a derived (inferred) fact produced by earlier threat steps.",
+        "description": "N1: Workstation is an instance of the Node entity. Addressable computational or networked unit, such as a host, virtual machine, or container. It hosts resources, exposes ports, runs an operating system instance, and is the source or destination of connections. An attacker foothold on a node is not a separate fact: it follows from the feasible threat steps whose matches include the node.",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "infrastructure",
@@ -913,11 +1348,12 @@ const caseData = {
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "NodeType",
             "description": "N1: Workstation hasNodeType Desktop Computer.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "Node 1..* — 1 NodeType",
+            "cardinality": "Node 0..* — 1 NodeType",
             "metamodelRelationship": "Node hasNodeType NodeType",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-n1-isSource-cdb",
@@ -927,15 +1363,16 @@ const caseData = {
             "source": "cs2-n1",
             "target": "cs2-cdb",
             "sourceLabel": "N1: Workstation",
-            "targetLabel": "N1 → N2 (DB) (scope: internal)",
+            "targetLabel": "N1 -> N2 (DB)",
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "Connection",
-            "description": "N1: Workstation isSource N1 → N2 (DB) (scope: internal).",
+            "description": "N1: Workstation isSource N1 -> N2 (DB).",
             "sourceCardinality": "0..1",
             "targetCardinality": "0..*",
             "cardinality": "Node 0..1 — 0..* Connection",
             "metamodelRelationship": "Node isSource Connection",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-n1-isSource-csmb",
@@ -945,15 +1382,16 @@ const caseData = {
             "source": "cs2-n1",
             "target": "cs2-csmb",
             "sourceLabel": "N1: Workstation",
-            "targetLabel": "N1 → N2 (SMB) (scope: internal)",
+            "targetLabel": "N1 -> N2 (SMB)",
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "Connection",
-            "description": "N1: Workstation isSource N1 → N2 (SMB) (scope: internal).",
+            "description": "N1: Workstation isSource N1 -> N2 (SMB).",
             "sourceCardinality": "0..1",
             "targetCardinality": "0..*",
             "cardinality": "Node 0..1 — 0..* Connection",
             "metamodelRelationship": "Node isSource Connection",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-n1-isSource-cout",
@@ -963,15 +1401,35 @@ const caseData = {
             "source": "cs2-n1",
             "target": "cs2-cout",
             "sourceLabel": "N1: Workstation",
-            "targetLabel": "N1 → Internet (scope: outbound)",
+            "targetLabel": "N1 -> Internet",
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "Connection",
-            "description": "N1: Workstation isSource N1 → Internet (scope: outbound).",
+            "description": "N1: Workstation isSource N1 -> Internet.",
             "sourceCardinality": "0..1",
             "targetCardinality": "0..*",
             "cardinality": "Node 0..1 — 0..* Connection",
             "metamodelRelationship": "Node isSource Connection",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-n1-hostsResource-mbox",
+            "label": "hostsResource",
+            "name": "hostsResource",
+            "kind": "relationship",
+            "source": "cs2-n1",
+            "target": "cs2-mbox",
+            "sourceLabel": "N1: Workstation",
+            "targetLabel": "U1 mailbox",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Data",
+            "description": "N1: Workstation hostsResource U1 mailbox.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Node 1..* — 1..* Resource",
+            "metamodelRelationship": "Node hostsResource Resource",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -991,25 +1449,28 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "Infrastructure 1 — 1..* Node",
             "metamodelRelationship": "Infrastructure madeBy Node",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
-            "id": "cs2-u1-hasAccessTo-n1",
-            "label": "hasAccessTo",
-            "name": "hasAccessTo",
+            "id": "cs2-dacc-grantsAccessTo-n1",
+            "label": "grantsAccessTo",
+            "name": "grantsAccessTo",
             "kind": "relationship",
-            "source": "cs2-u1",
+            "source": "cs2-dacc",
             "target": "cs2-n1",
-            "sourceLabel": "U1: Employee 1",
+            "sourceLabel": "U1 domain account",
             "targetLabel": "N1: Workstation",
-            "sourceMetamodelEntity": "User",
+            "sourceMetamodelEntity": "Account",
             "targetMetamodelEntity": "Node",
-            "description": "U1: Employee 1 hasAccessTo N1: Workstation.",
-            "sourceCardinality": "1..*",
+            "description": "U1 domain account grantsAccessTo N1: Workstation. Privilege level: User.",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1..*",
-            "cardinality": "User 1..* — 1..* Node",
-            "metamodelRelationship": "User hasAccessTo Node",
-            "matchedMetamodelRelationship": true
+            "cardinality": "Account 0..* — 1..* Node",
+            "metamodelRelationship": "Account grantsAccessTo Node",
+            "matchedMetamodelRelationship": true,
+            "inferred": false,
+            "associationClass": "cs2-pl-user"
           }
         ]
       },
@@ -1050,11 +1511,12 @@ const caseData = {
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "NodeType",
             "description": "N1: Workstation hasNodeType Desktop Computer.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "Node 1..* — 1 NodeType",
+            "cardinality": "Node 0..* — 1 NodeType",
             "metamodelRelationship": "Node hasNodeType NodeType",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -1069,7 +1531,7 @@ const caseData = {
         "name": "N2: Database Server",
         "label": "N2: Database Server",
         "metamodelEntity": "Node",
-        "description": "N2: Database Server is an instance of the Node entity. Addressable computational or networked unit, such as a host, virtual machine, or container. It hosts resources, exposes ports, runs an operating system instance, and is the source or destination of connections. An attacker foothold on a node is a derived (inferred) fact produced by earlier threat steps.",
+        "description": "N2: Database Server is an instance of the Node entity. Addressable computational or networked unit, such as a host, virtual machine, or container. It hosts resources, exposes ports, runs an operating system instance, and is the source or destination of connections. An attacker foothold on a node is not a separate fact: it follows from the feasible threat steps whose matches include the node.",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "infrastructure",
@@ -1095,11 +1557,12 @@ const caseData = {
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "NodeType",
             "description": "N2: Database Server hasNodeType Database Server.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "Node 1..* — 1 NodeType",
+            "cardinality": "Node 0..* — 1 NodeType",
             "metamodelRelationship": "Node hasNodeType NodeType",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-n2-isDestination-cdb",
@@ -1109,15 +1572,16 @@ const caseData = {
             "source": "cs2-n2",
             "target": "cs2-cdb",
             "sourceLabel": "N2: Database Server",
-            "targetLabel": "N1 → N2 (DB) (scope: internal)",
+            "targetLabel": "N1 -> N2 (DB)",
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "Connection",
-            "description": "N2: Database Server isDestination N1 → N2 (DB) (scope: internal).",
+            "description": "N2: Database Server isDestination N1 -> N2 (DB).",
             "sourceCardinality": "0..1",
             "targetCardinality": "0..*",
             "cardinality": "Node 0..1 — 0..* Connection",
             "metamodelRelationship": "Node isDestination Connection",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-n2-exposesPort-p5432",
@@ -1131,11 +1595,12 @@ const caseData = {
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "Port",
             "description": "N2: Database Server exposesPort 5432/TCP.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..1",
             "targetCardinality": "0..*",
-            "cardinality": "Node 1..* — 0..* Port",
+            "cardinality": "Node 0..1 — 0..* Port",
             "metamodelRelationship": "Node exposesPort Port",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-n2-isDestination-csmb",
@@ -1145,15 +1610,16 @@ const caseData = {
             "source": "cs2-n2",
             "target": "cs2-csmb",
             "sourceLabel": "N2: Database Server",
-            "targetLabel": "N1 → N2 (SMB) (scope: internal)",
+            "targetLabel": "N1 -> N2 (SMB)",
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "Connection",
-            "description": "N2: Database Server isDestination N1 → N2 (SMB) (scope: internal).",
+            "description": "N2: Database Server isDestination N1 -> N2 (SMB).",
             "sourceCardinality": "0..1",
             "targetCardinality": "0..*",
             "cardinality": "Node 0..1 — 0..* Connection",
             "metamodelRelationship": "Node isDestination Connection",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-n2-exposesPort-p445",
@@ -1167,16 +1633,17 @@ const caseData = {
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "Port",
             "description": "N2: Database Server exposesPort 445/TCP.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..1",
             "targetCardinality": "0..*",
-            "cardinality": "Node 1..* — 0..* Port",
+            "cardinality": "Node 0..1 — 0..* Port",
             "metamodelRelationship": "Node exposesPort Port",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
-            "id": "cs2-n2-hostsResource-smb",
-            "label": "hostsResource",
-            "name": "hostsResource",
+            "id": "cs2-n2-runsApp-smb",
+            "label": "runsApp",
+            "name": "runsApp",
             "kind": "relationship",
             "source": "cs2-n2",
             "target": "cs2-smb",
@@ -1184,12 +1651,13 @@ const caseData = {
             "targetLabel": "SMB Service",
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "ApplicationInstance",
-            "description": "N2: Database Server hostsResource SMB Service.",
-            "sourceCardinality": "1..*",
-            "targetCardinality": "1..*",
-            "cardinality": "Node 1..* — 1..* Resource",
-            "metamodelRelationship": "Node hostsResource Resource",
-            "matchedMetamodelRelationship": true
+            "description": "N2: Database Server runsApp SMB Service.",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 1 — 0..* ApplicationInstance",
+            "metamodelRelationship": "Node runsApp ApplicationInstance",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-n2-hostsResource-cdata",
@@ -1207,7 +1675,8 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "Node 1..* — 1..* Resource",
             "metamodelRelationship": "Node hostsResource Resource",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-n2-hostsResource-edata",
@@ -1225,7 +1694,27 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "Node 1..* — 1..* Resource",
             "metamodelRelationship": "Node hostsResource Resource",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-n2-hostsResource-smb",
+            "label": "hostsResource",
+            "name": "hostsResource",
+            "kind": "relationship",
+            "source": "cs2-n2",
+            "target": "cs2-smb",
+            "sourceLabel": "N2: Database Server",
+            "targetLabel": "SMB Service",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "ApplicationInstance",
+            "description": "N2: Database Server hostsResource SMB Service.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Node 1..* — 1..* Resource",
+            "metamodelRelationship": "Node hostsResource Resource",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -1245,12 +1734,13 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "Infrastructure 1 — 1..* Node",
             "metamodelRelationship": "Infrastructure madeBy Node",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
       "position": {
-        "x": 1121.0,
+        "x": 1121,
         "y": -519.6
       }
     },
@@ -1286,26 +1776,27 @@ const caseData = {
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "NodeType",
             "description": "N2: Database Server hasNodeType Database Server.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "Node 1..* — 1 NodeType",
+            "cardinality": "Node 0..* — 1 NodeType",
             "metamodelRelationship": "Node hasNodeType NodeType",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
       "position": {
-        "x": 1165.0,
+        "x": 1165,
         "y": -368.3
       }
     },
     {
       "data": {
         "id": "cs2-cdb",
-        "name": "N1 → N2 (DB) (scope: internal)",
-        "label": "N1 → N2 (DB) (scope: internal)",
+        "name": "N1 -> N2 (DB)",
+        "label": "N1 -> N2 (DB)",
         "metamodelEntity": "Connection",
-        "description": "N1 → N2 (DB) (scope: internal) is an instance of the Connection entity. Logical communication between endpoints, defining reachability. Each connection has a destination port and a scope: an internal connection links two nodes of the infrastructure; an inbound connection has only a destination node and represents reachability from outside (e.g., the Internet); an outbound connection has only a source node and represents the ability to reach external endpoints. The boundary of the infrastructure is therefore represented without a dedicated entity: an exposed port is reachable from outside only if an inbound connection targets it.",
+        "description": "N1 -> N2 (DB) is an instance of the Connection entity. Logical communication between endpoints, defining reachability. Each connection has a destination port and a scope: an internal connection links two nodes of the infrastructure; an inbound connection has only a destination node and represents reachability from outside (e.g., the Internet); an outbound connection has only a source node and represents the ability to reach external endpoints. The boundary of the infrastructure is therefore represented without a dedicated entity: an exposed port is reachable from outside only if an inbound connection targets it.",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "infrastructure",
@@ -1320,7 +1811,7 @@ const caseData = {
           "Perimeter firewall and proxy policies and external attack-surface scans for inbound and outbound connections"
         ],
         "attributes": [
-          "scope = internal"
+          "scope: internal"
         ],
         "outgoingRelations": [
           {
@@ -1330,16 +1821,17 @@ const caseData = {
             "kind": "relationship",
             "source": "cs2-cdb",
             "target": "cs2-p5432",
-            "sourceLabel": "N1 → N2 (DB) (scope: internal)",
+            "sourceLabel": "N1 -> N2 (DB)",
             "targetLabel": "5432/TCP",
             "sourceMetamodelEntity": "Connection",
             "targetMetamodelEntity": "Port",
-            "description": "N1 → N2 (DB) (scope: internal) hasDestinationPort 5432/TCP.",
-            "sourceCardinality": "1..*",
+            "description": "N1 -> N2 (DB) hasDestinationPort 5432/TCP.",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "Connection 1..* — 1 Port",
+            "cardinality": "Connection 0..* — 1 Port",
             "metamodelRelationship": "Connection hasDestinationPort Port",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -1351,15 +1843,16 @@ const caseData = {
             "source": "cs2-n1",
             "target": "cs2-cdb",
             "sourceLabel": "N1: Workstation",
-            "targetLabel": "N1 → N2 (DB) (scope: internal)",
+            "targetLabel": "N1 -> N2 (DB)",
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "Connection",
-            "description": "N1: Workstation isSource N1 → N2 (DB) (scope: internal).",
+            "description": "N1: Workstation isSource N1 -> N2 (DB).",
             "sourceCardinality": "0..1",
             "targetCardinality": "0..*",
             "cardinality": "Node 0..1 — 0..* Connection",
             "metamodelRelationship": "Node isSource Connection",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-n2-isDestination-cdb",
@@ -1369,20 +1862,21 @@ const caseData = {
             "source": "cs2-n2",
             "target": "cs2-cdb",
             "sourceLabel": "N2: Database Server",
-            "targetLabel": "N1 → N2 (DB) (scope: internal)",
+            "targetLabel": "N1 -> N2 (DB)",
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "Connection",
-            "description": "N2: Database Server isDestination N1 → N2 (DB) (scope: internal).",
+            "description": "N2: Database Server isDestination N1 -> N2 (DB).",
             "sourceCardinality": "0..1",
             "targetCardinality": "0..*",
             "cardinality": "Node 0..1 — 0..* Connection",
             "metamodelRelationship": "Node isDestination Connection",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
       "position": {
-        "x": 478.0,
+        "x": 478,
         "y": -368.3
       }
     },
@@ -1404,9 +1898,31 @@ const caseData = {
           "Security group configurations",
           "Host listening-service inspection"
         ],
-        "attributes": [],
+        "attributes": [
+          "number: 5432",
+          "protocol: tcp"
+        ],
         "outgoingRelations": [],
         "incomingRelations": [
+          {
+            "id": "cs2-cdb-hasDestinationPort-p5432",
+            "label": "hasDestinationPort",
+            "name": "hasDestinationPort",
+            "kind": "relationship",
+            "source": "cs2-cdb",
+            "target": "cs2-p5432",
+            "sourceLabel": "N1 -> N2 (DB)",
+            "targetLabel": "5432/TCP",
+            "sourceMetamodelEntity": "Connection",
+            "targetMetamodelEntity": "Port",
+            "description": "N1 -> N2 (DB) hasDestinationPort 5432/TCP.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "Connection 0..* — 1 Port",
+            "metamodelRelationship": "Connection hasDestinationPort Port",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
           {
             "id": "cs2-n2-exposesPort-p5432",
             "label": "exposesPort",
@@ -1419,29 +1935,12 @@ const caseData = {
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "Port",
             "description": "N2: Database Server exposesPort 5432/TCP.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..1",
             "targetCardinality": "0..*",
-            "cardinality": "Node 1..* — 0..* Port",
+            "cardinality": "Node 0..1 — 0..* Port",
             "metamodelRelationship": "Node exposesPort Port",
-            "matchedMetamodelRelationship": true
-          },
-          {
-            "id": "cs2-cdb-hasDestinationPort-p5432",
-            "label": "hasDestinationPort",
-            "name": "hasDestinationPort",
-            "kind": "relationship",
-            "source": "cs2-cdb",
-            "target": "cs2-p5432",
-            "sourceLabel": "N1 → N2 (DB) (scope: internal)",
-            "targetLabel": "5432/TCP",
-            "sourceMetamodelEntity": "Connection",
-            "targetMetamodelEntity": "Port",
-            "description": "N1 → N2 (DB) (scope: internal) hasDestinationPort 5432/TCP.",
-            "sourceCardinality": "1..*",
-            "targetCardinality": "1",
-            "cardinality": "Connection 1..* — 1 Port",
-            "metamodelRelationship": "Connection hasDestinationPort Port",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -1453,10 +1952,10 @@ const caseData = {
     {
       "data": {
         "id": "cs2-csmb",
-        "name": "N1 → N2 (SMB) (scope: internal)",
-        "label": "N1 → N2 (SMB) (scope: internal)",
+        "name": "N1 -> N2 (SMB)",
+        "label": "N1 -> N2 (SMB)",
         "metamodelEntity": "Connection",
-        "description": "N1 → N2 (SMB) (scope: internal) is an instance of the Connection entity. Logical communication between endpoints, defining reachability. Each connection has a destination port and a scope: an internal connection links two nodes of the infrastructure; an inbound connection has only a destination node and represents reachability from outside (e.g., the Internet); an outbound connection has only a source node and represents the ability to reach external endpoints. The boundary of the infrastructure is therefore represented without a dedicated entity: an exposed port is reachable from outside only if an inbound connection targets it.",
+        "description": "N1 -> N2 (SMB) is an instance of the Connection entity. Logical communication between endpoints, defining reachability. Each connection has a destination port and a scope: an internal connection links two nodes of the infrastructure; an inbound connection has only a destination node and represents reachability from outside (e.g., the Internet); an outbound connection has only a source node and represents the ability to reach external endpoints. The boundary of the infrastructure is therefore represented without a dedicated entity: an exposed port is reachable from outside only if an inbound connection targets it.",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "infrastructure",
@@ -1471,7 +1970,7 @@ const caseData = {
           "Perimeter firewall and proxy policies and external attack-surface scans for inbound and outbound connections"
         ],
         "attributes": [
-          "scope = internal"
+          "scope: internal"
         ],
         "outgoingRelations": [
           {
@@ -1481,16 +1980,17 @@ const caseData = {
             "kind": "relationship",
             "source": "cs2-csmb",
             "target": "cs2-p445",
-            "sourceLabel": "N1 → N2 (SMB) (scope: internal)",
+            "sourceLabel": "N1 -> N2 (SMB)",
             "targetLabel": "445/TCP",
             "sourceMetamodelEntity": "Connection",
             "targetMetamodelEntity": "Port",
-            "description": "N1 → N2 (SMB) (scope: internal) hasDestinationPort 445/TCP.",
-            "sourceCardinality": "1..*",
+            "description": "N1 -> N2 (SMB) hasDestinationPort 445/TCP.",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "Connection 1..* — 1 Port",
+            "cardinality": "Connection 0..* — 1 Port",
             "metamodelRelationship": "Connection hasDestinationPort Port",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -1502,15 +2002,16 @@ const caseData = {
             "source": "cs2-n1",
             "target": "cs2-csmb",
             "sourceLabel": "N1: Workstation",
-            "targetLabel": "N1 → N2 (SMB) (scope: internal)",
+            "targetLabel": "N1 -> N2 (SMB)",
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "Connection",
-            "description": "N1: Workstation isSource N1 → N2 (SMB) (scope: internal).",
+            "description": "N1: Workstation isSource N1 -> N2 (SMB).",
             "sourceCardinality": "0..1",
             "targetCardinality": "0..*",
             "cardinality": "Node 0..1 — 0..* Connection",
             "metamodelRelationship": "Node isSource Connection",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-n2-isDestination-csmb",
@@ -1520,15 +2021,16 @@ const caseData = {
             "source": "cs2-n2",
             "target": "cs2-csmb",
             "sourceLabel": "N2: Database Server",
-            "targetLabel": "N1 → N2 (SMB) (scope: internal)",
+            "targetLabel": "N1 -> N2 (SMB)",
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "Connection",
-            "description": "N2: Database Server isDestination N1 → N2 (SMB) (scope: internal).",
+            "description": "N2: Database Server isDestination N1 -> N2 (SMB).",
             "sourceCardinality": "0..1",
             "targetCardinality": "0..*",
             "cardinality": "Node 0..1 — 0..* Connection",
             "metamodelRelationship": "Node isDestination Connection",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -1555,9 +2057,31 @@ const caseData = {
           "Security group configurations",
           "Host listening-service inspection"
         ],
-        "attributes": [],
+        "attributes": [
+          "number: 445",
+          "protocol: tcp"
+        ],
         "outgoingRelations": [],
         "incomingRelations": [
+          {
+            "id": "cs2-csmb-hasDestinationPort-p445",
+            "label": "hasDestinationPort",
+            "name": "hasDestinationPort",
+            "kind": "relationship",
+            "source": "cs2-csmb",
+            "target": "cs2-p445",
+            "sourceLabel": "N1 -> N2 (SMB)",
+            "targetLabel": "445/TCP",
+            "sourceMetamodelEntity": "Connection",
+            "targetMetamodelEntity": "Port",
+            "description": "N1 -> N2 (SMB) hasDestinationPort 445/TCP.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "Connection 0..* — 1 Port",
+            "metamodelRelationship": "Connection hasDestinationPort Port",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
           {
             "id": "cs2-n2-exposesPort-p445",
             "label": "exposesPort",
@@ -1570,29 +2094,31 @@ const caseData = {
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "Port",
             "description": "N2: Database Server exposesPort 445/TCP.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..1",
             "targetCardinality": "0..*",
-            "cardinality": "Node 1..* — 0..* Port",
+            "cardinality": "Node 0..1 — 0..* Port",
             "metamodelRelationship": "Node exposesPort Port",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
-            "id": "cs2-csmb-hasDestinationPort-p445",
-            "label": "hasDestinationPort",
-            "name": "hasDestinationPort",
+            "id": "cs2-smb-uses-p445",
+            "label": "uses",
+            "name": "uses",
             "kind": "relationship",
-            "source": "cs2-csmb",
+            "source": "cs2-smb",
             "target": "cs2-p445",
-            "sourceLabel": "N1 → N2 (SMB) (scope: internal)",
+            "sourceLabel": "SMB Service",
             "targetLabel": "445/TCP",
-            "sourceMetamodelEntity": "Connection",
+            "sourceMetamodelEntity": "ApplicationInstance",
             "targetMetamodelEntity": "Port",
-            "description": "N1 → N2 (SMB) (scope: internal) hasDestinationPort 445/TCP.",
-            "sourceCardinality": "1..*",
-            "targetCardinality": "1",
-            "cardinality": "Connection 1..* — 1 Port",
-            "metamodelRelationship": "Connection hasDestinationPort Port",
-            "matchedMetamodelRelationship": true
+            "description": "SMB Service uses 445/TCP.",
+            "sourceCardinality": "0..1",
+            "targetCardinality": "0..*",
+            "cardinality": "ApplicationInstance 0..1 — 0..* Port",
+            "metamodelRelationship": "ApplicationInstance uses Port",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -1604,10 +2130,10 @@ const caseData = {
     {
       "data": {
         "id": "cs2-cout",
-        "name": "N1 → Internet (scope: outbound)",
-        "label": "N1 → Internet (scope: outbound)",
+        "name": "N1 -> Internet",
+        "label": "N1 -> Internet",
         "metamodelEntity": "Connection",
-        "description": "N1 → Internet (scope: outbound) is an instance of the Connection entity. Logical communication between endpoints, defining reachability. Each connection has a destination port and a scope: an internal connection links two nodes of the infrastructure; an inbound connection has only a destination node and represents reachability from outside (e.g., the Internet); an outbound connection has only a source node and represents the ability to reach external endpoints. The boundary of the infrastructure is therefore represented without a dedicated entity: an exposed port is reachable from outside only if an inbound connection targets it.",
+        "description": "N1 -> Internet is an instance of the Connection entity. Logical communication between endpoints, defining reachability. Each connection has a destination port and a scope: an internal connection links two nodes of the infrastructure; an inbound connection has only a destination node and represents reachability from outside (e.g., the Internet); an outbound connection has only a source node and represents the ability to reach external endpoints. The boundary of the infrastructure is therefore represented without a dedicated entity: an exposed port is reachable from outside only if an inbound connection targets it.",
         "informationClass": "instance-specific",
         "informationClassLabel": "Instance specific",
         "submetamodel": "infrastructure",
@@ -1622,7 +2148,7 @@ const caseData = {
           "Perimeter firewall and proxy policies and external attack-surface scans for inbound and outbound connections"
         ],
         "attributes": [
-          "scope = outbound"
+          "scope: outbound"
         ],
         "outgoingRelations": [
           {
@@ -1632,16 +2158,17 @@ const caseData = {
             "kind": "relationship",
             "source": "cs2-cout",
             "target": "cs2-p443",
-            "sourceLabel": "N1 → Internet (scope: outbound)",
+            "sourceLabel": "N1 -> Internet",
             "targetLabel": "443/TCP",
             "sourceMetamodelEntity": "Connection",
             "targetMetamodelEntity": "Port",
-            "description": "N1 → Internet (scope: outbound) hasDestinationPort 443/TCP.",
-            "sourceCardinality": "1..*",
+            "description": "N1 -> Internet hasDestinationPort 443/TCP.",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "Connection 1..* — 1 Port",
+            "cardinality": "Connection 0..* — 1 Port",
             "metamodelRelationship": "Connection hasDestinationPort Port",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -1653,15 +2180,16 @@ const caseData = {
             "source": "cs2-n1",
             "target": "cs2-cout",
             "sourceLabel": "N1: Workstation",
-            "targetLabel": "N1 → Internet (scope: outbound)",
+            "targetLabel": "N1 -> Internet",
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "Connection",
-            "description": "N1: Workstation isSource N1 → Internet (scope: outbound).",
+            "description": "N1: Workstation isSource N1 -> Internet.",
             "sourceCardinality": "0..1",
             "targetCardinality": "0..*",
             "cardinality": "Node 0..1 — 0..* Connection",
             "metamodelRelationship": "Node isSource Connection",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -1688,7 +2216,10 @@ const caseData = {
           "Security group configurations",
           "Host listening-service inspection"
         ],
-        "attributes": [],
+        "attributes": [
+          "number: 443",
+          "protocol: tcp"
+        ],
         "outgoingRelations": [],
         "incomingRelations": [
           {
@@ -1698,16 +2229,17 @@ const caseData = {
             "kind": "relationship",
             "source": "cs2-cout",
             "target": "cs2-p443",
-            "sourceLabel": "N1 → Internet (scope: outbound)",
+            "sourceLabel": "N1 -> Internet",
             "targetLabel": "443/TCP",
             "sourceMetamodelEntity": "Connection",
             "targetMetamodelEntity": "Port",
-            "description": "N1 → Internet (scope: outbound) hasDestinationPort 443/TCP.",
-            "sourceCardinality": "1..*",
+            "description": "N1 -> Internet hasDestinationPort 443/TCP.",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "Connection 1..* — 1 Port",
+            "cardinality": "Connection 0..* — 1 Port",
             "metamodelRelationship": "Connection hasDestinationPort Port",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -1736,12 +2268,51 @@ const caseData = {
           "Endpoint software inventory"
         ],
         "attributes": [],
-        "outgoingRelations": [],
+        "outgoingRelations": [
+          {
+            "id": "cs2-smb-uses-p445",
+            "label": "uses",
+            "name": "uses",
+            "kind": "relationship",
+            "source": "cs2-smb",
+            "target": "cs2-p445",
+            "sourceLabel": "SMB Service",
+            "targetLabel": "445/TCP",
+            "sourceMetamodelEntity": "ApplicationInstance",
+            "targetMetamodelEntity": "Port",
+            "description": "SMB Service uses 445/TCP.",
+            "sourceCardinality": "0..1",
+            "targetCardinality": "0..*",
+            "cardinality": "ApplicationInstance 0..1 — 0..* Port",
+            "metamodelRelationship": "ApplicationInstance uses Port",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-smb-instanceOf-smba",
+            "label": "instanceOf",
+            "name": "instanceOf",
+            "kind": "relationship",
+            "source": "cs2-smb",
+            "target": "cs2-smba",
+            "sourceLabel": "SMB Service",
+            "targetLabel": "SMB server",
+            "sourceMetamodelEntity": "ApplicationInstance",
+            "targetMetamodelEntity": "Application",
+            "description": "SMB Service instanceOf SMB server.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "ApplicationInstance 0..* — 1 Application",
+            "metamodelRelationship": "ApplicationInstance instanceOf Application",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          }
+        ],
         "incomingRelations": [
           {
-            "id": "cs2-n2-hostsResource-smb",
-            "label": "hostsResource",
-            "name": "hostsResource",
+            "id": "cs2-n2-runsApp-smb",
+            "label": "runsApp",
+            "name": "runsApp",
             "kind": "relationship",
             "source": "cs2-n2",
             "target": "cs2-smb",
@@ -1749,12 +2320,13 @@ const caseData = {
             "targetLabel": "SMB Service",
             "sourceMetamodelEntity": "Node",
             "targetMetamodelEntity": "ApplicationInstance",
-            "description": "N2: Database Server hostsResource SMB Service.",
-            "sourceCardinality": "1..*",
-            "targetCardinality": "1..*",
-            "cardinality": "Node 1..* — 1..* Resource",
-            "metamodelRelationship": "Node hostsResource Resource",
-            "matchedMetamodelRelationship": true
+            "description": "N2: Database Server runsApp SMB Service.",
+            "sourceCardinality": "1",
+            "targetCardinality": "0..*",
+            "cardinality": "Node 1 — 0..* ApplicationInstance",
+            "metamodelRelationship": "Node runsApp ApplicationInstance",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-cv-affects-smb",
@@ -1772,7 +2344,27 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "ConfigVulnerability 0..* — 1..* Code",
             "metamodelRelationship": "ConfigVulnerability affects Code",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-n2-hostsResource-smb",
+            "label": "hostsResource",
+            "name": "hostsResource",
+            "kind": "relationship",
+            "source": "cs2-n2",
+            "target": "cs2-smb",
+            "sourceLabel": "N2: Database Server",
+            "targetLabel": "SMB Service",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "ApplicationInstance",
+            "description": "N2: Database Server hostsResource SMB Service.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Node 1..* — 1..* Resource",
+            "metamodelRelationship": "Node hostsResource Resource",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -1787,7 +2379,7 @@ const caseData = {
         "name": "Admin shares exposed",
         "label": "Admin shares exposed",
         "metamodelEntity": "ConfigVulnerability",
-        "description": "Admin shares exposed is an instance of the ConfigVulnerability entity. Weakness arising from insecure or erroneous configuration settings (e.g., SMB administrative shares enabled, users allowed to authorize third-party apps). Discovered in the specific environment, e.g., through audits.",
+        "description": "Admin shares exposed is an instance of the ConfigVulnerability entity. Weakness arising from insecure or erroneous configuration settings (e.g., SMB administrative shares enabled, users allowed to authorize third-party apps). It affects at least one code element or account, e.g., an account that still uses default credentials, and is discovered in the specific environment, e.g., through audits.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori (observed)",
         "submetamodel": "cyber-threat",
@@ -1817,7 +2409,8 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "ConfigVulnerability 0..* — 1..* Code",
             "metamodelRelationship": "ConfigVulnerability affects Code",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -1832,12 +2425,13 @@ const caseData = {
             "targetLabel": "Admin shares exposed",
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "ConfigVulnerability",
-            "description": "TS4: Lateral Movement via Admin Shares exploits Admin shares exposed.",
-            "sourceCardinality": "1..*",
+            "description": "TS4: Lateral Movement via Admin Shares exploits Admin shares exposed. Inferred from the match of the feasible step.",
+            "sourceCardinality": "0..*",
             "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* Vulnerability",
+            "cardinality": "ThreatStep 0..* — 0..* Vulnerability",
             "metamodelRelationship": "ThreatStep exploits Vulnerability",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": true
           }
         ]
       },
@@ -1874,15 +2468,16 @@ const caseData = {
             "source": "cs2-cdata",
             "target": "cs2-asr1",
             "sourceLabel": "Client Data",
-            "targetLabel": "ASR1: Confidentiality of data",
+            "targetLabel": "ASR1: Confidentiality of client data",
             "sourceMetamodelEntity": "Asset",
             "targetMetamodelEntity": "AssetSecurityRequirement",
-            "description": "Client Data hasSecurityRequirement ASR1: Confidentiality of data.",
+            "description": "Client Data hasSecurityRequirement ASR1: Confidentiality of client data.",
             "sourceCardinality": "1",
             "targetCardinality": "1..*",
             "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
             "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-cdata-hasSecurityRequirement-asr2",
@@ -1892,15 +2487,16 @@ const caseData = {
             "source": "cs2-cdata",
             "target": "cs2-asr2",
             "sourceLabel": "Client Data",
-            "targetLabel": "ASR2: Integrity of data",
+            "targetLabel": "ASR2: Integrity of client data",
             "sourceMetamodelEntity": "Asset",
             "targetMetamodelEntity": "AssetSecurityRequirement",
-            "description": "Client Data hasSecurityRequirement ASR2: Integrity of data.",
+            "description": "Client Data hasSecurityRequirement ASR2: Integrity of client data.",
             "sourceCardinality": "1",
             "targetCardinality": "1..*",
             "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
             "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -1920,7 +2516,8 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "Node 1..* — 1..* Resource",
             "metamodelRelationship": "Node hostsResource Resource",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-ts5-targetsResource-cdata",
@@ -1933,12 +2530,13 @@ const caseData = {
             "targetLabel": "Client Data",
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "Asset",
-            "description": "TS5: Ransomware Execution targetsResource Client Data.",
-            "sourceCardinality": "1",
+            "description": "TS5: Ransomware Execution targetsResource Client Data. Inferred from the match of the feasible step.",
+            "sourceCardinality": "0..*",
             "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1 — 0..* Resource",
+            "cardinality": "ThreatStep 0..* — 0..* Resource",
             "metamodelRelationship": "ThreatStep targetsResource Resource",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": true
           }
         ]
       },
@@ -1968,40 +2566,42 @@ const caseData = {
         "attributes": [],
         "outgoingRelations": [
           {
-            "id": "cs2-edata-hasSecurityRequirement-asr1",
+            "id": "cs2-edata-hasSecurityRequirement-asr3",
             "label": "hasSecurityRequirement",
             "name": "hasSecurityRequirement",
             "kind": "relationship",
             "source": "cs2-edata",
-            "target": "cs2-asr1",
+            "target": "cs2-asr3",
             "sourceLabel": "Employees Data",
-            "targetLabel": "ASR1: Confidentiality of data",
+            "targetLabel": "ASR3: Confidentiality of employees data",
             "sourceMetamodelEntity": "Asset",
             "targetMetamodelEntity": "AssetSecurityRequirement",
-            "description": "Employees Data hasSecurityRequirement ASR1: Confidentiality of data.",
+            "description": "Employees Data hasSecurityRequirement ASR3: Confidentiality of employees data.",
             "sourceCardinality": "1",
             "targetCardinality": "1..*",
             "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
             "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
-            "id": "cs2-edata-hasSecurityRequirement-asr2",
+            "id": "cs2-edata-hasSecurityRequirement-asr4",
             "label": "hasSecurityRequirement",
             "name": "hasSecurityRequirement",
             "kind": "relationship",
             "source": "cs2-edata",
-            "target": "cs2-asr2",
+            "target": "cs2-asr4",
             "sourceLabel": "Employees Data",
-            "targetLabel": "ASR2: Integrity of data",
+            "targetLabel": "ASR4: Integrity of employees data",
             "sourceMetamodelEntity": "Asset",
             "targetMetamodelEntity": "AssetSecurityRequirement",
-            "description": "Employees Data hasSecurityRequirement ASR2: Integrity of data.",
+            "description": "Employees Data hasSecurityRequirement ASR4: Integrity of employees data.",
             "sourceCardinality": "1",
             "targetCardinality": "1..*",
             "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
             "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -2021,7 +2621,8 @@ const caseData = {
             "targetCardinality": "1..*",
             "cardinality": "Node 1..* — 1..* Resource",
             "metamodelRelationship": "Node hostsResource Resource",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-ts5-targetsResource-edata",
@@ -2034,12 +2635,13 @@ const caseData = {
             "targetLabel": "Employees Data",
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "Asset",
-            "description": "TS5: Ransomware Execution targetsResource Employees Data.",
-            "sourceCardinality": "1",
+            "description": "TS5: Ransomware Execution targetsResource Employees Data. Inferred from the match of the feasible step.",
+            "sourceCardinality": "0..*",
             "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1 — 0..* Resource",
+            "cardinality": "ThreatStep 0..* — 0..* Resource",
             "metamodelRelationship": "ThreatStep targetsResource Resource",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": true
           }
         ]
       },
@@ -2081,10 +2683,11 @@ const caseData = {
             "targetMetamodelEntity": "Threat",
             "description": "Unknown initiates Ransomware Attack.",
             "sourceCardinality": "1",
-            "targetCardinality": "1..*",
-            "cardinality": "ThreatActor 1 — 1..* Threat",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatActor 1 — 0..* Threat",
             "metamodelRelationship": "ThreatActor initiates Threat",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": []
@@ -2126,11 +2729,12 @@ const caseData = {
             "sourceMetamodelEntity": "Threat",
             "targetMetamodelEntity": "ThreatStep",
             "description": "Ransomware Attack startsWith TS1: Phishing with Weaponized Document.",
-            "sourceCardinality": "1",
-            "targetCardinality": "1",
-            "cardinality": "Threat 1 — 1 ThreatStep",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Threat 0..* — 1..* ThreatStep",
             "metamodelRelationship": "Threat startsWith ThreatStep",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -2147,10 +2751,11 @@ const caseData = {
             "targetMetamodelEntity": "Threat",
             "description": "Unknown initiates Ransomware Attack.",
             "sourceCardinality": "1",
-            "targetCardinality": "1..*",
-            "cardinality": "ThreatActor 1 — 1..* Threat",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatActor 1 — 0..* Threat",
             "metamodelRelationship": "ThreatActor initiates Threat",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -2165,7 +2770,7 @@ const caseData = {
         "name": "TS1: Phishing with Weaponized Document",
         "label": "TS1: Phishing with Weaponized Document",
         "metamodelEntity": "ThreatStep",
-        "description": "TS1: Phishing with Weaponized Document is an instance of the ThreatStep entity. Implementation, by a specific threat actor, of a generic TTP (e.g., 'phishing with a PDF with a malicious link embedded'). A threat step is feasible if and only if its precondition, a typed graph pattern over the metamodel vocabulary, has a match in the instance graph on the entities the step refers to and no negative pattern (e.g., a countering security control) applies. Effects of feasible steps are added as derived facts.",
+        "description": "TS1: Phishing with Weaponized Document is an instance of the ThreatStep entity. Implementation, by a specific threat actor, of a generic TTP (e.g., 'phishing with a PDF with a malicious link embedded'). A threat step is feasible if and only if its precondition, a typed graph pattern over the metamodel vocabulary, has a match in the instance graph on the entities the step refers to and no negative pattern (e.g., a countering security control) applies. The progress of the adversary is represented by dependencies on the threat steps executed before, rather than by facts that these steps add to the instance. Its optional procedure names how it implements its TTP: a counters relation restricted to some procedures prevents the step only if it names one of them.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori (observed)",
         "submetamodel": "cyber-threat",
@@ -2178,33 +2783,7 @@ const caseData = {
           "Investigation notes"
         ],
         "attributes": [],
-        "feasibility": {
-          "step": "TS1",
-          "technique": "T1566.001",
-          "precondition": "A user with an email account is affected by a phishing-related human vulnerability and uses a node; no control countering the technique protects the account",
-          "satisfyingEntities": "U1, U1's email account, human vulnerability, N1",
-          "original": "feasible",
-          "variant": "feasible"
-        },
         "outgoingRelations": [
-          {
-            "id": "cs2-ts1-exploits-hv",
-            "label": "exploits",
-            "name": "exploits",
-            "kind": "relationship",
-            "source": "cs2-ts1",
-            "target": "cs2-hv",
-            "sourceLabel": "TS1: Phishing with Weaponized Document",
-            "targetLabel": "Prone to Phishing",
-            "sourceMetamodelEntity": "ThreatStep",
-            "targetMetamodelEntity": "HumanVulnerability",
-            "description": "TS1: Phishing with Weaponized Document exploits Prone to Phishing.",
-            "sourceCardinality": "1..*",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* Vulnerability",
-            "metamodelRelationship": "ThreatStep exploits Vulnerability",
-            "matchedMetamodelRelationship": true
-          },
           {
             "id": "cs2-ts1-followedBy-ts2",
             "label": "followedBy",
@@ -2221,7 +2800,8 @@ const caseData = {
             "targetCardinality": "0..*",
             "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
             "metamodelRelationship": "ThreatStep followedBy ThreatStep",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-ts1-implements-t1",
@@ -2235,11 +2815,31 @@ const caseData = {
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "TTP",
             "description": "TS1: Phishing with Weaponized Document implements T1566.001.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "cardinality": "ThreatStep 0..* — 1 TTP",
             "metamodelRelationship": "ThreatStep implements TTP",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-ts1-exploits-hv",
+            "label": "exploits",
+            "name": "exploits",
+            "kind": "relationship",
+            "source": "cs2-ts1",
+            "target": "cs2-hv",
+            "sourceLabel": "TS1: Phishing with Weaponized Document",
+            "targetLabel": "Prone to Phishing",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "HumanVulnerability",
+            "description": "TS1: Phishing with Weaponized Document exploits Prone to Phishing. Inferred from the match of the feasible step.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* Vulnerability",
+            "metamodelRelationship": "ThreatStep exploits Vulnerability",
+            "matchedMetamodelRelationship": true,
+            "inferred": true
           },
           {
             "id": "cs2-ts1-employs-wdi",
@@ -2253,11 +2853,12 @@ const caseData = {
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "AttackToolInstance",
             "description": "TS1: Phishing with Weaponized Document employs Weaponized Document.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+            "cardinality": "ThreatStep 0..* — 0..* AttackToolInstance",
             "metamodelRelationship": "ThreatStep employs AttackToolInstance",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -2273,13 +2874,22 @@ const caseData = {
             "sourceMetamodelEntity": "Threat",
             "targetMetamodelEntity": "ThreatStep",
             "description": "Ransomware Attack startsWith TS1: Phishing with Weaponized Document.",
-            "sourceCardinality": "1",
-            "targetCardinality": "1",
-            "cardinality": "Threat 1 — 1 ThreatStep",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Threat 0..* — 1..* ThreatStep",
             "metamodelRelationship": "Threat startsWith ThreatStep",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
-        ]
+        ],
+        "feasibility": {
+          "step": "TS1",
+          "technique": "T1566.001",
+          "precondition": "A user with an email account is affected by a phishing-related human vulnerability and has an account granting access to a node; no control countering the technique protects the email account",
+          "satisfyingEntities": "U1, U1's email account, U1's domain account, human vulnerability, N1",
+          "original": "feasible",
+          "variant": "feasible"
+        }
       },
       "position": {
         "x": 1608.9,
@@ -2292,7 +2902,7 @@ const caseData = {
         "name": "TS2: BazarLoader Execution",
         "label": "TS2: BazarLoader Execution",
         "metamodelEntity": "ThreatStep",
-        "description": "TS2: BazarLoader Execution is an instance of the ThreatStep entity. Implementation, by a specific threat actor, of a generic TTP (e.g., 'phishing with a PDF with a malicious link embedded'). A threat step is feasible if and only if its precondition, a typed graph pattern over the metamodel vocabulary, has a match in the instance graph on the entities the step refers to and no negative pattern (e.g., a countering security control) applies. Effects of feasible steps are added as derived facts.",
+        "description": "TS2: BazarLoader Execution is an instance of the ThreatStep entity. Implementation, by a specific threat actor, of a generic TTP (e.g., 'phishing with a PDF with a malicious link embedded'). A threat step is feasible if and only if its precondition, a typed graph pattern over the metamodel vocabulary, has a match in the instance graph on the entities the step refers to and no negative pattern (e.g., a countering security control) applies. The progress of the adversary is represented by dependencies on the threat steps executed before, rather than by facts that these steps add to the instance. Its optional procedure names how it implements its TTP: a counters relation restricted to some procedures prevents the step only if it names one of them.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori (observed)",
         "submetamodel": "cyber-threat",
@@ -2305,14 +2915,6 @@ const caseData = {
           "Investigation notes"
         ],
         "attributes": [],
-        "feasibility": {
-          "step": "TS2",
-          "technique": "T1105",
-          "precondition": "Foothold on a node with an outbound connection to the Internet",
-          "satisfyingEntities": "N1, outbound connection",
-          "original": "feasible",
-          "variant": "feasible"
-        },
         "outgoingRelations": [
           {
             "id": "cs2-ts2-followedBy-ts3",
@@ -2330,7 +2932,8 @@ const caseData = {
             "targetCardinality": "0..*",
             "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
             "metamodelRelationship": "ThreatStep followedBy ThreatStep",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-ts2-implements-t2",
@@ -2344,11 +2947,12 @@ const caseData = {
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "TTP",
             "description": "TS2: BazarLoader Execution implements T1105.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "cardinality": "ThreatStep 0..* — 1 TTP",
             "metamodelRelationship": "ThreatStep implements TTP",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-ts2-employs-bli",
@@ -2362,11 +2966,12 @@ const caseData = {
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "AttackToolInstance",
             "description": "TS2: BazarLoader Execution employs BazarLoader Instance.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+            "cardinality": "ThreatStep 0..* — 0..* AttackToolInstance",
             "metamodelRelationship": "ThreatStep employs AttackToolInstance",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -2386,12 +2991,21 @@ const caseData = {
             "targetCardinality": "0..*",
             "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
             "metamodelRelationship": "ThreatStep followedBy ThreatStep",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
-        ]
+        ],
+        "feasibility": {
+          "step": "TS2",
+          "technique": "T1105",
+          "precondition": "Foothold on a node with an outbound connection to the Internet",
+          "satisfyingEntities": "N1, outbound connection",
+          "original": "feasible",
+          "variant": "feasible"
+        }
       },
       "position": {
-        "x": 2033.0,
+        "x": 2033,
         "y": -972.2
       }
     },
@@ -2401,7 +3015,7 @@ const caseData = {
         "name": "TS3: Infrastructure Discovery",
         "label": "TS3: Infrastructure Discovery",
         "metamodelEntity": "ThreatStep",
-        "description": "TS3: Infrastructure Discovery is an instance of the ThreatStep entity. Implementation, by a specific threat actor, of a generic TTP (e.g., 'phishing with a PDF with a malicious link embedded'). A threat step is feasible if and only if its precondition, a typed graph pattern over the metamodel vocabulary, has a match in the instance graph on the entities the step refers to and no negative pattern (e.g., a countering security control) applies. Effects of feasible steps are added as derived facts.",
+        "description": "TS3: Infrastructure Discovery is an instance of the ThreatStep entity. Implementation, by a specific threat actor, of a generic TTP (e.g., 'phishing with a PDF with a malicious link embedded'). A threat step is feasible if and only if its precondition, a typed graph pattern over the metamodel vocabulary, has a match in the instance graph on the entities the step refers to and no negative pattern (e.g., a countering security control) applies. The progress of the adversary is represented by dependencies on the threat steps executed before, rather than by facts that these steps add to the instance. Its optional procedure names how it implements its TTP: a counters relation restricted to some procedures prevents the step only if it names one of them.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori (observed)",
         "submetamodel": "cyber-threat",
@@ -2414,14 +3028,6 @@ const caseData = {
           "Investigation notes"
         ],
         "attributes": [],
-        "feasibility": {
-          "step": "TS3",
-          "technique": "T1018",
-          "precondition": "Foothold on a node",
-          "satisfyingEntities": "N1",
-          "original": "feasible",
-          "variant": "feasible"
-        },
         "outgoingRelations": [
           {
             "id": "cs2-ts3-followedBy-ts4",
@@ -2439,7 +3045,8 @@ const caseData = {
             "targetCardinality": "0..*",
             "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
             "metamodelRelationship": "ThreatStep followedBy ThreatStep",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-ts3-implements-t3",
@@ -2453,11 +3060,12 @@ const caseData = {
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "TTP",
             "description": "TS3: Infrastructure Discovery implements T1018.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "cardinality": "ThreatStep 0..* — 1 TTP",
             "metamodelRelationship": "ThreatStep implements TTP",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -2477,9 +3085,18 @@ const caseData = {
             "targetCardinality": "0..*",
             "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
             "metamodelRelationship": "ThreatStep followedBy ThreatStep",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
-        ]
+        ],
+        "feasibility": {
+          "step": "TS3",
+          "technique": "T1018",
+          "precondition": "Foothold on a node",
+          "satisfyingEntities": "N1",
+          "original": "feasible",
+          "variant": "feasible"
+        }
       },
       "position": {
         "x": 1971.6,
@@ -2492,7 +3109,7 @@ const caseData = {
         "name": "TS4: Lateral Movement via Admin Shares",
         "label": "TS4: Lateral Movement via Admin Shares",
         "metamodelEntity": "ThreatStep",
-        "description": "TS4: Lateral Movement via Admin Shares is an instance of the ThreatStep entity. Implementation, by a specific threat actor, of a generic TTP (e.g., 'phishing with a PDF with a malicious link embedded'). A threat step is feasible if and only if its precondition, a typed graph pattern over the metamodel vocabulary, has a match in the instance graph on the entities the step refers to and no negative pattern (e.g., a countering security control) applies. Effects of feasible steps are added as derived facts.",
+        "description": "TS4: Lateral Movement via Admin Shares is an instance of the ThreatStep entity. Implementation, by a specific threat actor, of a generic TTP (e.g., 'phishing with a PDF with a malicious link embedded'). A threat step is feasible if and only if its precondition, a typed graph pattern over the metamodel vocabulary, has a match in the instance graph on the entities the step refers to and no negative pattern (e.g., a countering security control) applies. The progress of the adversary is represented by dependencies on the threat steps executed before, rather than by facts that these steps add to the instance. Its optional procedure names how it implements its TTP: a counters relation restricted to some procedures prevents the step only if it names one of them.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori (observed)",
         "submetamodel": "cyber-threat",
@@ -2505,33 +3122,7 @@ const caseData = {
           "Investigation notes"
         ],
         "attributes": [],
-        "feasibility": {
-          "step": "TS4",
-          "technique": "T1021.002",
-          "precondition": "An internal connection from the foothold to the target node on port 445; a configuration vulnerability exposing the administrative shares affects the target node",
-          "satisfyingEntities": "Connection N1→N2 on 445/TCP, configuration vulnerability, N2",
-          "original": "feasible",
-          "variant": "not-feasible"
-        },
         "outgoingRelations": [
-          {
-            "id": "cs2-ts4-exploits-cv",
-            "label": "exploits",
-            "name": "exploits",
-            "kind": "relationship",
-            "source": "cs2-ts4",
-            "target": "cs2-cv",
-            "sourceLabel": "TS4: Lateral Movement via Admin Shares",
-            "targetLabel": "Admin shares exposed",
-            "sourceMetamodelEntity": "ThreatStep",
-            "targetMetamodelEntity": "ConfigVulnerability",
-            "description": "TS4: Lateral Movement via Admin Shares exploits Admin shares exposed.",
-            "sourceCardinality": "1..*",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* Vulnerability",
-            "metamodelRelationship": "ThreatStep exploits Vulnerability",
-            "matchedMetamodelRelationship": true
-          },
           {
             "id": "cs2-ts4-followedBy-ts5",
             "label": "followedBy",
@@ -2548,7 +3139,8 @@ const caseData = {
             "targetCardinality": "0..*",
             "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
             "metamodelRelationship": "ThreatStep followedBy ThreatStep",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-ts4-implements-t4",
@@ -2562,11 +3154,31 @@ const caseData = {
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "TTP",
             "description": "TS4: Lateral Movement via Admin Shares implements T1021.002.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "cardinality": "ThreatStep 0..* — 1 TTP",
             "metamodelRelationship": "ThreatStep implements TTP",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-ts4-exploits-cv",
+            "label": "exploits",
+            "name": "exploits",
+            "kind": "relationship",
+            "source": "cs2-ts4",
+            "target": "cs2-cv",
+            "sourceLabel": "TS4: Lateral Movement via Admin Shares",
+            "targetLabel": "Admin shares exposed",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "ConfigVulnerability",
+            "description": "TS4: Lateral Movement via Admin Shares exploits Admin shares exposed. Inferred from the match of the feasible step.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* Vulnerability",
+            "metamodelRelationship": "ThreatStep exploits Vulnerability",
+            "matchedMetamodelRelationship": true,
+            "inferred": true
           }
         ],
         "incomingRelations": [
@@ -2586,9 +3198,18 @@ const caseData = {
             "targetCardinality": "0..*",
             "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
             "metamodelRelationship": "ThreatStep followedBy ThreatStep",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
-        ]
+        ],
+        "feasibility": {
+          "step": "TS4",
+          "technique": "T1021.002",
+          "precondition": "An internal connection from the foothold to the target node on port 445; a configuration vulnerability exposing the administrative shares affects the target node",
+          "satisfyingEntities": "Connection N1→N2 on 445/TCP, configuration vulnerability, N2",
+          "original": "feasible",
+          "variant": "not-feasible"
+        }
       },
       "position": {
         "x": 1974.1,
@@ -2601,7 +3222,7 @@ const caseData = {
         "name": "TS5: Ransomware Execution",
         "label": "TS5: Ransomware Execution",
         "metamodelEntity": "ThreatStep",
-        "description": "TS5: Ransomware Execution is an instance of the ThreatStep entity. Implementation, by a specific threat actor, of a generic TTP (e.g., 'phishing with a PDF with a malicious link embedded'). A threat step is feasible if and only if its precondition, a typed graph pattern over the metamodel vocabulary, has a match in the instance graph on the entities the step refers to and no negative pattern (e.g., a countering security control) applies. Effects of feasible steps are added as derived facts.",
+        "description": "TS5: Ransomware Execution is an instance of the ThreatStep entity. Implementation, by a specific threat actor, of a generic TTP (e.g., 'phishing with a PDF with a malicious link embedded'). A threat step is feasible if and only if its precondition, a typed graph pattern over the metamodel vocabulary, has a match in the instance graph on the entities the step refers to and no negative pattern (e.g., a countering security control) applies. The progress of the adversary is represented by dependencies on the threat steps executed before, rather than by facts that these steps add to the instance. Its optional procedure names how it implements its TTP: a counters relation restricted to some procedures prevents the step only if it names one of them.",
         "informationClass": "a-posteriori",
         "informationClassLabel": "A posteriori (observed)",
         "submetamodel": "cyber-threat",
@@ -2614,69 +3235,7 @@ const caseData = {
           "Investigation notes"
         ],
         "attributes": [],
-        "feasibility": {
-          "step": "TS5",
-          "technique": "T1486",
-          "precondition": "Foothold on a node hosting the targeted information; no control countering the technique protects the node",
-          "satisfyingEntities": "N2, client data, employee data",
-          "original": "feasible",
-          "variant": "not-feasible"
-        },
         "outgoingRelations": [
-          {
-            "id": "cs2-ts5-compromises-asr2",
-            "label": "compromises",
-            "name": "compromises",
-            "kind": "relationship",
-            "source": "cs2-ts5",
-            "target": "cs2-asr2",
-            "sourceLabel": "TS5: Ransomware Execution",
-            "targetLabel": "ASR2: Integrity of data",
-            "sourceMetamodelEntity": "ThreatStep",
-            "targetMetamodelEntity": "AssetSecurityRequirement",
-            "description": "TS5: Ransomware Execution compromises ASR2: Integrity of data.",
-            "sourceCardinality": "0..*",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
-            "metamodelRelationship": "ThreatStep compromises AssetSecurityRequirement",
-            "matchedMetamodelRelationship": true
-          },
-          {
-            "id": "cs2-ts5-targetsResource-cdata",
-            "label": "targetsResource",
-            "name": "targetsResource",
-            "kind": "relationship",
-            "source": "cs2-ts5",
-            "target": "cs2-cdata",
-            "sourceLabel": "TS5: Ransomware Execution",
-            "targetLabel": "Client Data",
-            "sourceMetamodelEntity": "ThreatStep",
-            "targetMetamodelEntity": "Asset",
-            "description": "TS5: Ransomware Execution targetsResource Client Data.",
-            "sourceCardinality": "1",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1 — 0..* Resource",
-            "metamodelRelationship": "ThreatStep targetsResource Resource",
-            "matchedMetamodelRelationship": true
-          },
-          {
-            "id": "cs2-ts5-targetsResource-edata",
-            "label": "targetsResource",
-            "name": "targetsResource",
-            "kind": "relationship",
-            "source": "cs2-ts5",
-            "target": "cs2-edata",
-            "sourceLabel": "TS5: Ransomware Execution",
-            "targetLabel": "Employees Data",
-            "sourceMetamodelEntity": "ThreatStep",
-            "targetMetamodelEntity": "Asset",
-            "description": "TS5: Ransomware Execution targetsResource Employees Data.",
-            "sourceCardinality": "1",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1 — 0..* Resource",
-            "metamodelRelationship": "ThreatStep targetsResource Resource",
-            "matchedMetamodelRelationship": true
-          },
           {
             "id": "cs2-ts5-implements-t5",
             "label": "implements",
@@ -2689,11 +3248,12 @@ const caseData = {
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "TTP",
             "description": "TS5: Ransomware Execution implements T1486.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "cardinality": "ThreatStep 0..* — 1 TTP",
             "metamodelRelationship": "ThreatStep implements TTP",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-ts5-employs-cti",
@@ -2707,11 +3267,88 @@ const caseData = {
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "AttackToolInstance",
             "description": "TS5: Ransomware Execution employs Conti Instance.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+            "cardinality": "ThreatStep 0..* — 0..* AttackToolInstance",
             "metamodelRelationship": "ThreatStep employs AttackToolInstance",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-ts5-targetsResource-cdata",
+            "label": "targetsResource",
+            "name": "targetsResource",
+            "kind": "relationship",
+            "source": "cs2-ts5",
+            "target": "cs2-cdata",
+            "sourceLabel": "TS5: Ransomware Execution",
+            "targetLabel": "Client Data",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "Asset",
+            "description": "TS5: Ransomware Execution targetsResource Client Data. Inferred from the match of the feasible step.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* Resource",
+            "metamodelRelationship": "ThreatStep targetsResource Resource",
+            "matchedMetamodelRelationship": true,
+            "inferred": true
+          },
+          {
+            "id": "cs2-ts5-targetsResource-edata",
+            "label": "targetsResource",
+            "name": "targetsResource",
+            "kind": "relationship",
+            "source": "cs2-ts5",
+            "target": "cs2-edata",
+            "sourceLabel": "TS5: Ransomware Execution",
+            "targetLabel": "Employees Data",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "Asset",
+            "description": "TS5: Ransomware Execution targetsResource Employees Data. Inferred from the match of the feasible step.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* Resource",
+            "metamodelRelationship": "ThreatStep targetsResource Resource",
+            "matchedMetamodelRelationship": true,
+            "inferred": true
+          },
+          {
+            "id": "cs2-ts5-compromises-asr2",
+            "label": "compromises",
+            "name": "compromises",
+            "kind": "relationship",
+            "source": "cs2-ts5",
+            "target": "cs2-asr2",
+            "sourceLabel": "TS5: Ransomware Execution",
+            "targetLabel": "ASR2: Integrity of client data",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "TS5: Ransomware Execution compromises ASR2: Integrity of client data. Inferred from the match of the feasible step.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
+            "metamodelRelationship": "ThreatStep compromises AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true,
+            "inferred": true
+          },
+          {
+            "id": "cs2-ts5-compromises-asr4",
+            "label": "compromises",
+            "name": "compromises",
+            "kind": "relationship",
+            "source": "cs2-ts5",
+            "target": "cs2-asr4",
+            "sourceLabel": "TS5: Ransomware Execution",
+            "targetLabel": "ASR4: Integrity of employees data",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "AssetSecurityRequirement",
+            "description": "TS5: Ransomware Execution compromises ASR4: Integrity of employees data. Inferred from the match of the feasible step.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
+            "metamodelRelationship": "ThreatStep compromises AssetSecurityRequirement",
+            "matchedMetamodelRelationship": true,
+            "inferred": true
           }
         ],
         "incomingRelations": [
@@ -2731,9 +3368,18 @@ const caseData = {
             "targetCardinality": "0..*",
             "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
             "metamodelRelationship": "ThreatStep followedBy ThreatStep",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
-        ]
+        ],
+        "feasibility": {
+          "step": "TS5",
+          "technique": "T1486",
+          "precondition": "Foothold on a node hosting the targeted data; no control countering the technique protects the node",
+          "satisfyingEntities": "N2, client data, employee data",
+          "original": "feasible",
+          "variant": "not-feasible"
+        }
       },
       "position": {
         "x": 1974.1,
@@ -2746,7 +3392,7 @@ const caseData = {
         "name": "T1566.001",
         "label": "T1566.001",
         "metamodelEntity": "TTP",
-        "description": "T1566.001 is an instance of the TTP entity. Generic tactic, technique, or procedure, which may correspond to existing taxonomies such as MITRE ATT&CK. Preconditions are defined once per TTP and reused across organizations. A TTP violates a security requirement and may exploit a vulnerability.",
+        "description": "T1566.001 is an instance of the TTP entity. Generic tactic, technique, or procedure, which may correspond to existing taxonomies such as MITRE ATT&CK. The pattern of its precondition is defined once and reused across organizations, while the dependencies of a step on preceding steps are stated for each threat. A TTP violates a security requirement and may exploit a vulnerability.",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
         "submetamodel": "cyber-threat",
@@ -2758,7 +3404,9 @@ const caseData = {
           "Red-team playbooks",
           "Incident-response reports describing adversary behavior"
         ],
-        "attributes": [],
+        "attributes": [
+          "external_id: T1566.001"
+        ],
         "outgoingRelations": [
           {
             "id": "cs2-t1-exploitsVulnerability-hv",
@@ -2772,11 +3420,12 @@ const caseData = {
             "sourceMetamodelEntity": "TTP",
             "targetMetamodelEntity": "HumanVulnerability",
             "description": "T1566.001 exploitsVulnerability Prone to Phishing.",
-            "sourceCardinality": "1..*",
-            "targetCardinality": "0..1",
-            "cardinality": "TTP 1..* — 0..1 Vulnerability",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "TTP 0..* — 0..* Vulnerability",
             "metamodelRelationship": "TTP exploitsVulnerability Vulnerability",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -2792,11 +3441,12 @@ const caseData = {
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "TTP",
             "description": "TS1: Phishing with Weaponized Document implements T1566.001.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "cardinality": "ThreatStep 0..* — 1 TTP",
             "metamodelRelationship": "ThreatStep implements TTP",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -2811,7 +3461,7 @@ const caseData = {
         "name": "T1105",
         "label": "T1105",
         "metamodelEntity": "TTP",
-        "description": "T1105 is an instance of the TTP entity. Generic tactic, technique, or procedure, which may correspond to existing taxonomies such as MITRE ATT&CK. Preconditions are defined once per TTP and reused across organizations. A TTP violates a security requirement and may exploit a vulnerability.",
+        "description": "T1105 is an instance of the TTP entity. Generic tactic, technique, or procedure, which may correspond to existing taxonomies such as MITRE ATT&CK. The pattern of its precondition is defined once and reused across organizations, while the dependencies of a step on preceding steps are stated for each threat. A TTP violates a security requirement and may exploit a vulnerability.",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
         "submetamodel": "cyber-threat",
@@ -2823,7 +3473,9 @@ const caseData = {
           "Red-team playbooks",
           "Incident-response reports describing adversary behavior"
         ],
-        "attributes": [],
+        "attributes": [
+          "external_id: T1105"
+        ],
         "outgoingRelations": [],
         "incomingRelations": [
           {
@@ -2838,11 +3490,12 @@ const caseData = {
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "TTP",
             "description": "TS2: BazarLoader Execution implements T1105.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "cardinality": "ThreatStep 0..* — 1 TTP",
             "metamodelRelationship": "ThreatStep implements TTP",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -2857,7 +3510,7 @@ const caseData = {
         "name": "T1018",
         "label": "T1018",
         "metamodelEntity": "TTP",
-        "description": "T1018 is an instance of the TTP entity. Generic tactic, technique, or procedure, which may correspond to existing taxonomies such as MITRE ATT&CK. Preconditions are defined once per TTP and reused across organizations. A TTP violates a security requirement and may exploit a vulnerability.",
+        "description": "T1018 is an instance of the TTP entity. Generic tactic, technique, or procedure, which may correspond to existing taxonomies such as MITRE ATT&CK. The pattern of its precondition is defined once and reused across organizations, while the dependencies of a step on preceding steps are stated for each threat. A TTP violates a security requirement and may exploit a vulnerability.",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
         "submetamodel": "cyber-threat",
@@ -2869,7 +3522,9 @@ const caseData = {
           "Red-team playbooks",
           "Incident-response reports describing adversary behavior"
         ],
-        "attributes": [],
+        "attributes": [
+          "external_id: T1018"
+        ],
         "outgoingRelations": [],
         "incomingRelations": [
           {
@@ -2884,11 +3539,12 @@ const caseData = {
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "TTP",
             "description": "TS3: Infrastructure Discovery implements T1018.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "cardinality": "ThreatStep 0..* — 1 TTP",
             "metamodelRelationship": "ThreatStep implements TTP",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -2903,7 +3559,7 @@ const caseData = {
         "name": "T1021.002",
         "label": "T1021.002",
         "metamodelEntity": "TTP",
-        "description": "T1021.002 is an instance of the TTP entity. Generic tactic, technique, or procedure, which may correspond to existing taxonomies such as MITRE ATT&CK. Preconditions are defined once per TTP and reused across organizations. A TTP violates a security requirement and may exploit a vulnerability.",
+        "description": "T1021.002 is an instance of the TTP entity. Generic tactic, technique, or procedure, which may correspond to existing taxonomies such as MITRE ATT&CK. The pattern of its precondition is defined once and reused across organizations, while the dependencies of a step on preceding steps are stated for each threat. A TTP violates a security requirement and may exploit a vulnerability.",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
         "submetamodel": "cyber-threat",
@@ -2915,7 +3571,9 @@ const caseData = {
           "Red-team playbooks",
           "Incident-response reports describing adversary behavior"
         ],
-        "attributes": [],
+        "attributes": [
+          "external_id: T1021.002"
+        ],
         "outgoingRelations": [],
         "incomingRelations": [
           {
@@ -2930,11 +3588,12 @@ const caseData = {
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "TTP",
             "description": "TS4: Lateral Movement via Admin Shares implements T1021.002.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "cardinality": "ThreatStep 0..* — 1 TTP",
             "metamodelRelationship": "ThreatStep implements TTP",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -2949,7 +3608,7 @@ const caseData = {
         "name": "T1486",
         "label": "T1486",
         "metamodelEntity": "TTP",
-        "description": "T1486 is an instance of the TTP entity. Generic tactic, technique, or procedure, which may correspond to existing taxonomies such as MITRE ATT&CK. Preconditions are defined once per TTP and reused across organizations. A TTP violates a security requirement and may exploit a vulnerability.",
+        "description": "T1486 is an instance of the TTP entity. Generic tactic, technique, or procedure, which may correspond to existing taxonomies such as MITRE ATT&CK. The pattern of its precondition is defined once and reused across organizations, while the dependencies of a step on preceding steps are stated for each threat. A TTP violates a security requirement and may exploit a vulnerability.",
         "informationClass": "generic-a-priori",
         "informationClassLabel": "Generic a priori",
         "submetamodel": "cyber-threat",
@@ -2961,7 +3620,9 @@ const caseData = {
           "Red-team playbooks",
           "Incident-response reports describing adversary behavior"
         ],
-        "attributes": [],
+        "attributes": [
+          "external_id: T1486"
+        ],
         "outgoingRelations": [
           {
             "id": "cs2-t5-violates-integ",
@@ -2975,11 +3636,12 @@ const caseData = {
             "sourceMetamodelEntity": "TTP",
             "targetMetamodelEntity": "SecurityRequirement",
             "description": "T1486 violates Integrity.",
-            "sourceCardinality": "1..*",
-            "targetCardinality": "1",
-            "cardinality": "TTP 1..* — 1 SecurityRequirement",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "TTP 0..* — 0..* SecurityRequirement",
             "metamodelRelationship": "TTP violates SecurityRequirement",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -2995,16 +3657,17 @@ const caseData = {
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "TTP",
             "description": "TS5: Ransomware Execution implements T1486.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "ThreatStep 1..* — 1 TTP",
+            "cardinality": "ThreatStep 0..* — 1 TTP",
             "metamodelRelationship": "ThreatStep implements TTP",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
       "position": {
-        "x": 2462.0,
+        "x": 2462,
         "y": -270.3
       }
     },
@@ -3040,11 +3703,12 @@ const caseData = {
             "sourceMetamodelEntity": "AttackToolInstance",
             "targetMetamodelEntity": "AttackTool",
             "description": "Weaponized Document instanceOf Office Document.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+            "cardinality": "AttackToolInstance 0..* — 1 AttackTool",
             "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           },
           {
             "id": "cs2-wdi-deploys-bli",
@@ -3062,7 +3726,8 @@ const caseData = {
             "targetCardinality": "0..*",
             "cardinality": "AttackToolInstance 0..* — 0..* AttackToolInstance",
             "metamodelRelationship": "AttackToolInstance deploys AttackToolInstance",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -3078,11 +3743,12 @@ const caseData = {
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "AttackToolInstance",
             "description": "TS1: Phishing with Weaponized Document employs Weaponized Document.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+            "cardinality": "ThreatStep 0..* — 0..* AttackToolInstance",
             "metamodelRelationship": "ThreatStep employs AttackToolInstance",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -3124,11 +3790,12 @@ const caseData = {
             "sourceMetamodelEntity": "AttackToolInstance",
             "targetMetamodelEntity": "AttackTool",
             "description": "Weaponized Document instanceOf Office Document.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+            "cardinality": "AttackToolInstance 0..* — 1 AttackTool",
             "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -3169,32 +3836,15 @@ const caseData = {
             "sourceMetamodelEntity": "AttackToolInstance",
             "targetMetamodelEntity": "AttackTool",
             "description": "BazarLoader Instance instanceOf BazarLoader.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+            "cardinality": "AttackToolInstance 0..* — 1 AttackTool",
             "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
-          {
-            "id": "cs2-ts2-employs-bli",
-            "label": "employs",
-            "name": "employs",
-            "kind": "relationship",
-            "source": "cs2-ts2",
-            "target": "cs2-bli",
-            "sourceLabel": "TS2: BazarLoader Execution",
-            "targetLabel": "BazarLoader Instance",
-            "sourceMetamodelEntity": "ThreatStep",
-            "targetMetamodelEntity": "AttackToolInstance",
-            "description": "TS2: BazarLoader Execution employs BazarLoader Instance.",
-            "sourceCardinality": "1..*",
-            "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-            "metamodelRelationship": "ThreatStep employs AttackToolInstance",
-            "matchedMetamodelRelationship": true
-          },
           {
             "id": "cs2-wdi-deploys-bli",
             "label": "deploys",
@@ -3211,7 +3861,27 @@ const caseData = {
             "targetCardinality": "0..*",
             "cardinality": "AttackToolInstance 0..* — 0..* AttackToolInstance",
             "metamodelRelationship": "AttackToolInstance deploys AttackToolInstance",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          },
+          {
+            "id": "cs2-ts2-employs-bli",
+            "label": "employs",
+            "name": "employs",
+            "kind": "relationship",
+            "source": "cs2-ts2",
+            "target": "cs2-bli",
+            "sourceLabel": "TS2: BazarLoader Execution",
+            "targetLabel": "BazarLoader Instance",
+            "sourceMetamodelEntity": "ThreatStep",
+            "targetMetamodelEntity": "AttackToolInstance",
+            "description": "TS2: BazarLoader Execution employs BazarLoader Instance.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "0..*",
+            "cardinality": "ThreatStep 0..* — 0..* AttackToolInstance",
+            "metamodelRelationship": "ThreatStep employs AttackToolInstance",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -3253,11 +3923,12 @@ const caseData = {
             "sourceMetamodelEntity": "AttackToolInstance",
             "targetMetamodelEntity": "AttackTool",
             "description": "BazarLoader Instance instanceOf BazarLoader.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+            "cardinality": "AttackToolInstance 0..* — 1 AttackTool",
             "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -3298,11 +3969,12 @@ const caseData = {
             "sourceMetamodelEntity": "AttackToolInstance",
             "targetMetamodelEntity": "AttackTool",
             "description": "Conti Instance instanceOf Conti.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+            "cardinality": "AttackToolInstance 0..* — 1 AttackTool",
             "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ],
         "incomingRelations": [
@@ -3318,11 +3990,12 @@ const caseData = {
             "sourceMetamodelEntity": "ThreatStep",
             "targetMetamodelEntity": "AttackToolInstance",
             "description": "TS5: Ransomware Execution employs Conti Instance.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "0..*",
-            "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
+            "cardinality": "ThreatStep 0..* — 0..* AttackToolInstance",
             "metamodelRelationship": "ThreatStep employs AttackToolInstance",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
@@ -3364,17 +4037,338 @@ const caseData = {
             "sourceMetamodelEntity": "AttackToolInstance",
             "targetMetamodelEntity": "AttackTool",
             "description": "Conti Instance instanceOf Conti.",
-            "sourceCardinality": "1..*",
+            "sourceCardinality": "0..*",
             "targetCardinality": "1",
-            "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+            "cardinality": "AttackToolInstance 0..* — 1 AttackTool",
             "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
-            "matchedMetamodelRelationship": true
+            "matchedMetamodelRelationship": true,
+            "inferred": false
           }
         ]
       },
       "position": {
         "x": 2571.1,
         "y": -171.7
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-sec",
+        "name": "Undisclosed sector",
+        "label": "Undisclosed sector",
+        "metamodelEntity": "Sector",
+        "description": "Undisclosed sector is an instance of the Sector entity. Economic sector in which the organization operates (e.g., defense, finance). Matched against the sectors on which a campaign focuses to assess campaign relevance (determinant D1).",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "possibleSourcesOfInformation": [
+          "NACE, NAICS, or SIC taxonomies",
+          "Sector reports",
+          "Regulatory guidance",
+          "CTI reports about sector targeting",
+          "ISAC or CERT advisories"
+        ],
+        "attributes": [],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "cs2-org-operatesIn-sec",
+            "label": "operatesIn",
+            "name": "operatesIn",
+            "kind": "relationship",
+            "source": "cs2-org",
+            "target": "cs2-sec",
+            "sourceLabel": "CS2Org",
+            "targetLabel": "Undisclosed sector",
+            "sourceMetamodelEntity": "Organization",
+            "targetMetamodelEntity": "Sector",
+            "description": "CS2Org operatesIn Undisclosed sector.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Organization 0..* — 1..* Sector",
+            "metamodelRelationship": "Organization operatesIn Sector",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          }
+        ]
+      },
+      "position": {
+        "x": 1626,
+        "y": -902
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-ctry",
+        "name": "Undisclosed country",
+        "label": "Undisclosed country",
+        "metamodelEntity": "HomeCountry",
+        "description": "Undisclosed country is an instance of the HomeCountry entity. Country in which the organization is based (e.g., the UK). Matched against the countries on which a campaign focuses to assess campaign relevance.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "organization",
+        "submetamodelLabel": "Organization",
+        "possibleSourcesOfInformation": [
+          "ISO 3166 country codes",
+          "Official institutional sources. The basedIn relation of the organization is instance-specific and can be derived from official company records and regulatory filings"
+        ],
+        "attributes": [],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "cs2-org-basedIn-ctry",
+            "label": "basedIn",
+            "name": "basedIn",
+            "kind": "relationship",
+            "source": "cs2-org",
+            "target": "cs2-ctry",
+            "sourceLabel": "CS2Org",
+            "targetLabel": "Undisclosed country",
+            "sourceMetamodelEntity": "Organization",
+            "targetMetamodelEntity": "HomeCountry",
+            "description": "CS2Org basedIn Undisclosed country.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Organization 0..* — 1..* HomeCountry",
+            "metamodelRelationship": "Organization basedIn HomeCountry",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          }
+        ]
+      },
+      "position": {
+        "x": 1721,
+        "y": -1018
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-ut",
+        "name": "Employee",
+        "label": "Employee",
+        "metamodelEntity": "UserType",
+        "description": "Employee is an instance of the UserType entity. Generic category of user, such as employee, contractor, or administrator.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "IAM role catalogue",
+          "HR job-family definitions",
+          "RBAC or ABAC models",
+          "Privileged access policy",
+          "Access-control standards"
+        ],
+        "attributes": [],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "cs2-u1-hasUserType-ut",
+            "label": "hasUserType",
+            "name": "hasUserType",
+            "kind": "relationship",
+            "source": "cs2-u1",
+            "target": "cs2-ut",
+            "sourceLabel": "U1: Employee 1",
+            "targetLabel": "Employee",
+            "sourceMetamodelEntity": "User",
+            "targetMetamodelEntity": "UserType",
+            "description": "U1: Employee 1 hasUserType Employee.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "User 0..* — 1 UserType",
+            "metamodelRelationship": "User hasUserType UserType",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          }
+        ]
+      },
+      "position": {
+        "x": 907,
+        "y": -581
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-smba",
+        "name": "SMB server",
+        "label": "SMB server",
+        "metamodelEntity": "Application",
+        "description": "SMB server is an instance of the Application entity. Generic application product (e.g., Thunderbird, JBoss, SharePoint, Salesforce).",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "Application portfolio catalogue",
+          "Vendor documentation",
+          "Software catalogues",
+          "Product documentation",
+          "Application classification taxonomies"
+        ],
+        "attributes": [],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "cs2-smb-instanceOf-smba",
+            "label": "instanceOf",
+            "name": "instanceOf",
+            "kind": "relationship",
+            "source": "cs2-smb",
+            "target": "cs2-smba",
+            "sourceLabel": "SMB Service",
+            "targetLabel": "SMB server",
+            "sourceMetamodelEntity": "ApplicationInstance",
+            "targetMetamodelEntity": "Application",
+            "description": "SMB Service instanceOf SMB server.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "ApplicationInstance 0..* — 1 Application",
+            "metamodelRelationship": "ApplicationInstance instanceOf Application",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          }
+        ]
+      },
+      "position": {
+        "x": 2201,
+        "y": -298
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-mbox",
+        "name": "U1 mailbox",
+        "label": "U1 mailbox",
+        "metamodelEntity": "Data",
+        "description": "U1 mailbox is an instance of the Data entity. Digital content stored, processed, or transmitted within the infrastructure, e.g., emails, documents, or database records, classified by a data type (DataType).",
+        "informationClass": "instance-specific",
+        "informationClassLabel": "Instance specific",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "Data catalogue",
+          "DLP or classification tools",
+          "Document repositories",
+          "Email systems",
+          "Database inventories",
+          "Business owner interviews"
+        ],
+        "attributes": [],
+        "outgoingRelations": [
+          {
+            "id": "cs2-mbox-hasDataType-dt",
+            "label": "hasDataType",
+            "name": "hasDataType",
+            "kind": "relationship",
+            "source": "cs2-mbox",
+            "target": "cs2-dt",
+            "sourceLabel": "U1 mailbox",
+            "targetLabel": "Email",
+            "sourceMetamodelEntity": "Data",
+            "targetMetamodelEntity": "DataType",
+            "description": "U1 mailbox hasDataType Email.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "Data 0..* — 1 DataType",
+            "metamodelRelationship": "Data hasDataType DataType",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          }
+        ],
+        "incomingRelations": [
+          {
+            "id": "cs2-acc-grantsAccessTo-mbox",
+            "label": "grantsAccessTo",
+            "name": "grantsAccessTo",
+            "kind": "relationship",
+            "source": "cs2-acc",
+            "target": "cs2-mbox",
+            "sourceLabel": "U1 email account",
+            "targetLabel": "U1 mailbox",
+            "sourceMetamodelEntity": "Account",
+            "targetMetamodelEntity": "Data",
+            "description": "U1 email account grantsAccessTo U1 mailbox. Privilege level: User.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Account 0..* — 1..* Resource",
+            "metamodelRelationship": "Account grantsAccessTo Resource",
+            "matchedMetamodelRelationship": true,
+            "inferred": false,
+            "associationClass": "cs2-pl-user"
+          },
+          {
+            "id": "cs2-n1-hostsResource-mbox",
+            "label": "hostsResource",
+            "name": "hostsResource",
+            "kind": "relationship",
+            "source": "cs2-n1",
+            "target": "cs2-mbox",
+            "sourceLabel": "N1: Workstation",
+            "targetLabel": "U1 mailbox",
+            "sourceMetamodelEntity": "Node",
+            "targetMetamodelEntity": "Data",
+            "description": "N1: Workstation hostsResource U1 mailbox.",
+            "sourceCardinality": "1..*",
+            "targetCardinality": "1..*",
+            "cardinality": "Node 1..* — 1..* Resource",
+            "metamodelRelationship": "Node hostsResource Resource",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          }
+        ]
+      },
+      "position": {
+        "x": 958,
+        "y": -447
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-dt",
+        "name": "Email",
+        "label": "Email",
+        "metamodelEntity": "DataType",
+        "description": "Email is an instance of the DataType entity. Generic classification of data, such as credentials or personal data.",
+        "informationClass": "generic-a-priori",
+        "informationClassLabel": "Generic a priori",
+        "submetamodel": "infrastructure",
+        "submetamodelLabel": "Infrastructure",
+        "possibleSourcesOfInformation": [
+          "Data classification policy",
+          "Information governance catalogue",
+          "DLP classification rules",
+          "Data dictionary",
+          "Business glossary"
+        ],
+        "attributes": [],
+        "outgoingRelations": [],
+        "incomingRelations": [
+          {
+            "id": "cs2-mbox-hasDataType-dt",
+            "label": "hasDataType",
+            "name": "hasDataType",
+            "kind": "relationship",
+            "source": "cs2-mbox",
+            "target": "cs2-dt",
+            "sourceLabel": "U1 mailbox",
+            "targetLabel": "Email",
+            "sourceMetamodelEntity": "Data",
+            "targetMetamodelEntity": "DataType",
+            "description": "U1 mailbox hasDataType Email.",
+            "sourceCardinality": "0..*",
+            "targetCardinality": "1",
+            "cardinality": "Data 0..* — 1 DataType",
+            "metamodelRelationship": "Data hasDataType DataType",
+            "matchedMetamodelRelationship": true,
+            "inferred": false
+          }
+        ]
+      },
+      "position": {
+        "x": 1200,
+        "y": -218
       }
     }
   ],
@@ -3396,7 +4390,260 @@ const caseData = {
         "targetCardinality": "1..*",
         "cardinality": "Organization 1 — 1..* BusinessRequirement",
         "metamodelRelationship": "Organization hasBusinessRequirement BusinessRequirement",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-br-drivesSecurityRequirement-asr1",
+        "label": "drivesSecurityRequirement",
+        "name": "drivesSecurityRequirement",
+        "kind": "relationship",
+        "source": "cs2-br",
+        "target": "cs2-asr1",
+        "sourceLabel": "BR1: Organization data must be protected",
+        "targetLabel": "ASR1: Confidentiality of client data",
+        "sourceMetamodelEntity": "BusinessRequirement",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR1: Confidentiality of client data.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+        "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-br-drivesSecurityRequirement-asr2",
+        "label": "drivesSecurityRequirement",
+        "name": "drivesSecurityRequirement",
+        "kind": "relationship",
+        "source": "cs2-br",
+        "target": "cs2-asr2",
+        "sourceLabel": "BR1: Organization data must be protected",
+        "targetLabel": "ASR2: Integrity of client data",
+        "sourceMetamodelEntity": "BusinessRequirement",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR2: Integrity of client data.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+        "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-br-drivesSecurityRequirement-asr3",
+        "label": "drivesSecurityRequirement",
+        "name": "drivesSecurityRequirement",
+        "kind": "relationship",
+        "source": "cs2-br",
+        "target": "cs2-asr3",
+        "sourceLabel": "BR1: Organization data must be protected",
+        "targetLabel": "ASR3: Confidentiality of employees data",
+        "sourceMetamodelEntity": "BusinessRequirement",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR3: Confidentiality of employees data.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+        "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-br-drivesSecurityRequirement-asr4",
+        "label": "drivesSecurityRequirement",
+        "name": "drivesSecurityRequirement",
+        "kind": "relationship",
+        "source": "cs2-br",
+        "target": "cs2-asr4",
+        "sourceLabel": "BR1: Organization data must be protected",
+        "targetLabel": "ASR4: Integrity of employees data",
+        "sourceMetamodelEntity": "BusinessRequirement",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR4: Integrity of employees data.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
+        "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-asr1-implementationOf-conf",
+        "label": "implementationOf",
+        "name": "implementationOf",
+        "kind": "relationship",
+        "source": "cs2-asr1",
+        "target": "cs2-conf",
+        "sourceLabel": "ASR1: Confidentiality of client data",
+        "targetLabel": "Confidentiality",
+        "sourceMetamodelEntity": "AssetSecurityRequirement",
+        "targetMetamodelEntity": "SecurityRequirement",
+        "description": "ASR1: Confidentiality of client data implementationOf Confidentiality.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1",
+        "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+        "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-asr2-implementationOf-integ",
+        "label": "implementationOf",
+        "name": "implementationOf",
+        "kind": "relationship",
+        "source": "cs2-asr2",
+        "target": "cs2-integ",
+        "sourceLabel": "ASR2: Integrity of client data",
+        "targetLabel": "Integrity",
+        "sourceMetamodelEntity": "AssetSecurityRequirement",
+        "targetMetamodelEntity": "SecurityRequirement",
+        "description": "ASR2: Integrity of client data implementationOf Integrity.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1",
+        "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+        "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-asr3-implementationOf-conf",
+        "label": "implementationOf",
+        "name": "implementationOf",
+        "kind": "relationship",
+        "source": "cs2-asr3",
+        "target": "cs2-conf",
+        "sourceLabel": "ASR3: Confidentiality of employees data",
+        "targetLabel": "Confidentiality",
+        "sourceMetamodelEntity": "AssetSecurityRequirement",
+        "targetMetamodelEntity": "SecurityRequirement",
+        "description": "ASR3: Confidentiality of employees data implementationOf Confidentiality.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1",
+        "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+        "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-asr4-implementationOf-integ",
+        "label": "implementationOf",
+        "name": "implementationOf",
+        "kind": "relationship",
+        "source": "cs2-asr4",
+        "target": "cs2-integ",
+        "sourceLabel": "ASR4: Integrity of employees data",
+        "targetLabel": "Integrity",
+        "sourceMetamodelEntity": "AssetSecurityRequirement",
+        "targetMetamodelEntity": "SecurityRequirement",
+        "description": "ASR4: Integrity of employees data implementationOf Integrity.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1",
+        "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
+        "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-cdata-hasSecurityRequirement-asr1",
+        "label": "hasSecurityRequirement",
+        "name": "hasSecurityRequirement",
+        "kind": "relationship",
+        "source": "cs2-cdata",
+        "target": "cs2-asr1",
+        "sourceLabel": "Client Data",
+        "targetLabel": "ASR1: Confidentiality of client data",
+        "sourceMetamodelEntity": "Asset",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "Client Data hasSecurityRequirement ASR1: Confidentiality of client data.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
+        "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-cdata-hasSecurityRequirement-asr2",
+        "label": "hasSecurityRequirement",
+        "name": "hasSecurityRequirement",
+        "kind": "relationship",
+        "source": "cs2-cdata",
+        "target": "cs2-asr2",
+        "sourceLabel": "Client Data",
+        "targetLabel": "ASR2: Integrity of client data",
+        "sourceMetamodelEntity": "Asset",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "Client Data hasSecurityRequirement ASR2: Integrity of client data.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
+        "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-edata-hasSecurityRequirement-asr3",
+        "label": "hasSecurityRequirement",
+        "name": "hasSecurityRequirement",
+        "kind": "relationship",
+        "source": "cs2-edata",
+        "target": "cs2-asr3",
+        "sourceLabel": "Employees Data",
+        "targetLabel": "ASR3: Confidentiality of employees data",
+        "sourceMetamodelEntity": "Asset",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "Employees Data hasSecurityRequirement ASR3: Confidentiality of employees data.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
+        "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-edata-hasSecurityRequirement-asr4",
+        "label": "hasSecurityRequirement",
+        "name": "hasSecurityRequirement",
+        "kind": "relationship",
+        "source": "cs2-edata",
+        "target": "cs2-asr4",
+        "sourceLabel": "Employees Data",
+        "targetLabel": "ASR4: Integrity of employees data",
+        "sourceMetamodelEntity": "Asset",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "Employees Data hasSecurityRequirement ASR4: Integrity of employees data.",
+        "sourceCardinality": "1",
+        "targetCardinality": "1..*",
+        "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
+        "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -3416,107 +4663,8 @@ const caseData = {
         "targetCardinality": "1..*",
         "cardinality": "Organization 1 — 1..* Infrastructure",
         "metamodelRelationship": "Organization manages Infrastructure",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-br-drivesSecurityRequirement-asr1",
-        "label": "drivesSecurityRequirement",
-        "name": "drivesSecurityRequirement",
-        "kind": "relationship",
-        "source": "cs2-br",
-        "target": "cs2-asr1",
-        "sourceLabel": "BR1: Organization data must be protected",
-        "targetLabel": "ASR1: Confidentiality of data",
-        "sourceMetamodelEntity": "BusinessRequirement",
-        "targetMetamodelEntity": "AssetSecurityRequirement",
-        "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR1: Confidentiality of data.",
-        "sourceCardinality": "1",
-        "targetCardinality": "1..*",
-        "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
-        "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-br-drivesSecurityRequirement-asr2",
-        "label": "drivesSecurityRequirement",
-        "name": "drivesSecurityRequirement",
-        "kind": "relationship",
-        "source": "cs2-br",
-        "target": "cs2-asr2",
-        "sourceLabel": "BR1: Organization data must be protected",
-        "targetLabel": "ASR2: Integrity of data",
-        "sourceMetamodelEntity": "BusinessRequirement",
-        "targetMetamodelEntity": "AssetSecurityRequirement",
-        "description": "BR1: Organization data must be protected drivesSecurityRequirement ASR2: Integrity of data.",
-        "sourceCardinality": "1",
-        "targetCardinality": "1..*",
-        "cardinality": "BusinessRequirement 1 — 1..* AssetSecurityRequirement",
-        "metamodelRelationship": "BusinessRequirement drivesSecurityRequirement AssetSecurityRequirement",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-asr1-implementationOf-conf",
-        "label": "implementationOf",
-        "name": "implementationOf",
-        "kind": "relationship",
-        "source": "cs2-asr1",
-        "target": "cs2-conf",
-        "sourceLabel": "ASR1: Confidentiality of data",
-        "targetLabel": "Confidentiality",
-        "sourceMetamodelEntity": "AssetSecurityRequirement",
-        "targetMetamodelEntity": "SecurityRequirement",
-        "description": "ASR1: Confidentiality of data implementationOf Confidentiality.",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "1",
-        "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
-        "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-asr2-implementationOf-integ",
-        "label": "implementationOf",
-        "name": "implementationOf",
-        "kind": "relationship",
-        "source": "cs2-asr2",
-        "target": "cs2-integ",
-        "sourceLabel": "ASR2: Integrity of data",
-        "targetLabel": "Integrity",
-        "sourceMetamodelEntity": "AssetSecurityRequirement",
-        "targetMetamodelEntity": "SecurityRequirement",
-        "description": "ASR2: Integrity of data implementationOf Integrity.",
-        "sourceCardinality": "0..*",
-        "targetCardinality": "1",
-        "cardinality": "AssetSecurityRequirement 0..* — 1 SecurityRequirement",
-        "metamodelRelationship": "AssetSecurityRequirement implementationOf SecurityRequirement",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-infra-usedBy-u1",
-        "label": "usedBy",
-        "name": "usedBy",
-        "kind": "relationship",
-        "source": "cs2-infra",
-        "target": "cs2-u1",
-        "sourceLabel": "Main-Infra",
-        "targetLabel": "U1: Employee 1",
-        "sourceMetamodelEntity": "Infrastructure",
-        "targetMetamodelEntity": "User",
-        "description": "Main-Infra usedBy U1: Employee 1.",
-        "sourceCardinality": "1",
-        "targetCardinality": "1..*",
-        "cardinality": "Infrastructure 1 — 1..* User",
-        "metamodelRelationship": "Infrastructure usedBy User",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -3536,7 +4684,8 @@ const caseData = {
         "targetCardinality": "1..*",
         "cardinality": "Infrastructure 1 — 1..* Node",
         "metamodelRelationship": "Infrastructure madeBy Node",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -3556,7 +4705,72 @@ const caseData = {
         "targetCardinality": "1..*",
         "cardinality": "Infrastructure 1 — 1..* Node",
         "metamodelRelationship": "Infrastructure madeBy Node",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-infra-usedBy-u1",
+        "label": "usedBy",
+        "name": "usedBy",
+        "kind": "relationship",
+        "source": "cs2-infra",
+        "target": "cs2-u1",
+        "sourceLabel": "Main-Infra",
+        "targetLabel": "U1: Employee 1",
+        "sourceMetamodelEntity": "Infrastructure",
+        "targetMetamodelEntity": "User",
+        "description": "Main-Infra usedBy U1: Employee 1.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1..*",
+        "cardinality": "Infrastructure 1..* — 1..* User",
+        "metamodelRelationship": "Infrastructure usedBy User",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-u1-hasAccount-dacc",
+        "label": "hasAccount",
+        "name": "hasAccount",
+        "kind": "relationship",
+        "source": "cs2-u1",
+        "target": "cs2-dacc",
+        "sourceLabel": "U1: Employee 1",
+        "targetLabel": "U1 domain account",
+        "sourceMetamodelEntity": "User",
+        "targetMetamodelEntity": "Account",
+        "description": "U1: Employee 1 hasAccount U1 domain account.",
+        "sourceCardinality": "1",
+        "targetCardinality": "0..*",
+        "cardinality": "User 1 — 0..* Account",
+        "metamodelRelationship": "User hasAccount Account",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-dacc-grantsAccessTo-n1",
+        "label": "grantsAccessTo",
+        "name": "grantsAccessTo",
+        "kind": "relationship",
+        "source": "cs2-dacc",
+        "target": "cs2-n1",
+        "sourceLabel": "U1 domain account",
+        "targetLabel": "N1: Workstation",
+        "sourceMetamodelEntity": "Account",
+        "targetMetamodelEntity": "Node",
+        "description": "U1 domain account grantsAccessTo N1: Workstation. Privilege level: User.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1..*",
+        "cardinality": "Account 0..* — 1..* Node",
+        "metamodelRelationship": "Account grantsAccessTo Node",
+        "matchedMetamodelRelationship": true,
+        "inferred": false,
+        "associationClass": "cs2-pl-user"
       }
     },
     {
@@ -3576,27 +4790,8 @@ const caseData = {
         "targetCardinality": "0..*",
         "cardinality": "User 1 — 0..* Account",
         "metamodelRelationship": "User hasAccount Account",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-u1-hasAccessTo-n1",
-        "label": "hasAccessTo",
-        "name": "hasAccessTo",
-        "kind": "relationship",
-        "source": "cs2-u1",
-        "target": "cs2-n1",
-        "sourceLabel": "U1: Employee 1",
-        "targetLabel": "N1: Workstation",
-        "sourceMetamodelEntity": "User",
-        "targetMetamodelEntity": "Node",
-        "description": "U1: Employee 1 hasAccessTo N1: Workstation.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1..*",
-        "cardinality": "User 1..* — 1..* Node",
-        "metamodelRelationship": "User hasAccessTo Node",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -3616,7 +4811,8 @@ const caseData = {
         "targetCardinality": "1..*",
         "cardinality": "HumanVulnerability 0..* — 1..* User",
         "metamodelRelationship": "HumanVulnerability affects User",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -3632,71 +4828,12 @@ const caseData = {
         "sourceMetamodelEntity": "Node",
         "targetMetamodelEntity": "NodeType",
         "description": "N1: Workstation hasNodeType Desktop Computer.",
-        "sourceCardinality": "1..*",
+        "sourceCardinality": "0..*",
         "targetCardinality": "1",
-        "cardinality": "Node 1..* — 1 NodeType",
+        "cardinality": "Node 0..* — 1 NodeType",
         "metamodelRelationship": "Node hasNodeType NodeType",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-n1-isSource-cdb",
-        "label": "isSource",
-        "name": "isSource",
-        "kind": "relationship",
-        "source": "cs2-n1",
-        "target": "cs2-cdb",
-        "sourceLabel": "N1: Workstation",
-        "targetLabel": "N1 → N2 (DB) (scope: internal)",
-        "sourceMetamodelEntity": "Node",
-        "targetMetamodelEntity": "Connection",
-        "description": "N1: Workstation isSource N1 → N2 (DB) (scope: internal).",
-        "sourceCardinality": "0..1",
-        "targetCardinality": "0..*",
-        "cardinality": "Node 0..1 — 0..* Connection",
-        "metamodelRelationship": "Node isSource Connection",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-n1-isSource-csmb",
-        "label": "isSource",
-        "name": "isSource",
-        "kind": "relationship",
-        "source": "cs2-n1",
-        "target": "cs2-csmb",
-        "sourceLabel": "N1: Workstation",
-        "targetLabel": "N1 → N2 (SMB) (scope: internal)",
-        "sourceMetamodelEntity": "Node",
-        "targetMetamodelEntity": "Connection",
-        "description": "N1: Workstation isSource N1 → N2 (SMB) (scope: internal).",
-        "sourceCardinality": "0..1",
-        "targetCardinality": "0..*",
-        "cardinality": "Node 0..1 — 0..* Connection",
-        "metamodelRelationship": "Node isSource Connection",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-n1-isSource-cout",
-        "label": "isSource",
-        "name": "isSource",
-        "kind": "relationship",
-        "source": "cs2-n1",
-        "target": "cs2-cout",
-        "sourceLabel": "N1: Workstation",
-        "targetLabel": "N1 → Internet (scope: outbound)",
-        "sourceMetamodelEntity": "Node",
-        "targetMetamodelEntity": "Connection",
-        "description": "N1: Workstation isSource N1 → Internet (scope: outbound).",
-        "sourceCardinality": "0..1",
-        "targetCardinality": "0..*",
-        "cardinality": "Node 0..1 — 0..* Connection",
-        "metamodelRelationship": "Node isSource Connection",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -3712,11 +4849,33 @@ const caseData = {
         "sourceMetamodelEntity": "Node",
         "targetMetamodelEntity": "NodeType",
         "description": "N2: Database Server hasNodeType Database Server.",
-        "sourceCardinality": "1..*",
+        "sourceCardinality": "0..*",
         "targetCardinality": "1",
-        "cardinality": "Node 1..* — 1 NodeType",
+        "cardinality": "Node 0..* — 1 NodeType",
         "metamodelRelationship": "Node hasNodeType NodeType",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-n1-isSource-cdb",
+        "label": "isSource",
+        "name": "isSource",
+        "kind": "relationship",
+        "source": "cs2-n1",
+        "target": "cs2-cdb",
+        "sourceLabel": "N1: Workstation",
+        "targetLabel": "N1 -> N2 (DB)",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "Connection",
+        "description": "N1: Workstation isSource N1 -> N2 (DB).",
+        "sourceCardinality": "0..1",
+        "targetCardinality": "0..*",
+        "cardinality": "Node 0..1 — 0..* Connection",
+        "metamodelRelationship": "Node isSource Connection",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -3728,15 +4887,37 @@ const caseData = {
         "source": "cs2-n2",
         "target": "cs2-cdb",
         "sourceLabel": "N2: Database Server",
-        "targetLabel": "N1 → N2 (DB) (scope: internal)",
+        "targetLabel": "N1 -> N2 (DB)",
         "sourceMetamodelEntity": "Node",
         "targetMetamodelEntity": "Connection",
-        "description": "N2: Database Server isDestination N1 → N2 (DB) (scope: internal).",
+        "description": "N2: Database Server isDestination N1 -> N2 (DB).",
         "sourceCardinality": "0..1",
         "targetCardinality": "0..*",
         "cardinality": "Node 0..1 — 0..* Connection",
         "metamodelRelationship": "Node isDestination Connection",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-cdb-hasDestinationPort-p5432",
+        "label": "hasDestinationPort",
+        "name": "hasDestinationPort",
+        "kind": "relationship",
+        "source": "cs2-cdb",
+        "target": "cs2-p5432",
+        "sourceLabel": "N1 -> N2 (DB)",
+        "targetLabel": "5432/TCP",
+        "sourceMetamodelEntity": "Connection",
+        "targetMetamodelEntity": "Port",
+        "description": "N1 -> N2 (DB) hasDestinationPort 5432/TCP.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1",
+        "cardinality": "Connection 0..* — 1 Port",
+        "metamodelRelationship": "Connection hasDestinationPort Port",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -3752,11 +4933,33 @@ const caseData = {
         "sourceMetamodelEntity": "Node",
         "targetMetamodelEntity": "Port",
         "description": "N2: Database Server exposesPort 5432/TCP.",
-        "sourceCardinality": "1..*",
+        "sourceCardinality": "0..1",
         "targetCardinality": "0..*",
-        "cardinality": "Node 1..* — 0..* Port",
+        "cardinality": "Node 0..1 — 0..* Port",
         "metamodelRelationship": "Node exposesPort Port",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-n1-isSource-csmb",
+        "label": "isSource",
+        "name": "isSource",
+        "kind": "relationship",
+        "source": "cs2-n1",
+        "target": "cs2-csmb",
+        "sourceLabel": "N1: Workstation",
+        "targetLabel": "N1 -> N2 (SMB)",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "Connection",
+        "description": "N1: Workstation isSource N1 -> N2 (SMB).",
+        "sourceCardinality": "0..1",
+        "targetCardinality": "0..*",
+        "cardinality": "Node 0..1 — 0..* Connection",
+        "metamodelRelationship": "Node isSource Connection",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -3768,15 +4971,37 @@ const caseData = {
         "source": "cs2-n2",
         "target": "cs2-csmb",
         "sourceLabel": "N2: Database Server",
-        "targetLabel": "N1 → N2 (SMB) (scope: internal)",
+        "targetLabel": "N1 -> N2 (SMB)",
         "sourceMetamodelEntity": "Node",
         "targetMetamodelEntity": "Connection",
-        "description": "N2: Database Server isDestination N1 → N2 (SMB) (scope: internal).",
+        "description": "N2: Database Server isDestination N1 -> N2 (SMB).",
         "sourceCardinality": "0..1",
         "targetCardinality": "0..*",
         "cardinality": "Node 0..1 — 0..* Connection",
         "metamodelRelationship": "Node isDestination Connection",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-csmb-hasDestinationPort-p445",
+        "label": "hasDestinationPort",
+        "name": "hasDestinationPort",
+        "kind": "relationship",
+        "source": "cs2-csmb",
+        "target": "cs2-p445",
+        "sourceLabel": "N1 -> N2 (SMB)",
+        "targetLabel": "445/TCP",
+        "sourceMetamodelEntity": "Connection",
+        "targetMetamodelEntity": "Port",
+        "description": "N1 -> N2 (SMB) hasDestinationPort 445/TCP.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1",
+        "cardinality": "Connection 0..* — 1 Port",
+        "metamodelRelationship": "Connection hasDestinationPort Port",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -3792,111 +5017,33 @@ const caseData = {
         "sourceMetamodelEntity": "Node",
         "targetMetamodelEntity": "Port",
         "description": "N2: Database Server exposesPort 445/TCP.",
-        "sourceCardinality": "1..*",
+        "sourceCardinality": "0..1",
         "targetCardinality": "0..*",
-        "cardinality": "Node 1..* — 0..* Port",
+        "cardinality": "Node 0..1 — 0..* Port",
         "metamodelRelationship": "Node exposesPort Port",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
       "data": {
-        "id": "cs2-n2-hostsResource-smb",
-        "label": "hostsResource",
-        "name": "hostsResource",
+        "id": "cs2-n1-isSource-cout",
+        "label": "isSource",
+        "name": "isSource",
         "kind": "relationship",
-        "source": "cs2-n2",
-        "target": "cs2-smb",
-        "sourceLabel": "N2: Database Server",
-        "targetLabel": "SMB Service",
+        "source": "cs2-n1",
+        "target": "cs2-cout",
+        "sourceLabel": "N1: Workstation",
+        "targetLabel": "N1 -> Internet",
         "sourceMetamodelEntity": "Node",
-        "targetMetamodelEntity": "ApplicationInstance",
-        "description": "N2: Database Server hostsResource SMB Service.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1..*",
-        "cardinality": "Node 1..* — 1..* Resource",
-        "metamodelRelationship": "Node hostsResource Resource",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-n2-hostsResource-cdata",
-        "label": "hostsResource",
-        "name": "hostsResource",
-        "kind": "relationship",
-        "source": "cs2-n2",
-        "target": "cs2-cdata",
-        "sourceLabel": "N2: Database Server",
-        "targetLabel": "Client Data",
-        "sourceMetamodelEntity": "Node",
-        "targetMetamodelEntity": "Asset",
-        "description": "N2: Database Server hostsResource Client Data.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1..*",
-        "cardinality": "Node 1..* — 1..* Resource",
-        "metamodelRelationship": "Node hostsResource Resource",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-n2-hostsResource-edata",
-        "label": "hostsResource",
-        "name": "hostsResource",
-        "kind": "relationship",
-        "source": "cs2-n2",
-        "target": "cs2-edata",
-        "sourceLabel": "N2: Database Server",
-        "targetLabel": "Employees Data",
-        "sourceMetamodelEntity": "Node",
-        "targetMetamodelEntity": "Asset",
-        "description": "N2: Database Server hostsResource Employees Data.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1..*",
-        "cardinality": "Node 1..* — 1..* Resource",
-        "metamodelRelationship": "Node hostsResource Resource",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-cdb-hasDestinationPort-p5432",
-        "label": "hasDestinationPort",
-        "name": "hasDestinationPort",
-        "kind": "relationship",
-        "source": "cs2-cdb",
-        "target": "cs2-p5432",
-        "sourceLabel": "N1 → N2 (DB) (scope: internal)",
-        "targetLabel": "5432/TCP",
-        "sourceMetamodelEntity": "Connection",
-        "targetMetamodelEntity": "Port",
-        "description": "N1 → N2 (DB) (scope: internal) hasDestinationPort 5432/TCP.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "Connection 1..* — 1 Port",
-        "metamodelRelationship": "Connection hasDestinationPort Port",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-csmb-hasDestinationPort-p445",
-        "label": "hasDestinationPort",
-        "name": "hasDestinationPort",
-        "kind": "relationship",
-        "source": "cs2-csmb",
-        "target": "cs2-p445",
-        "sourceLabel": "N1 → N2 (SMB) (scope: internal)",
-        "targetLabel": "445/TCP",
-        "sourceMetamodelEntity": "Connection",
-        "targetMetamodelEntity": "Port",
-        "description": "N1 → N2 (SMB) (scope: internal) hasDestinationPort 445/TCP.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "Connection 1..* — 1 Port",
-        "metamodelRelationship": "Connection hasDestinationPort Port",
-        "matchedMetamodelRelationship": true
+        "targetMetamodelEntity": "Connection",
+        "description": "N1: Workstation isSource N1 -> Internet.",
+        "sourceCardinality": "0..1",
+        "targetCardinality": "0..*",
+        "cardinality": "Node 0..1 — 0..* Connection",
+        "metamodelRelationship": "Node isSource Connection",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -3907,16 +5054,59 @@ const caseData = {
         "kind": "relationship",
         "source": "cs2-cout",
         "target": "cs2-p443",
-        "sourceLabel": "N1 → Internet (scope: outbound)",
+        "sourceLabel": "N1 -> Internet",
         "targetLabel": "443/TCP",
         "sourceMetamodelEntity": "Connection",
         "targetMetamodelEntity": "Port",
-        "description": "N1 → Internet (scope: outbound) hasDestinationPort 443/TCP.",
-        "sourceCardinality": "1..*",
+        "description": "N1 -> Internet hasDestinationPort 443/TCP.",
+        "sourceCardinality": "0..*",
         "targetCardinality": "1",
-        "cardinality": "Connection 1..* — 1 Port",
+        "cardinality": "Connection 0..* — 1 Port",
         "metamodelRelationship": "Connection hasDestinationPort Port",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-n2-runsApp-smb",
+        "label": "runsApp",
+        "name": "runsApp",
+        "kind": "relationship",
+        "source": "cs2-n2",
+        "target": "cs2-smb",
+        "sourceLabel": "N2: Database Server",
+        "targetLabel": "SMB Service",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "ApplicationInstance",
+        "description": "N2: Database Server runsApp SMB Service.",
+        "sourceCardinality": "1",
+        "targetCardinality": "0..*",
+        "cardinality": "Node 1 — 0..* ApplicationInstance",
+        "metamodelRelationship": "Node runsApp ApplicationInstance",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-smb-uses-p445",
+        "label": "uses",
+        "name": "uses",
+        "kind": "relationship",
+        "source": "cs2-smb",
+        "target": "cs2-p445",
+        "sourceLabel": "SMB Service",
+        "targetLabel": "445/TCP",
+        "sourceMetamodelEntity": "ApplicationInstance",
+        "targetMetamodelEntity": "Port",
+        "description": "SMB Service uses 445/TCP.",
+        "sourceCardinality": "0..1",
+        "targetCardinality": "0..*",
+        "cardinality": "ApplicationInstance 0..1 — 0..* Port",
+        "metamodelRelationship": "ApplicationInstance uses Port",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -3936,87 +5126,50 @@ const caseData = {
         "targetCardinality": "1..*",
         "cardinality": "ConfigVulnerability 0..* — 1..* Code",
         "metamodelRelationship": "ConfigVulnerability affects Code",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
       "data": {
-        "id": "cs2-cdata-hasSecurityRequirement-asr1",
-        "label": "hasSecurityRequirement",
-        "name": "hasSecurityRequirement",
+        "id": "cs2-n2-hostsResource-cdata",
+        "label": "hostsResource",
+        "name": "hostsResource",
         "kind": "relationship",
-        "source": "cs2-cdata",
-        "target": "cs2-asr1",
-        "sourceLabel": "Client Data",
-        "targetLabel": "ASR1: Confidentiality of data",
-        "sourceMetamodelEntity": "Asset",
-        "targetMetamodelEntity": "AssetSecurityRequirement",
-        "description": "Client Data hasSecurityRequirement ASR1: Confidentiality of data.",
-        "sourceCardinality": "1",
+        "source": "cs2-n2",
+        "target": "cs2-cdata",
+        "sourceLabel": "N2: Database Server",
+        "targetLabel": "Client Data",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "Asset",
+        "description": "N2: Database Server hostsResource Client Data.",
+        "sourceCardinality": "1..*",
         "targetCardinality": "1..*",
-        "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
-        "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
-        "matchedMetamodelRelationship": true
+        "cardinality": "Node 1..* — 1..* Resource",
+        "metamodelRelationship": "Node hostsResource Resource",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
       "data": {
-        "id": "cs2-cdata-hasSecurityRequirement-asr2",
-        "label": "hasSecurityRequirement",
-        "name": "hasSecurityRequirement",
+        "id": "cs2-n2-hostsResource-edata",
+        "label": "hostsResource",
+        "name": "hostsResource",
         "kind": "relationship",
-        "source": "cs2-cdata",
-        "target": "cs2-asr2",
-        "sourceLabel": "Client Data",
-        "targetLabel": "ASR2: Integrity of data",
-        "sourceMetamodelEntity": "Asset",
-        "targetMetamodelEntity": "AssetSecurityRequirement",
-        "description": "Client Data hasSecurityRequirement ASR2: Integrity of data.",
-        "sourceCardinality": "1",
+        "source": "cs2-n2",
+        "target": "cs2-edata",
+        "sourceLabel": "N2: Database Server",
+        "targetLabel": "Employees Data",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "Asset",
+        "description": "N2: Database Server hostsResource Employees Data.",
+        "sourceCardinality": "1..*",
         "targetCardinality": "1..*",
-        "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
-        "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-edata-hasSecurityRequirement-asr1",
-        "label": "hasSecurityRequirement",
-        "name": "hasSecurityRequirement",
-        "kind": "relationship",
-        "source": "cs2-edata",
-        "target": "cs2-asr1",
-        "sourceLabel": "Employees Data",
-        "targetLabel": "ASR1: Confidentiality of data",
-        "sourceMetamodelEntity": "Asset",
-        "targetMetamodelEntity": "AssetSecurityRequirement",
-        "description": "Employees Data hasSecurityRequirement ASR1: Confidentiality of data.",
-        "sourceCardinality": "1",
-        "targetCardinality": "1..*",
-        "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
-        "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-edata-hasSecurityRequirement-asr2",
-        "label": "hasSecurityRequirement",
-        "name": "hasSecurityRequirement",
-        "kind": "relationship",
-        "source": "cs2-edata",
-        "target": "cs2-asr2",
-        "sourceLabel": "Employees Data",
-        "targetLabel": "ASR2: Integrity of data",
-        "sourceMetamodelEntity": "Asset",
-        "targetMetamodelEntity": "AssetSecurityRequirement",
-        "description": "Employees Data hasSecurityRequirement ASR2: Integrity of data.",
-        "sourceCardinality": "1",
-        "targetCardinality": "1..*",
-        "cardinality": "Asset 1 — 1..* AssetSecurityRequirement",
-        "metamodelRelationship": "Asset hasSecurityRequirement AssetSecurityRequirement",
-        "matchedMetamodelRelationship": true
+        "cardinality": "Node 1..* — 1..* Resource",
+        "metamodelRelationship": "Node hostsResource Resource",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -4033,10 +5186,11 @@ const caseData = {
         "targetMetamodelEntity": "Threat",
         "description": "Unknown initiates Ransomware Attack.",
         "sourceCardinality": "1",
-        "targetCardinality": "1..*",
-        "cardinality": "ThreatActor 1 — 1..* Threat",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatActor 1 — 0..* Threat",
         "metamodelRelationship": "ThreatActor initiates Threat",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -4052,31 +5206,12 @@ const caseData = {
         "sourceMetamodelEntity": "Threat",
         "targetMetamodelEntity": "ThreatStep",
         "description": "Ransomware Attack startsWith TS1: Phishing with Weaponized Document.",
-        "sourceCardinality": "1",
-        "targetCardinality": "1",
-        "cardinality": "Threat 1 — 1 ThreatStep",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1..*",
+        "cardinality": "Threat 0..* — 1..* ThreatStep",
         "metamodelRelationship": "Threat startsWith ThreatStep",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-ts1-exploits-hv",
-        "label": "exploits",
-        "name": "exploits",
-        "kind": "relationship",
-        "source": "cs2-ts1",
-        "target": "cs2-hv",
-        "sourceLabel": "TS1: Phishing with Weaponized Document",
-        "targetLabel": "Prone to Phishing",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "HumanVulnerability",
-        "description": "TS1: Phishing with Weaponized Document exploits Prone to Phishing.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* Vulnerability",
-        "metamodelRelationship": "ThreatStep exploits Vulnerability",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -4096,47 +5231,8 @@ const caseData = {
         "targetCardinality": "0..*",
         "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
         "metamodelRelationship": "ThreatStep followedBy ThreatStep",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-ts1-implements-t1",
-        "label": "implements",
-        "name": "implements",
-        "kind": "relationship",
-        "source": "cs2-ts1",
-        "target": "cs2-t1",
-        "sourceLabel": "TS1: Phishing with Weaponized Document",
-        "targetLabel": "T1566.001",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "TTP",
-        "description": "TS1: Phishing with Weaponized Document implements T1566.001.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP",
-        "metamodelRelationship": "ThreatStep implements TTP",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-ts1-employs-wdi",
-        "label": "employs",
-        "name": "employs",
-        "kind": "relationship",
-        "source": "cs2-ts1",
-        "target": "cs2-wdi",
-        "sourceLabel": "TS1: Phishing with Weaponized Document",
-        "targetLabel": "Weaponized Document",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "AttackToolInstance",
-        "description": "TS1: Phishing with Weaponized Document employs Weaponized Document.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-        "metamodelRelationship": "ThreatStep employs AttackToolInstance",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -4156,47 +5252,8 @@ const caseData = {
         "targetCardinality": "0..*",
         "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
         "metamodelRelationship": "ThreatStep followedBy ThreatStep",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-ts2-implements-t2",
-        "label": "implements",
-        "name": "implements",
-        "kind": "relationship",
-        "source": "cs2-ts2",
-        "target": "cs2-t2",
-        "sourceLabel": "TS2: BazarLoader Execution",
-        "targetLabel": "T1105",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "TTP",
-        "description": "TS2: BazarLoader Execution implements T1105.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP",
-        "metamodelRelationship": "ThreatStep implements TTP",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-ts2-employs-bli",
-        "label": "employs",
-        "name": "employs",
-        "kind": "relationship",
-        "source": "cs2-ts2",
-        "target": "cs2-bli",
-        "sourceLabel": "TS2: BazarLoader Execution",
-        "targetLabel": "BazarLoader Instance",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "AttackToolInstance",
-        "description": "TS2: BazarLoader Execution employs BazarLoader Instance.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-        "metamodelRelationship": "ThreatStep employs AttackToolInstance",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -4216,47 +5273,8 @@ const caseData = {
         "targetCardinality": "0..*",
         "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
         "metamodelRelationship": "ThreatStep followedBy ThreatStep",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-ts3-implements-t3",
-        "label": "implements",
-        "name": "implements",
-        "kind": "relationship",
-        "source": "cs2-ts3",
-        "target": "cs2-t3",
-        "sourceLabel": "TS3: Infrastructure Discovery",
-        "targetLabel": "T1018",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "TTP",
-        "description": "TS3: Infrastructure Discovery implements T1018.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP",
-        "metamodelRelationship": "ThreatStep implements TTP",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-ts4-exploits-cv",
-        "label": "exploits",
-        "name": "exploits",
-        "kind": "relationship",
-        "source": "cs2-ts4",
-        "target": "cs2-cv",
-        "sourceLabel": "TS4: Lateral Movement via Admin Shares",
-        "targetLabel": "Admin shares exposed",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "ConfigVulnerability",
-        "description": "TS4: Lateral Movement via Admin Shares exploits Admin shares exposed.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* Vulnerability",
-        "metamodelRelationship": "ThreatStep exploits Vulnerability",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -4276,7 +5294,71 @@ const caseData = {
         "targetCardinality": "0..*",
         "cardinality": "ThreatStep 0..* — 0..* ThreatStep",
         "metamodelRelationship": "ThreatStep followedBy ThreatStep",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-ts1-implements-t1",
+        "label": "implements",
+        "name": "implements",
+        "kind": "relationship",
+        "source": "cs2-ts1",
+        "target": "cs2-t1",
+        "sourceLabel": "TS1: Phishing with Weaponized Document",
+        "targetLabel": "T1566.001",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "TTP",
+        "description": "TS1: Phishing with Weaponized Document implements T1566.001.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1",
+        "cardinality": "ThreatStep 0..* — 1 TTP",
+        "metamodelRelationship": "ThreatStep implements TTP",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-ts2-implements-t2",
+        "label": "implements",
+        "name": "implements",
+        "kind": "relationship",
+        "source": "cs2-ts2",
+        "target": "cs2-t2",
+        "sourceLabel": "TS2: BazarLoader Execution",
+        "targetLabel": "T1105",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "TTP",
+        "description": "TS2: BazarLoader Execution implements T1105.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1",
+        "cardinality": "ThreatStep 0..* — 1 TTP",
+        "metamodelRelationship": "ThreatStep implements TTP",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-ts3-implements-t3",
+        "label": "implements",
+        "name": "implements",
+        "kind": "relationship",
+        "source": "cs2-ts3",
+        "target": "cs2-t3",
+        "sourceLabel": "TS3: Infrastructure Discovery",
+        "targetLabel": "T1018",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "TTP",
+        "description": "TS3: Infrastructure Discovery implements T1018.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1",
+        "cardinality": "ThreatStep 0..* — 1 TTP",
+        "metamodelRelationship": "ThreatStep implements TTP",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -4292,71 +5374,12 @@ const caseData = {
         "sourceMetamodelEntity": "ThreatStep",
         "targetMetamodelEntity": "TTP",
         "description": "TS4: Lateral Movement via Admin Shares implements T1021.002.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP",
-        "metamodelRelationship": "ThreatStep implements TTP",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-ts5-compromises-asr2",
-        "label": "compromises",
-        "name": "compromises",
-        "kind": "relationship",
-        "source": "cs2-ts5",
-        "target": "cs2-asr2",
-        "sourceLabel": "TS5: Ransomware Execution",
-        "targetLabel": "ASR2: Integrity of data",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "AssetSecurityRequirement",
-        "description": "TS5: Ransomware Execution compromises ASR2: Integrity of data.",
         "sourceCardinality": "0..*",
-        "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
-        "metamodelRelationship": "ThreatStep compromises AssetSecurityRequirement",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-ts5-targetsResource-cdata",
-        "label": "targetsResource",
-        "name": "targetsResource",
-        "kind": "relationship",
-        "source": "cs2-ts5",
-        "target": "cs2-cdata",
-        "sourceLabel": "TS5: Ransomware Execution",
-        "targetLabel": "Client Data",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "Asset",
-        "description": "TS5: Ransomware Execution targetsResource Client Data.",
-        "sourceCardinality": "1",
-        "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1 — 0..* Resource",
-        "metamodelRelationship": "ThreatStep targetsResource Resource",
-        "matchedMetamodelRelationship": true
-      }
-    },
-    {
-      "data": {
-        "id": "cs2-ts5-targetsResource-edata",
-        "label": "targetsResource",
-        "name": "targetsResource",
-        "kind": "relationship",
-        "source": "cs2-ts5",
-        "target": "cs2-edata",
-        "sourceLabel": "TS5: Ransomware Execution",
-        "targetLabel": "Employees Data",
-        "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "Asset",
-        "description": "TS5: Ransomware Execution targetsResource Employees Data.",
-        "sourceCardinality": "1",
-        "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1 — 0..* Resource",
-        "metamodelRelationship": "ThreatStep targetsResource Resource",
-        "matchedMetamodelRelationship": true
+        "targetCardinality": "1",
+        "cardinality": "ThreatStep 0..* — 1 TTP",
+        "metamodelRelationship": "ThreatStep implements TTP",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -4372,31 +5395,33 @@ const caseData = {
         "sourceMetamodelEntity": "ThreatStep",
         "targetMetamodelEntity": "TTP",
         "description": "TS5: Ransomware Execution implements T1486.",
-        "sourceCardinality": "1..*",
+        "sourceCardinality": "0..*",
         "targetCardinality": "1",
-        "cardinality": "ThreatStep 1..* — 1 TTP",
+        "cardinality": "ThreatStep 0..* — 1 TTP",
         "metamodelRelationship": "ThreatStep implements TTP",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
       "data": {
-        "id": "cs2-ts5-employs-cti",
-        "label": "employs",
-        "name": "employs",
+        "id": "cs2-ts1-exploits-hv",
+        "label": "exploits",
+        "name": "exploits",
         "kind": "relationship",
-        "source": "cs2-ts5",
-        "target": "cs2-cti",
-        "sourceLabel": "TS5: Ransomware Execution",
-        "targetLabel": "Conti Instance",
+        "source": "cs2-ts1",
+        "target": "cs2-hv",
+        "sourceLabel": "TS1: Phishing with Weaponized Document",
+        "targetLabel": "Prone to Phishing",
         "sourceMetamodelEntity": "ThreatStep",
-        "targetMetamodelEntity": "AttackToolInstance",
-        "description": "TS5: Ransomware Execution employs Conti Instance.",
-        "sourceCardinality": "1..*",
+        "targetMetamodelEntity": "HumanVulnerability",
+        "description": "TS1: Phishing with Weaponized Document exploits Prone to Phishing. Inferred from the match of the feasible step.",
+        "sourceCardinality": "0..*",
         "targetCardinality": "0..*",
-        "cardinality": "ThreatStep 1..* — 0..* AttackToolInstance",
-        "metamodelRelationship": "ThreatStep employs AttackToolInstance",
-        "matchedMetamodelRelationship": true
+        "cardinality": "ThreatStep 0..* — 0..* Vulnerability",
+        "metamodelRelationship": "ThreatStep exploits Vulnerability",
+        "matchedMetamodelRelationship": true,
+        "inferred": true
       }
     },
     {
@@ -4412,31 +5437,33 @@ const caseData = {
         "sourceMetamodelEntity": "TTP",
         "targetMetamodelEntity": "HumanVulnerability",
         "description": "T1566.001 exploitsVulnerability Prone to Phishing.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "0..1",
-        "cardinality": "TTP 1..* — 0..1 Vulnerability",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "TTP 0..* — 0..* Vulnerability",
         "metamodelRelationship": "TTP exploitsVulnerability Vulnerability",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
       "data": {
-        "id": "cs2-t5-violates-integ",
-        "label": "violates",
-        "name": "violates",
+        "id": "cs2-ts1-employs-wdi",
+        "label": "employs",
+        "name": "employs",
         "kind": "relationship",
-        "source": "cs2-t5",
-        "target": "cs2-integ",
-        "sourceLabel": "T1486",
-        "targetLabel": "Integrity",
-        "sourceMetamodelEntity": "TTP",
-        "targetMetamodelEntity": "SecurityRequirement",
-        "description": "T1486 violates Integrity.",
-        "sourceCardinality": "1..*",
-        "targetCardinality": "1",
-        "cardinality": "TTP 1..* — 1 SecurityRequirement",
-        "metamodelRelationship": "TTP violates SecurityRequirement",
-        "matchedMetamodelRelationship": true
+        "source": "cs2-ts1",
+        "target": "cs2-wdi",
+        "sourceLabel": "TS1: Phishing with Weaponized Document",
+        "targetLabel": "Weaponized Document",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "AttackToolInstance",
+        "description": "TS1: Phishing with Weaponized Document employs Weaponized Document.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 0..* — 0..* AttackToolInstance",
+        "metamodelRelationship": "ThreatStep employs AttackToolInstance",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -4452,11 +5479,12 @@ const caseData = {
         "sourceMetamodelEntity": "AttackToolInstance",
         "targetMetamodelEntity": "AttackTool",
         "description": "Weaponized Document instanceOf Office Document.",
-        "sourceCardinality": "1..*",
+        "sourceCardinality": "0..*",
         "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+        "cardinality": "AttackToolInstance 0..* — 1 AttackTool",
         "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -4476,7 +5504,29 @@ const caseData = {
         "targetCardinality": "0..*",
         "cardinality": "AttackToolInstance 0..* — 0..* AttackToolInstance",
         "metamodelRelationship": "AttackToolInstance deploys AttackToolInstance",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-ts2-employs-bli",
+        "label": "employs",
+        "name": "employs",
+        "kind": "relationship",
+        "source": "cs2-ts2",
+        "target": "cs2-bli",
+        "sourceLabel": "TS2: BazarLoader Execution",
+        "targetLabel": "BazarLoader Instance",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "AttackToolInstance",
+        "description": "TS2: BazarLoader Execution employs BazarLoader Instance.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 0..* — 0..* AttackToolInstance",
+        "metamodelRelationship": "ThreatStep employs AttackToolInstance",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -4492,11 +5542,54 @@ const caseData = {
         "sourceMetamodelEntity": "AttackToolInstance",
         "targetMetamodelEntity": "AttackTool",
         "description": "BazarLoader Instance instanceOf BazarLoader.",
-        "sourceCardinality": "1..*",
+        "sourceCardinality": "0..*",
         "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+        "cardinality": "AttackToolInstance 0..* — 1 AttackTool",
         "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-ts4-exploits-cv",
+        "label": "exploits",
+        "name": "exploits",
+        "kind": "relationship",
+        "source": "cs2-ts4",
+        "target": "cs2-cv",
+        "sourceLabel": "TS4: Lateral Movement via Admin Shares",
+        "targetLabel": "Admin shares exposed",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "ConfigVulnerability",
+        "description": "TS4: Lateral Movement via Admin Shares exploits Admin shares exposed. Inferred from the match of the feasible step.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 0..* — 0..* Vulnerability",
+        "metamodelRelationship": "ThreatStep exploits Vulnerability",
+        "matchedMetamodelRelationship": true,
+        "inferred": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-ts5-employs-cti",
+        "label": "employs",
+        "name": "employs",
+        "kind": "relationship",
+        "source": "cs2-ts5",
+        "target": "cs2-cti",
+        "sourceLabel": "TS5: Ransomware Execution",
+        "targetLabel": "Conti Instance",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "AttackToolInstance",
+        "description": "TS5: Ransomware Execution employs Conti Instance.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 0..* — 0..* AttackToolInstance",
+        "metamodelRelationship": "ThreatStep employs AttackToolInstance",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     },
     {
@@ -4512,11 +5605,286 @@ const caseData = {
         "sourceMetamodelEntity": "AttackToolInstance",
         "targetMetamodelEntity": "AttackTool",
         "description": "Conti Instance instanceOf Conti.",
-        "sourceCardinality": "1..*",
+        "sourceCardinality": "0..*",
         "targetCardinality": "1",
-        "cardinality": "AttackToolInstance 1..* — 1 AttackTool",
+        "cardinality": "AttackToolInstance 0..* — 1 AttackTool",
         "metamodelRelationship": "AttackToolInstance instanceOf AttackTool",
-        "matchedMetamodelRelationship": true
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-ts5-targetsResource-cdata",
+        "label": "targetsResource",
+        "name": "targetsResource",
+        "kind": "relationship",
+        "source": "cs2-ts5",
+        "target": "cs2-cdata",
+        "sourceLabel": "TS5: Ransomware Execution",
+        "targetLabel": "Client Data",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "Asset",
+        "description": "TS5: Ransomware Execution targetsResource Client Data. Inferred from the match of the feasible step.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 0..* — 0..* Resource",
+        "metamodelRelationship": "ThreatStep targetsResource Resource",
+        "matchedMetamodelRelationship": true,
+        "inferred": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-ts5-targetsResource-edata",
+        "label": "targetsResource",
+        "name": "targetsResource",
+        "kind": "relationship",
+        "source": "cs2-ts5",
+        "target": "cs2-edata",
+        "sourceLabel": "TS5: Ransomware Execution",
+        "targetLabel": "Employees Data",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "Asset",
+        "description": "TS5: Ransomware Execution targetsResource Employees Data. Inferred from the match of the feasible step.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 0..* — 0..* Resource",
+        "metamodelRelationship": "ThreatStep targetsResource Resource",
+        "matchedMetamodelRelationship": true,
+        "inferred": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-ts5-compromises-asr2",
+        "label": "compromises",
+        "name": "compromises",
+        "kind": "relationship",
+        "source": "cs2-ts5",
+        "target": "cs2-asr2",
+        "sourceLabel": "TS5: Ransomware Execution",
+        "targetLabel": "ASR2: Integrity of client data",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "TS5: Ransomware Execution compromises ASR2: Integrity of client data. Inferred from the match of the feasible step.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
+        "metamodelRelationship": "ThreatStep compromises AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true,
+        "inferred": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-ts5-compromises-asr4",
+        "label": "compromises",
+        "name": "compromises",
+        "kind": "relationship",
+        "source": "cs2-ts5",
+        "target": "cs2-asr4",
+        "sourceLabel": "TS5: Ransomware Execution",
+        "targetLabel": "ASR4: Integrity of employees data",
+        "sourceMetamodelEntity": "ThreatStep",
+        "targetMetamodelEntity": "AssetSecurityRequirement",
+        "description": "TS5: Ransomware Execution compromises ASR4: Integrity of employees data. Inferred from the match of the feasible step.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "ThreatStep 0..* — 0..* AssetSecurityRequirement",
+        "metamodelRelationship": "ThreatStep compromises AssetSecurityRequirement",
+        "matchedMetamodelRelationship": true,
+        "inferred": true
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-t5-violates-integ",
+        "label": "violates",
+        "name": "violates",
+        "kind": "relationship",
+        "source": "cs2-t5",
+        "target": "cs2-integ",
+        "sourceLabel": "T1486",
+        "targetLabel": "Integrity",
+        "sourceMetamodelEntity": "TTP",
+        "targetMetamodelEntity": "SecurityRequirement",
+        "description": "T1486 violates Integrity.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "0..*",
+        "cardinality": "TTP 0..* — 0..* SecurityRequirement",
+        "metamodelRelationship": "TTP violates SecurityRequirement",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-org-operatesIn-sec",
+        "label": "operatesIn",
+        "name": "operatesIn",
+        "kind": "relationship",
+        "source": "cs2-org",
+        "target": "cs2-sec",
+        "sourceLabel": "CS2Org",
+        "targetLabel": "Undisclosed sector",
+        "sourceMetamodelEntity": "Organization",
+        "targetMetamodelEntity": "Sector",
+        "description": "CS2Org operatesIn Undisclosed sector.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1..*",
+        "cardinality": "Organization 0..* — 1..* Sector",
+        "metamodelRelationship": "Organization operatesIn Sector",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-org-basedIn-ctry",
+        "label": "basedIn",
+        "name": "basedIn",
+        "kind": "relationship",
+        "source": "cs2-org",
+        "target": "cs2-ctry",
+        "sourceLabel": "CS2Org",
+        "targetLabel": "Undisclosed country",
+        "sourceMetamodelEntity": "Organization",
+        "targetMetamodelEntity": "HomeCountry",
+        "description": "CS2Org basedIn Undisclosed country.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1..*",
+        "cardinality": "Organization 0..* — 1..* HomeCountry",
+        "metamodelRelationship": "Organization basedIn HomeCountry",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-u1-hasUserType-ut",
+        "label": "hasUserType",
+        "name": "hasUserType",
+        "kind": "relationship",
+        "source": "cs2-u1",
+        "target": "cs2-ut",
+        "sourceLabel": "U1: Employee 1",
+        "targetLabel": "Employee",
+        "sourceMetamodelEntity": "User",
+        "targetMetamodelEntity": "UserType",
+        "description": "U1: Employee 1 hasUserType Employee.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1",
+        "cardinality": "User 0..* — 1 UserType",
+        "metamodelRelationship": "User hasUserType UserType",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-n2-hostsResource-smb",
+        "label": "hostsResource",
+        "name": "hostsResource",
+        "kind": "relationship",
+        "source": "cs2-n2",
+        "target": "cs2-smb",
+        "sourceLabel": "N2: Database Server",
+        "targetLabel": "SMB Service",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "ApplicationInstance",
+        "description": "N2: Database Server hostsResource SMB Service.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1..*",
+        "cardinality": "Node 1..* — 1..* Resource",
+        "metamodelRelationship": "Node hostsResource Resource",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-smb-instanceOf-smba",
+        "label": "instanceOf",
+        "name": "instanceOf",
+        "kind": "relationship",
+        "source": "cs2-smb",
+        "target": "cs2-smba",
+        "sourceLabel": "SMB Service",
+        "targetLabel": "SMB server",
+        "sourceMetamodelEntity": "ApplicationInstance",
+        "targetMetamodelEntity": "Application",
+        "description": "SMB Service instanceOf SMB server.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1",
+        "cardinality": "ApplicationInstance 0..* — 1 Application",
+        "metamodelRelationship": "ApplicationInstance instanceOf Application",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-acc-grantsAccessTo-mbox",
+        "label": "grantsAccessTo",
+        "name": "grantsAccessTo",
+        "kind": "relationship",
+        "source": "cs2-acc",
+        "target": "cs2-mbox",
+        "sourceLabel": "U1 email account",
+        "targetLabel": "U1 mailbox",
+        "sourceMetamodelEntity": "Account",
+        "targetMetamodelEntity": "Data",
+        "description": "U1 email account grantsAccessTo U1 mailbox. Privilege level: User.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1..*",
+        "cardinality": "Account 0..* — 1..* Resource",
+        "metamodelRelationship": "Account grantsAccessTo Resource",
+        "matchedMetamodelRelationship": true,
+        "inferred": false,
+        "associationClass": "cs2-pl-user"
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-n1-hostsResource-mbox",
+        "label": "hostsResource",
+        "name": "hostsResource",
+        "kind": "relationship",
+        "source": "cs2-n1",
+        "target": "cs2-mbox",
+        "sourceLabel": "N1: Workstation",
+        "targetLabel": "U1 mailbox",
+        "sourceMetamodelEntity": "Node",
+        "targetMetamodelEntity": "Data",
+        "description": "N1: Workstation hostsResource U1 mailbox.",
+        "sourceCardinality": "1..*",
+        "targetCardinality": "1..*",
+        "cardinality": "Node 1..* — 1..* Resource",
+        "metamodelRelationship": "Node hostsResource Resource",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
+      }
+    },
+    {
+      "data": {
+        "id": "cs2-mbox-hasDataType-dt",
+        "label": "hasDataType",
+        "name": "hasDataType",
+        "kind": "relationship",
+        "source": "cs2-mbox",
+        "target": "cs2-dt",
+        "sourceLabel": "U1 mailbox",
+        "targetLabel": "Email",
+        "sourceMetamodelEntity": "Data",
+        "targetMetamodelEntity": "DataType",
+        "description": "U1 mailbox hasDataType Email.",
+        "sourceCardinality": "0..*",
+        "targetCardinality": "1",
+        "cardinality": "Data 0..* — 1 DataType",
+        "metamodelRelationship": "Data hasDataType DataType",
+        "matchedMetamodelRelationship": true,
+        "inferred": false
       }
     }
   ]

@@ -19,7 +19,37 @@ const OUTCOME = {
   "undetermined": { label: "Undetermined", symbol: "?", color: "#f59e0b" },
   "adversary-side": { label: "Adversary-side (no precondition on the defended environment)", symbol: "—", color: "#94a3b8" }
 };
+
+// Association classes: a dashed line from the class to the midpoint of the association it qualifies.
+function addAssociationClasses(graph) {
+  graph.edges("[associationClass]").forEach((edge) => {
+    const anchor = graph.add({ group: "nodes", data: { id: `anchor-${edge.id()}`, kind: "anchor", edge: edge.id() }, position: edge.midpoint() });
+    graph.add({ group: "edges", data: { id: `aclink-${edge.id()}`, kind: "association-link", source: edge.data("associationClass"), target: anchor.id() } });
+  });
+  let pending = false;
+  graph.on("position", "node", (event) => {
+    if (event.target.data("kind") === "anchor" || pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; syncAnchors(graph); });
+  });
+  syncAnchors(graph);
+}
+
+function syncAnchors(graph) {
+  graph.nodes('[kind = "anchor"]').forEach((anchor) => {
+    const edge = graph.getElementById(anchor.data("edge"));
+    if (edge.nonempty()) anchor.position(edge.midpoint());
+  });
+}
+
+const ASSOCIATION_STYLES = [
+  { selector: 'node[kind = "anchor"]', style: { width: 1, height: 1, opacity: 0, label: "", events: "no", "border-width": 0 } },
+  { selector: 'edge[kind = "association-link"]', style: { "line-style": "dashed", "target-arrow-shape": "none", label: "", "source-label": "", "target-label": "", width: 1.5, "curve-style": "straight", events: "no", "line-color": "rgba(233, 241, 251, 0.75)" } },
+  { selector: 'node[kind = "association-class"]', style: { label: "data(displayName)", "border-style": "solid", "border-width": 3, "text-justification": "left" } }
+];
+
 let currentScenario = "original";
+let VIEW_LABELS = { original: "Original instance", variant: "Negative variant", originalShort: "Orig.", variantShort: "Var." };
 
 function renderBadgeList(items) {
   if (!items || !items.length) return "";
@@ -27,6 +57,11 @@ function renderBadgeList(items) {
 }
 
 function initCaseImplementation(caseData) {
+  const m = caseData.metadata || {};
+  VIEW_LABELS = {
+    original: m.originalLabel || "Original instance", variant: m.variantLabel || "Negative variant",
+    originalShort: m.originalShort || "Orig.", variantShort: m.variantShort || "Var."
+  };
   const graphElement = document.getElementById("caseGraph");
   ensureCaseGraphSize(graphElement);
 
@@ -120,6 +155,7 @@ function initCaseImplementation(caseData) {
           "target-text-rotation": "autorotate"
         }
       },
+      { selector: "edge[?inferred]", style: { "line-style": "dashed" } },
       { selector: "node.outcome-feasible", style: { "border-color": OUTCOME["feasible"].color, "border-width": 8 } },
       { selector: "node.outcome-not-feasible", style: { "border-color": OUTCOME["not-feasible"].color, "border-width": 8 } },
       { selector: "node.outcome-undetermined", style: { "border-color": OUTCOME["undetermined"].color, "border-width": 8 } },
@@ -134,12 +170,14 @@ function initCaseImplementation(caseData) {
         }
       },
       { selector: ".faded", style: { opacity: 0.14 } },
-      { selector: ".neighbor", style: { opacity: 1 } }
+      { selector: ".neighbor", style: { opacity: 1 } },
+      ...ASSOCIATION_STYLES.filter((s) => !s.selector.includes("association-class"))
     ],
     layout: { name: "preset", fit: true, padding: 80, animate: false }
   });
 
   cy.ready(() => {
+    addAssociationClasses(cy);
     cy.resize();
     cy.fit(cy.elements(), 80);
     applyScenario(cy, currentScenario);
@@ -232,20 +270,20 @@ function renderStepsTable(steps) {
   return `
     <h3>Threat steps and feasibility</h3>
     <div class="steps-table-wrap"><table class="steps-table">
-      <thead><tr><th>Step</th><th>Technique</th><th>Precondition</th><th>Orig.</th><th>Var.</th></tr></thead>
+      <thead><tr><th>Step</th><th>Technique</th><th>Precondition</th><th>${escapeHtml(VIEW_LABELS.originalShort)}</th><th>${escapeHtml(VIEW_LABELS.variantShort)}</th></tr></thead>
       <tbody>${steps.map((s) => `<tr><td>${escapeHtml(s.step)}</td><td><a href="https://attack.mitre.org/techniques/${escapeHtml(s.technique.replace(".", "/"))}/" target="_blank" rel="noopener">${escapeHtml(s.technique)}</a></td><td>${escapeHtml(s.precondition)}<small>Satisfying entities: ${escapeHtml(s.satisfyingEntities)}</small></td><td>${outcomeCell(s.original)}</td><td>${outcomeCell(s.variant)}</td></tr>`).join("")}</tbody>
     </table></div>
-    <p class="muted small-note">✓ feasible · ✗ not feasible · ? undetermined · — adversary-side step. A step that depends on an earlier step inherits its outcome when the earlier step is not feasible or undetermined.</p>`;
+    <p class="muted small-note">✓ feasible · ✗ not feasible · ? undetermined · — adversary-side step. A step whose dependencies name an earlier step inherits its outcome when the earlier step is not feasible or undetermined. Dashed relationships are inferred from the matches of feasible steps.</p>`;
 }
 
 function renderVariant(variant) {
   if (!variant) return "";
   return `
-    <h3>Negative variant</h3>
+    <h3>${escapeHtml(VIEW_LABELS.variant)}</h3>
     <dl>
-      <dt>Change (single fact)</dt><dd>${escapeHtml(variant.description)}</dd>
+      <dt>Change</dt><dd>${escapeHtml(variant.description)}</dd>
       <dt>Affected step</dt><dd>${escapeHtml(variant.affectedStep)}</dd>
-      <dt>Outcome</dt><dd>${escapeHtml(variant.outcome)}</dd>
+      <dt>Outcome</dt><dd>${escapeHtml(variant.outcome)}${variant.changedSteps ? ` (${variant.changedSteps} steps change outcome)` : ""}</dd>
       <dt>Explanation</dt><dd>${escapeHtml(variant.explanation)}</dd>
     </dl>`;
 }
@@ -266,13 +304,13 @@ function renderEmptyCaseDetails(caseData, cy) {
       <dt>Instance source</dt>
       <dd>${escapeHtml(caseData.metadata.source)}</dd>
       <dt>Entities</dt>
-      <dd>${cy.nodes().length}</dd>
+      <dd>${cy.nodes().filter((n) => n.data("kind") !== "anchor").length}</dd>
       <dt>Relationships</dt>
-      <dd>${cy.edges().length}</dd>
-      <dt>Determinants</dt>
-      <dd class="case-chip-row">${renderBadgeList(caseData.metadata.determinants)}</dd>
-      <dt>Interaction patterns</dt>
-      <dd class="case-chip-row">${renderBadgeList(caseData.metadata.patterns)}</dd>
+      <dd>${cy.edges().filter((e) => e.data("kind") !== "association-link").length}</dd>
+      ${(caseData.metadata.determinants || []).length ? `<dt>Determinants</dt>
+      <dd class="case-chip-row">${renderBadgeList(caseData.metadata.determinants)}</dd>` : ""}
+      ${(caseData.metadata.patterns || []).length ? `<dt>Interaction patterns</dt>
+      <dd class="case-chip-row">${renderBadgeList(caseData.metadata.patterns)}</dd>` : ""}
     </dl>
     <h3>Interaction</h3>
     <p class="muted">Drag entities to adjust the implementation view. Use “Save layout” to persist your layout in this browser.</p>
@@ -311,8 +349,8 @@ function renderStepFeasibility(data) {
       <dt>Technique</dt><dd><a href="https://attack.mitre.org/techniques/${escapeHtml(f.technique.replace(".", "/"))}/" target="_blank" rel="noopener">${escapeHtml(f.technique)}</a></dd>
       <dt>Precondition (informal)</dt><dd>${escapeHtml(f.precondition)}</dd>
       <dt>Satisfying entities</dt><dd>${escapeHtml(f.satisfyingEntities)}</dd>
-      <dt>Original instance</dt><dd>${outcomeCell(f.original)} ${escapeHtml(OUTCOME[f.original].label)}</dd>
-      <dt>Negative variant</dt><dd>${outcomeCell(f.variant)} ${escapeHtml(OUTCOME[f.variant].label)}</dd>
+      <dt>${escapeHtml(VIEW_LABELS.original)}</dt><dd>${outcomeCell(f.original)} ${escapeHtml(OUTCOME[f.original].label)}</dd>
+      <dt>${escapeHtml(VIEW_LABELS.variant)}</dt><dd>${outcomeCell(f.variant)} ${escapeHtml(OUTCOME[f.variant].label)}</dd>
     </dl>`;
 }
 
@@ -365,7 +403,7 @@ function renderCaseRelationList(title, relationships, direction) {
 
 function saveLayout(key, cy) {
   const positions = {};
-  cy.nodes().forEach((node) => { positions[node.id()] = node.position(); });
+  cy.nodes().forEach((node) => { if (node.data("kind") !== "anchor") positions[node.id()] = node.position(); });
   localStorage.setItem(key, JSON.stringify(positions));
 }
 

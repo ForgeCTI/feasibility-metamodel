@@ -24,13 +24,13 @@
     <section class="page-hero compact-hero">
       <div class="page-hero-content">
         <span class="hero-kicker">Representational validation</span>
-        <h2>Five case studies inspired by documented campaigns</h2>
+        <h2>The motivating example and five case studies inspired by documented campaigns</h2>
         <p>
           The suite instantiates the organization, infrastructure, and cyber threat sub-metamodels and checks,
           for every threat step, whether its precondition can be satisfied by bindings in the instance graph.
-          The case studies abstract and re-parameterize documented campaigns to isolate feasibility-relevant conditions.
+          The case studies abstract and re-parameterize documented campaigns to isolate feasibility-relevant conditions; the motivating example of the paper (Section 3.7) is also available, in its variants A and B.
           In all five instances every step is feasible; each case also has a <strong>negative variant</strong> that differs
-          by a single fact and exercises a different mechanism of the feasibility semantics (violated attribute constraint,
+          by a single fact and, where stated, by the declared completeness, and exercises a different mechanism of the feasibility semantics (violated attribute constraint,
           missing fact in a complete or incomplete part of the instance, countering security control).
         </p>
       </div>
@@ -63,6 +63,22 @@
       <section class="case-grid" aria-label="Available case studies">
         <article class="case-card">
           <div class="case-card-head">
+            <span class="case-id">ME</span>
+            <span class="status-pill human">Motivating example</span>
+          </div>
+          <h3>Star Blizzard credential phishing</h3>
+          <p>Inspired by the spear-phishing campaigns of Star Blizzard against NATO members, the motivating example models an organization operating in the defence sector in the United Kingdom, whose mail server hosts inbox emails protected by a confidentiality requirement. The threat actor sends a PDF with a malicious link (TS1), steals the session cookie of the victim's mailbox account through an EvilGinx adversary-in-the-middle proxy (TS2), and exfiltrates the inbox emails (TS3). In variant A, the mailbox account is protected by OTP-based MFA, which the proxy can relay, so all steps are feasible; in variant B, it is protected by phishing-resistant MFA, which counters this procedure, so TS2 and TS3 are not feasible.</p>
+          <dl class="case-meta">
+            <dt>Instance</dt>
+            <dd>39 entities, 50 relationships, 3 threat steps</dd>
+            <dt>Variant B</dt>
+            <dd>The mailbox account is protected by phishing-resistant MFA instead of OTP-based MFA (variant B); the accounts of the user are declared complete. <strong>TS2 (T1539): not feasible</strong> (countering security control; 2 steps change outcome).</dd>
+          </dl>
+          <a class="case-open-link" href="me/">Open implementation</a>
+        </article>
+
+        <article class="case-card">
+          <div class="case-card-head">
             <span class="case-id">CS1</span>
             <span class="status-pill evidence">Targeting</span>
           </div>
@@ -70,9 +86,9 @@
           <p>Inspired by MITRE ATT&amp;CK Campaign C0014, also known as Operation Wocao, this case study models a financial organization headquartered in Germany, whose public-facing web server (N1) hosts a vulnerable JBoss instance and client data protected by a confidentiality requirement (BR1 and ASR1). APT20, a state-sponsored group, scans the organization (TS1), exploits JBoss with JexBoss (TS2), uploads a web shell (TS3), installs a PowerShell backdoor (TS4), and collects the client data (TS5). Feasibility hinges on the vulnerable instance and its exposure through an inbound connection, while the organization&#x27;s sector and country support the relevance assessment.</p>
           <dl class="case-meta">
             <dt>Instance</dt>
-            <dd>41 entities, 50 relationships, 5 threat steps</dd>
+            <dd>43 entities, 55 relationships, 5 threat steps</dd>
             <dt>Negative variant</dt>
-            <dd>The JBoss instance on N1 is updated to a version outside the range affected by the vulnerability. <strong>TS2 (T1190): not feasible</strong> (violated attribute constraint).</dd>
+            <dd>The JBoss instance on N1 is updated to a version outside the range affected by the vulnerability; the application inventory is declared complete. <strong>TS2 (T1190): not feasible</strong> (violated attribute constraint; 4 steps change outcome).</dd>
             <dt>Determinants</dt>
             <dd><span>D1</span><span>D2</span><span>D4</span><span>D6</span><span>D7</span></dd>
             <dt>Patterns</dt>
@@ -90,13 +106,13 @@
           <p>Inspired by MITRE ATT&amp;CK Campaign C0015, this case study models an organization with a workstation (N1), used by an untrained user (U1), and a database server (N2) hosting client and employee data whose confidentiality and integrity are required (BR1, ASR1, and ASR2). A weaponized document delivers BazarLoader (TS1 and TS2). The attacker then discovers N2 (TS3), moves laterally through the SMB administrative shares exposed by a configuration vulnerability of N2 (TS4), and encrypts the data with Conti (TS5). The case study exercises human and configuration weaknesses, internal reachability, and the linkage between indicators and tool instances.</p>
           <dl class="case-meta">
             <dt>Instance</dt>
-            <dd>42 entities, 57 relationships, 5 threat steps</dd>
+            <dd>52 entities, 72 relationships, 5 threat steps</dd>
             <dt>Negative variant</dt>
-            <dd>SMB administrative shares are disabled on N2; the configuration inventory is declared complete. <strong>TS4 (T1021.002): not feasible</strong> (missing fact in a complete part).</dd>
+            <dd>SMB administrative shares are disabled on N2; the configuration inventory is declared complete. <strong>TS4 (T1021.002): not feasible</strong> (missing fact in a complete part; 2 steps change outcome).</dd>
             <dt>Determinants</dt>
             <dd><span>D2</span><span>D3</span><span>D5</span><span>D6</span><span>D7</span></dd>
             <dt>Patterns</dt>
-            <dd><span>P2</span><span>P4</span><span>P5</span></dd>
+            <dd><span>P2</span><span>P3</span><span>P4</span><span>P5</span></dd>
           </dl>
           <a class="case-open-link" href="cs2/">Open implementation</a>
         </article>
@@ -110,13 +126,13 @@
           <p>Inspired by MITRE ATT&amp;CK Campaign C0059, this case study models an organization that manages its customers in Salesforce, a third-party SaaS application hosted on a remote node (N2) and accessed by the user U1 from a workstation (N1). The confidentiality of customer data is business-critical (BR1 and ASR1). A criminal actor impersonates the IT support by phone (TS1) to obtain U1&#x27;s credentials (TS2), abuses the possibility for users to authorize third-party applications (TS3), and uses the malicious application to collect and exfiltrate customer data (TS4 and TS5). The case study exercises cloud accounts, a configuration weakness of a third-party service, and exfiltration from a SaaS application.</p>
           <dl class="case-meta">
             <dt>Instance</dt>
-            <dd>35 entities, 45 relationships, 5 threat steps</dd>
+            <dd>42 entities, 53 relationships, 5 threat steps</dd>
             <dt>Negative variant</dt>
-            <dd>Only connected apps approved by an administrator can be authorized; the Salesforce configuration is declared complete. <strong>TS3 (T1671): not feasible</strong> (missing fact in a complete part).</dd>
+            <dd>Only connected apps approved by an administrator can be authorized; the Salesforce configuration is declared complete. <strong>TS3 (T1671): not feasible</strong> (missing fact in a complete part; 3 steps change outcome).</dd>
             <dt>Determinants</dt>
             <dd><span>D2</span><span>D3</span><span>D5</span><span>D7</span></dd>
             <dt>Patterns</dt>
-            <dd><span>P3</span><span>P4</span></dd>
+            <dd><span>P2</span><span>P3</span><span>P4</span></dd>
           </dl>
           <a class="case-open-link" href="cs3/">Open implementation</a>
         </article>
@@ -130,9 +146,9 @@
           <p>Inspired by MITRE ATT&amp;CK Campaign C0038, attributed to the Iranian state-sponsored group HomeLand Justice, this case study models an attack against a government organization. The actor exploits a vulnerability of a public-facing SharePoint instance on N1 (TS1), installs a web shell (TS2), reaches the mail server (N2) to exfiltrate sensitive emails (TS3), and deploys ransomware on N1 (TS4). Hence, the attack compromises both confidentiality (BR1 and ASR1) and availability (BR2 and ASR3), exercising threat steps that target multiple security requirements.</p>
           <dl class="case-meta">
             <dt>Instance</dt>
-            <dd>43 entities, 58 relationships, 4 threat steps</dd>
+            <dd>47 entities, 65 relationships, 4 threat steps</dd>
             <dt>Negative variant</dt>
-            <dd>The external exposure of N1 is not inventoried. <strong>TS1 (T1190): undetermined</strong> (missing fact in an incomplete part).</dd>
+            <dd>The external exposure of N1 is not inventoried. <strong>TS1 (T1190): undetermined</strong> (missing fact in an incomplete part; 4 steps change outcome).</dd>
             <dt>Determinants</dt>
             <dd><span>D1</span><span>D2</span><span>D4</span><span>D6</span><span>D7</span></dd>
             <dt>Patterns</dt>
@@ -150,11 +166,11 @@
           <p>Inspired by the email campaign conducted by NOBELIUM in May 2021, a threat actor tracked in MITRE ATT&amp;CK as APT29 (G0016), this case study models a phishing campaign sent through a mass-mailing platform (TS1). The victim (U1) downloads a malicious ISO file from a compromised domain (TS2 and TS3) and opens it (TS4), which executes a DLL (TS5) that installs Cobalt Strike (TS6) and establishes persistence (TS7), exposing data whose confidentiality and integrity are required (ASR1 and ASR2). The case study exercises multiple attack tools, the linkage between evidence and tooling, and persistence.</p>
           <dl class="case-meta">
             <dt>Instance</dt>
-            <dd>49 entities, 62 relationships, 7 threat steps</dd>
+            <dd>55 entities, 69 relationships, 7 threat steps</dd>
             <dt>Negative variant</dt>
-            <dd>Application control on N1 blocks the execution of DLLs from mounted disk images. <strong>TS5 (T1218.011): not feasible</strong> (negative pattern (security control)).</dd>
+            <dd>Application control on N1 blocks the execution of DLLs from mounted disk images; the node inventory is declared complete. <strong>TS5 (T1218.011): not feasible</strong> (countering security control; 2 steps change outcome).</dd>
             <dt>Determinants</dt>
-            <dd><span>D1</span><span>D3</span><span>D6</span><span>D7</span></dd>
+            <dd><span>D1</span><span>D2</span><span>D3</span><span>D6</span><span>D7</span></dd>
             <dt>Patterns</dt>
             <dd><span>P1</span><span>P2</span><span>P4</span><span>P5</span></dd>
           </dl>

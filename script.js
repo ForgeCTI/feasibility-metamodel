@@ -4,7 +4,36 @@ const CLASS_COLORS = {
   "a-posteriori": "#facc15"
 };
 
-const MAIN_LAYOUT_KEY = "feasibility-metamodel:main:layout:v3";
+const MAIN_LAYOUT_KEY = "feasibility-metamodel:main:layout:v4";
+
+// Association classes: a dashed line from the class to the midpoint of the association it qualifies.
+function addAssociationClasses(graph) {
+  graph.edges("[associationClass]").forEach((edge) => {
+    const anchor = graph.add({ group: "nodes", data: { id: `anchor-${edge.id()}`, kind: "anchor", edge: edge.id() }, position: edge.midpoint() });
+    graph.add({ group: "edges", data: { id: `aclink-${edge.id()}`, kind: "association-link", source: edge.data("associationClass"), target: anchor.id() } });
+  });
+  let pending = false;
+  graph.on("position", "node", (event) => {
+    if (event.target.data("kind") === "anchor" || pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; syncAnchors(graph); });
+  });
+  syncAnchors(graph);
+}
+
+function syncAnchors(graph) {
+  graph.nodes('[kind = "anchor"]').forEach((anchor) => {
+    const edge = graph.getElementById(anchor.data("edge"));
+    if (edge.nonempty()) anchor.position(edge.midpoint());
+  });
+}
+
+const ASSOCIATION_STYLES = [
+  { selector: 'node[kind = "anchor"]', style: { width: 1, height: 1, opacity: 0, label: "", events: "no", "border-width": 0 } },
+  { selector: 'edge[kind = "association-link"]', style: { "line-style": "dashed", "target-arrow-shape": "none", label: "", "source-label": "", "target-label": "", width: 1.5, "curve-style": "straight", events: "no", "line-color": "rgba(233, 241, 251, 0.75)" } },
+  { selector: 'node[kind = "association-class"]', style: { label: "data(displayName)", "border-style": "solid", "border-width": 3, "text-justification": "left" } }
+];
+
 
 applyRelativePositions(metamodel);
 applySavedLayoutToModel(metamodel, MAIN_LAYOUT_KEY);
@@ -87,7 +116,8 @@ const cy = cytoscape({
     { selector: ".selected", style: { "border-color": "#4cc9f0", "line-color": "#4cc9f0", "target-arrow-color": "#4cc9f0", "z-index": 999 } },
     { selector: ".neighbor", style: { "border-color": "#e9f1fb", "line-color": "#e9f1fb", "target-arrow-color": "#e9f1fb", opacity: 1 } },
     { selector: ".faded", style: { opacity: 0.13 } },
-    { selector: ".hidden", style: { display: "none" } }
+    { selector: ".hidden", style: { display: "none" } },
+    ...ASSOCIATION_STYLES
   ],
 
   layout: { name: "preset", fit: true, padding: 90, animate: false }
@@ -96,6 +126,7 @@ const cy = cytoscape({
 cy.edges().forEach((edge) => { if (edge.source().id() === edge.target().id()) edge.addClass("loop"); });
 
 cy.ready(() => {
+  addAssociationClasses(cy);
   cy.resize();
   cy.fit(cy.elements(), 90);
   renderEmptyDetails();
@@ -190,7 +221,7 @@ function applySavedLayoutToModel(model, key) {
 
 function saveLayout(key, graph) {
   const positions = {};
-  graph.nodes().forEach((node) => { positions[node.id()] = node.position(); });
+  graph.nodes().forEach((node) => { if (node.data("kind") !== "anchor") positions[node.id()] = node.position(); });
   localStorage.setItem(key, JSON.stringify(positions));
 }
 
@@ -251,14 +282,17 @@ function applyFilters() {
     if (endpointHidden || !matchesSearch || !matchesCore) edge.addClass("hidden");
   });
 
+  cy.nodes('[kind = "anchor"]').forEach((anchor) => anchor.toggleClass("hidden", cy.getElementById(anchor.data("edge")).hasClass("hidden")));
+  cy.edges('[kind = "association-link"]').forEach((link) => link.toggleClass("hidden", link.source().hasClass("hidden") || link.target().hasClass("hidden")));
+
   renderEmptyDetails();
   updateStats();
 }
 
 function updateStats() {
-  const visibleNodes = cy.nodes().not(".hidden").length;
+  const visibleNodes = cy.nodes('[kind = "entity"]').not(".hidden").length;
   const visibleEdges = cy.edges('[kind = "relationship"]').not(".hidden").length;
-  const totalNodes = cy.nodes().length;
+  const totalNodes = cy.nodes('[kind = "entity"]').length;
   const totalEdges = cy.edges('[kind = "relationship"]').length;
   document.getElementById("stats").textContent = `${visibleNodes}/${totalNodes} entities and ${visibleEdges}/${totalEdges} relationships visible.`;
 }
@@ -298,7 +332,7 @@ function getSubmetamodelDescription(submetamodel) {
   if (fromModel && fromModel.description) return fromModel.description;
   const descriptions = {
     organization: "The organization sub-metamodel captures the organizational context in which feasibility analysis is performed, including organizations, sectors, countries, business requirements, and governance-level security requirements.",
-    infrastructure: "The infrastructure sub-metamodel captures the assets and technical state of the organization, including nodes, software, ports, users, resources, code, applications, processes, information, vulnerabilities, and infrastructure instances.",
+    infrastructure: "The infrastructure sub-metamodel captures the assets and technical state of the organization, including infrastructures, nodes, connections, ports, users, accounts and their privilege levels, resources (code and data), OS and application instances, and security controls.",
     "cyber-threat": "The cyber threat sub-metamodel captures threat-related knowledge, including adversaries, campaigns or threat scenarios, attack steps, attack tools, configurations, TTPs, indicators, artifacts, and threat events."
   };
   return descriptions[submetamodel] || "No sub-metamodel description is available for this entity.";
@@ -369,10 +403,10 @@ function renderRelationshipList(title, relationships, direction) {
 
 function renderEmptyDetails() {
   const classCounts = Object.entries(metamodel.metadata.nodeClasses)
-    .map(([key, info]) => `<li><strong>${escapeHtml(info.label)}:</strong> ${cy.nodes(`[informationClass = "${key}"]`).length} entities</li>`)
+    .map(([key, info]) => `<li><strong>${escapeHtml(info.label)}:</strong> ${cy.nodes(`[kind = "entity"][informationClass = "${key}"]`).length} entities</li>`)
     .join("");
   const submodelCounts = Object.entries(metamodel.metadata.submetamodels)
-    .map(([key, info]) => `<li><strong>${escapeHtml(info.label)}:</strong> ${cy.nodes(`[submetamodel = "${key}"]`).length} entities</li>`)
+    .map(([key, info]) => `<li><strong>${escapeHtml(info.label)}:</strong> ${cy.nodes(`[kind = "entity"][submetamodel = "${key}"]`).length} entities</li>`)
     .join("");
   document.getElementById("details").innerHTML = `
     <h2>Metamodel element</h2>
@@ -383,7 +417,7 @@ function renderEmptyDetails() {
     </ul>
     <h3>Notation</h3>
     <p>Arrows with a hollow triangle are UML generalizations (e.g., Asset specializes Resource). Feasibility is not an attribute: it is evaluated as graph-pattern satisfiability of each threat step's precondition over the instance graph.</p>
-    <h3>Counts</h3><ul><li><strong>Entities:</strong> ${cy.nodes().length}</li><li><strong>Relationships:</strong> ${cy.edges('[kind = "relationship"]').length}</li><li><strong>Generalizations:</strong> ${cy.edges('[kind = "generalization"]').length}</li><li><strong>Core metamodel:</strong> ${cy.nodes('[?core]').length} entities</li></ul>
+    <h3>Counts</h3><ul><li><strong>Entities:</strong> ${cy.nodes('[kind = "entity"]').length}</li><li><strong>Association classes:</strong> PrivilegeLevel (of grantsAccessTo) and counters</li><li><strong>Relationships:</strong> ${cy.edges('[kind = "relationship"]').length}</li><li><strong>Generalizations:</strong> ${cy.edges('[kind = "generalization"]').length}</li><li><strong>Core metamodel:</strong> ${cy.nodes('[?core]').length} entities</li></ul>
     <h3>Information classes</h3><ul>${classCounts}</ul>
     <h3>Submetamodels</h3><ul>${submodelCounts}</ul>
   `;
